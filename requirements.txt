@@ -1,0 +1,13 @@
+torch
+torchvision
+segmentation-models-pytorch
+transformers
+albumentations
+opencv-python-headless
+numpy
+pyyaml
+pytest
+pillow
+fvcore
+onnx
+onnxruntime-gpu

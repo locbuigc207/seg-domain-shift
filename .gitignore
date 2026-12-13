@@ -1,0 +1,18 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.ipynb_checkpoints/
+.env
+*.pth
+*.pt
+*.ckpt
+*.onnx
+*.zip
+*.npz
+wandb/
+runs/
+# dữ liệu (thư mục data/ là MÃ NGUỒN, không được bỏ qua)
+datasets/
+leftImg8bit/
+gtFine/
+bdd100k/
