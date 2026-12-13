@@ -1,0 +1,164 @@
+{
+  "root": "D:\\datasets\\bdd100k",
+  "expect_size_wh": [
+    1280,
+    720
+  ],
+  "excluded_ids": {
+    "train": [
+      "781756b0-61e0a182"
+    ],
+    "val": [
+      "80a9e37d-e4548ac1",
+      "9342e334-33d167eb"
+    ]
+  },
+  "splits": {
+    "train": {
+      "raw_images": 7000,
+      "raw_masks": 7000,
+      "excluded_count": 1,
+      "valid_images": 6999,
+      "valid_masks": 6999,
+      "paired_1to1": 6999,
+      "image_sizes_wh": {
+        "1280x720": 6999
+      },
+      "mask_sizes_wh": {
+        "1280x720": 6999
+      },
+      "unique_label_values": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        255
+      ],
+      "subset_of_0_18_255": true,
+      "unknown_label_values": [],
+      "n_classes_present": 19,
+      "absent_classes": [],
+      "ignore_255_pct": 18.7221,
+      "attr_matched": 3426,
+      "attr_total": 6999,
+      "attr_match_rate_pct": 48.95,
+      "attr_split100k_breakdown": {
+        "train": 2972,
+        "val": 454
+      },
+      "weather_counts": {
+        "clear": 1197,
+        "undefined": 594,
+        "partly cloudy": 391,
+        "overcast": 715,
+        "snowy": 274,
+        "rainy": 253,
+        "foggy": 2
+      },
+      "timeofday_counts": {
+        "daytime": 2902,
+        "dawn/dusk": 379,
+        "night": 137,
+        "undefined": 8
+      },
+      "scene_counts": {
+        "city street": 2010,
+        "parking lot": 25,
+        "highway": 820,
+        "undefined": 12,
+        "residential": 552,
+        "tunnel": 6,
+        "gas stations": 1
+      },
+      "weather_x_timeofday_counts": {
+        "clear | dawn/dusk": 132,
+        "clear | daytime": 954,
+        "clear | night": 111,
+        "foggy | dawn/dusk": 1,
+        "foggy | daytime": 1,
+        "overcast | dawn/dusk": 99,
+        "overcast | daytime": 616,
+        "partly cloudy | dawn/dusk": 50,
+        "partly cloudy | daytime": 340,
+        "partly cloudy | night": 1,
+        "rainy | dawn/dusk": 30,
+        "rainy | daytime": 210,
+        "rainy | night": 12,
+        "rainy | undefined": 1,
+        "snowy | dawn/dusk": 35,
+        "snowy | daytime": 228,
+        "snowy | night": 11,
+        "undefined | dawn/dusk": 32,
+        "undefined | daytime": 553,
+        "undefined | night": 2,
+        "undefined | undefined": 7
+      }
+    },
+    "val": {
+      "raw_images": 1000,
+      "raw_masks": 1000,
+      "excluded_count": 2,
+      "valid_images": 998,
+      "valid_masks": 998,
+      "paired_1to1": 998,
+      "image_sizes_wh": {
+        "1280x720": 998
+      },
+      "mask_sizes_wh": {
+        "1280x720": 998
+      },
+      "unique_label_values": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        255
+      ],
+      "subset_of_0_18_255": true,
+      "unknown_label_values": [],
+      "n_classes_present": 19,
+      "absent_classes": [],
+      "ignore_255_pct": 13.6631,
+      "attr_matched": 0,
+      "attr_total": 998,
+      "attr_match_rate_pct": 0.0,
+      "attr_split100k_breakdown": {},
+      "weather_counts": {},
+      "timeofday_counts": {},
+      "scene_counts": {},
+      "weather_x_timeofday_counts": {}
+    }
+  },
+  "passed": true,
+  "errors": []
+}

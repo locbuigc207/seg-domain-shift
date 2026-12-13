@@ -1,34 +1,178 @@
-﻿# Phụ lục D — Nhật ký Quyết định Kỹ thuật (Chốt sau Session 2 / W2-09)
+# Quyết định và trạng thái dự án
 
-Tài liệu này khóa các thông số dữ liệu, tiền xử lý, chia tập và giao thức đánh giá cho toàn bộ các thực nghiệm từ **E1** trở đi.
+## A. Giao thức thí nghiệm (chép nguyên mục 3 của Kế hoạch hợp nhất v2.0)
 
-## D1. Quy chuẩn nhãn 19 lớp & Điểm ảnh bỏ qua (`IGNORE = 255`)
-- **Hệ nhãn chung:** 19 lớp ngữ nghĩa chuẩn Cityscapes `trainId` (`0..18`: `road`, `sidewalk`, `building`, `wall`, `fence`, `pole`, `traffic light`, `traffic sign`, `vegetation`, `terrain`, `sky`, `person`, `rider`, `car`, `truck`, `bus`, `train`, `motorcycle`, `bicycle`); mọi nhãn không hợp lệ hoặc vùng đệm mang giá trị `255`.
-- **Cityscapes:** Chuyển đổi từ `gtFine/*_labelIds.png` bằng bảng ánh xạ chính thức `LABEL_ID_TO_TRAIN_ID` (`data/label_mapping.py`).
-- **BDD100K:** Nhãn gốc từ `dronefreak/BDD100K-Semantic-Segmentation` đã ở không gian `trainId` `{0..18, 255}`, được kiểm định bằng `data/check_bdd100k.py`. Loại 1 ảnh `bdd_train` (`c6f16d47-8d658a6b`) và 2 ảnh `bdd_val` (`93664b65-00000000`, `a325c660-00000000`) không khớp kích thước hoặc thiếu nhãn.
+## 3. Giao thức đã chốt (D1–D23)
 
-## D4. Chuẩn hóa kích thước ảnh & Chia tập chống rò rỉ (`seed = 42`)
-- **Kích thước chuẩn hóa (`data/prepare_datasets.py`):**
-  - **Cityscapes (`1024×512` W×H):** `2.975` train + `500` val (JPG `quality=95`, PNG nhãn không nén).
-  - **BDD100K (`1024×576` W×H):** `6.999` train + `998` val (6 ảnh xoay dọc `720×1280` đã được xoay ngang về `1280×720` trước khi thu nhỏ).
-- **Chia tập chống rò rỉ (`data/make_splits.py`, `data/splits/*.txt`):**
-  - `cs_train_core`: **2.414** ảnh (14 thành phố) | `cs_val_tune`: **561** ảnh (4 thành phố: `darmstadt`, `dusseldorf`, `monchengladbach`, `strasbourg` — tách theo thành phố để chống rò rỉ không gian).
-  - `cs_val`: **500** ảnh (3 thành phố gốc của Cityscapes val).
-  - `bdd_train_core`: **6.499** ảnh | `bdd_val_tune`: **500** ảnh (tách rời hoàn toàn từ `bdd_train`).
-  - `bdd_train_unlab`: **6.999** ảnh (toàn bộ `bdd_train`, chỉ dùng ảnh không dùng nhãn cho UDA/Self-Training).
-  - `bdd_val`: **998** ảnh (tập kiểm thử miền đích khóa cứng, chỉ dùng để báo cáo kết quả cuối).
+Đây là hợp đồng công bằng giữa mọi thí nghiệm. Giá trị \[KHỞI ĐIỂM\] chỉ được chỉnh ở W2–W3 bằng cs\_val\_tune rồi đóng băng (D23).
 
-## D5. Chuẩn hóa quang trắc & Tăng cường dữ liệu nhẹ
-- **Thứ tự kênh & Chuẩn hóa:** Đọc BGR qua OpenCV -> chuyển `RGB` -> chia `255.0` -> chuẩn hóa ImageNet `mean=(0.485, 0.456, 0.406)`, `std=(0.229, 0.224, 0.225)` (`float32`, `(3, H, W)`).
-- **Tăng cường dữ liệu huấn luyện (`apply_light_aug_d5`):** Lật ngang ngẫu nhiên ($p = 0{,}5$), co giãn tỷ lệ ngẫu nhiên trong $[0{,}8, 1{,}2]$ (ảnh dùng `INTER_AREA`/`INTER_LINEAR`, nhãn dùng `INTER_NEAREST`), đệm vùng thiếu bằng `0` cho ảnh và **`255` (`IGNORE`)** cho nhãn, cắt ngẫu nhiên về đúng `target_hw`, biến đổi độ sáng ($\pm 0{,}12$), tương phản ($[0{,}85, 1{,}15]$) và bão hòa màu ($[0{,}85, 1{,}15]$) với $p = 0{,}8$.
+### 3.1 Bảng quyết định
 
-## D13. Hiệu chuẩn Proxy độ sáng CIELAB $L^*$ & Các lát cắt điều kiện đánh giá
-- **Cơ sở thực nghiệm (`data/attributes.py`, `data/run_eda.py`):** Tỷ lệ khớp thuộc tính metadata JSON 100K là `3.426/6.999` (`48,95%`) trên `bdd_train` và `0/998` (`0,00%`) trên `bdd_val`.
-- **Ngưỡng proxy khóa cứng:** Hiệu chuẩn trên `3.426` ảnh `bdd_train` khớp nhãn tối đa hóa chỉ số Youden cho ngưỡng:
-  $$\tau_L = 26{,}0 \quad (\text{CIELAB } L^*_{\text{mean}} \in [0, 100])$$
-  với `Youden's J = 0,9470`, `Recall(night) = 96,35%`, `Specificity(non-night) = 98,35%`, `F1(night) = 81,73%`.
-- **Các lát cắt đánh giá khóa cứng cho E1–E6:**
-  1. `bdd_val_all` ($n = 998$, `100,0%`): Đủ 19/19 lớp.
-  2. `bdd_val_day_proxy` ($L^*_{\text{mean}} \ge 26{,}0$, $n = 950$, `95,19%`): Đủ 19/19 lớp.
-  3. `bdd_val_night_proxy` ($L^*_{\text{mean}} < 26{,}0$, $n = 48$, `4,81%`): Có 14/19 lớp; 5 lớp vắng mặt trong GT (`rider`, `bus`, `train`, `motorcycle`, `bicycle`) được loại khỏi mẫu số khi tính mIoU của lát cắt này.
-- **Lát cắt tinh chỉnh siêu tham số / ngưỡng chọn lọc (`bdd_val_tune`, $n = 500$):** `bdd_val_tune_all` ($n = 500$), `bdd_val_tune_day_proxy` ($n = 476$), `bdd_val_tune_night_proxy` ($n = 24$).
+| ID | Quyết định | Nội dung |
+| --- | --- | --- |
+| D1 | Phạm vi, tier \[CHỐT\] | Mã 1.1 là trục chính; P0 luôn làm, P1 mặc định theo đuổi, P2 chỉ khi P0 và P1 đã có bằng chứng (1.5) |
+| D2 | Mô hình \[CHỐT\] | Chính: deeplabv3p\_r50 (smp.DeepLabV3Plus resnet50, output stride 16), unet\_r34 (smp.Unet resnet34), segformer\_b1 (HF nvidia/mit-b1). Nhẹ: segformer\_b0 (nvidia/mit-b0), deeplabv3p\_mnv2 (smp mobilenet\_v2). P2: segformer\_b2 |
+| D3 | Tách dữ liệu, chống rò rỉ \[CHỐT\] | Cityscapes train chia theo thành phố (không chia ngẫu nhiên theo ảnh vì khung hình cùng thành phố rất giống nhau) thành cs\_train\_core (≈ 90%) và cs\_val\_tune (≥ 9%, seed 42, lưu danh sách). BDD train: bdd\_val\_tune = 500 ảnh ngẫu nhiên (seed 42), bdd\_train\_core = phần còn lại; bdd\_train\_unlab = toàn bộ ảnh train BDD bỏ nhãn. Mọi mô hình báo cáo chỉ huấn luyện trên *\_train\_core. cs\_val và bdd\_val chỉ để đo báo cáo cuối, không dùng chọn gì. Tập test của hai bộ không dùng. Danh sách ảnh ở data/splits/*.txt và được commit |
+| D4 | Độ phân giải \[CHỐT\] | Cityscapes 2048×1024 → 1024×512 (×0.5). BDD 1280×720 → 1024×576 (×0.8), giữ tỉ lệ 16:9, không ép về 2:1. Cả hai kích thước chia hết cho 32 nên không cần pad khi đánh giá. Ảnh resize INTER\_AREA, nhãn INTER\_NEAREST, tiền xử lý một lần (4.4). Đánh giá toàn ảnh nền, một tỉ lệ, không lật, nhãn so ở độ phân giải nền (không phải ảnh gốc); vì vậy mIoU không so trực tiếp với bảng xếp hạng chính thức (ghi trong báo cáo). Hệ quả: scale-up >1 khi augmentation lấy từ ảnh đã thu nhỏ nên chi tiết kém ảnh gốc |
+| D5 | Augmentation \[CHỐT cấu trúc, KHỞI ĐIỂM tham số\] | Mức nhẹ (mọi baseline): scale ngẫu nhiên 0.5–2.0 → chuẩn hóa → crop 512×512 (pad ảnh 0 sau chuẩn hóa, pad nhãn 255) → lật ngang 0.5 → jitter màu nhẹ (độ sáng, tương phản, bão hòa ±0.2). Mức mạnh (chỉ UDA-P1): jitter ±0.5, gamma 0.6–1.6, blur, nhiễu Gauss, mô phỏng sương/mưa/tối (mỗi loại xác suất 0.2) cộng FDA. Chuẩn hóa mean/std ImageNet; ảnh đọc bằng OpenCV phải đổi BGR→RGB |
+| D6 | Hàm mất mát \[CHỐT\] | Cross-entropy, ignore\_index=255, tính trên logit đã upsample bilinear về kích thước ảnh vào, cùng một đường code cho cả 3 mô hình (SegFormer xuất logit 1/4 độ phân giải). Tự tính loss: không truyền labels cho HuggingFace. Dice/OHEM chỉ ở E7 |
+| D7 | Tối ưu \[KHỞI ĐIỂM\] | AdamW, weight decay 0.01; lịch poly power 0.9 về gần 0; warm-up tuyến tính 500 iter (5% N nếu N < 10.000); AMP fp16 + GradScaler; clip gradient 1.0; batch hiệu dụng 8 (OOM: batch 4 × tích lũy 2). LR xuất phát: SegFormer encoder 6e-5, decoder 6e-4; CNN encoder 1e-4, decoder 1e-3. Mini-sweep ×0.5, ×1, ×2 trên cs\_val\_tune (≤ 3 mức/mô hình, mỗi mức 4.000 iter hoặc 25% N, lấy giá trị nhỏ hơn). Mọi ngoại lệ LR ghi trong configs và báo cáo |
+| D8 | Ngân sách N\_iter \[KHỞI ĐIỂM\] | Một giá trị N\_iter chung cho 3 mô hình chính, mặc định 16.000 (≈ 48 epoch cs\_train\_core ở batch 8); phương án giảm 8.000. Chốt ở W2-08 từ đo thực (7.2). Oracle dùng cùng N; finetune UDA dùng N/2 |
+| D9 | Khởi tạo \[CHỐT\] | Encoder khởi tạo ImageNet cho mọi mô hình; decoder/head ngẫu nhiên |
+| D10 | Seed \[CHỐT\] | Seed 42 cho mọi run chính. Thêm seed 43, 44 cho segformer\_b0 để ước lượng nhiễu huấn luyện. GPU không hoàn toàn tất định: ghi “seed cố định”, không ghi “tất định” |
+| D11 | Chọn checkpoint \[CHỐT\] | Luôn dùng checkpoint cuối (last) của lịch cố định. Không có “best on val”. cs\_val\_tune/bdd\_val\_tune chỉ để theo dõi phân kỳ, chọn LR và chọn mô hình đại diện |
+| D12 | Metric \[CHỐT\] | Cộng dồn ma trận nhầm lẫn 19×19 trên cả tập rồi mới tính IoU (không trung bình theo ảnh); bỏ pixel 255. mIoU = trung bình IoU trên các lớp có GT > 0 trong tập đang xét; ghi n\_classes\_present. Vẫn lưu IoU cả 19 lớp (lớp GT = 0 mà bị dự đoán có IoU = 0 và không vào mIoU) để tính biến thể “union > 0” offline nếu cần. Báo cáo thêm per-class IoU, pixel accuracy, mean accuracy. Công thức trong báo cáo phải viết đúng như D12 |
+| D13 | Nhóm điều kiện, thống kê \[CHỐT\] | Nhóm theo weather và timeofday của BDD (và tổ hợp nếu đủ ảnh). Nhóm ≥ 100 ảnh: phân tích bình thường; 30–99 ảnh: chỉ tham khảo, bắt buộc kèm CI; < 30 ảnh: chỉ liệt kê số ảnh, không kết luận. Hợp nhất nhóm nhỏ (ví dụ rainy + snowy → adverse) quyết định ở E0, trước khi xem bất kỳ kết quả đánh giá nào, và ghi vào Phụ lục D.4. CI bootstrap 95% theo ảnh (B = 1.000, seed cố định). So sánh hai mô hình/cấu hình trên cùng tập dùng paired bootstrap của hiệu mIoU; khoảng chứa 0 → ghi “chưa phân biệt được”. Chênh lệch giữa hai run một seed còn phải lớn hơn độ lệch chuẩn qua seed đo trên segformer\_b0 (chỉ làm tham chiếu) mới nêu là có ý nghĩa |
+| D14 | Quy tắc UDA \[CHỐT\] | Không dùng nhãn BDD (train hay val) để chọn checkpoint, siêu tham số, ngưỡng. Tham số UDA đặt trước (6.6), dùng checkpoint cuối. Quét độ nhạy (β của FDA, tỉ lệ giữ nhãn giả) chỉ là phân tích, không thay số của kết quả chính. Nhãn BDD train chỉ dùng cho Oracle và chẩn đoán kết quả âm (ghi rõ trong báo cáo) |
+| D15 | Mô hình đại diện cho UDA \[CHỐT\] | SegFormer-B1 và một CNN: CNN có mIoU cao hơn trên cs\_val\_tune (không phải cs\_val) giữa deeplabv3p\_r50 và unet\_r34; kỳ vọng DeepLabv3+ nhưng phải theo số đo. Ghi vào Phụ lục D.4 |
+| D16 | Oracle và Gap closed \[CHỐT\] | Oracle = huấn luyện trên bdd\_train\_core có nhãn, cùng N và công thức như E1, bắt buộc cho 2 mô hình đại diện (P1), mô hình thứ 3 là P2. Hướng ngược BDD → Cityscapes: chỉ zero-shot từ Oracle. Gap closed (%) = (mIoU\_DA − mIoU\_source) / (mIoU\_oracle − mIoU\_source) × 100 trên bdd\_val, cùng mô hình; nếu mẫu số ≤ 0 hoặc < 1 điểm mIoU thì ghi n/a. Gap closed âm là kết quả hợp lệ |
+| D17 | Lưu kết quả, sinh bảng \[CHỐT\] | Mỗi lần đánh giá lưu summary.json, per\_image\_confusion (N×19×19) và per\_image\_confusion\_band (ma trận nhầm lẫn chỉ tính pixel trong dải biên 4 px, 5.4); nhóm điều kiện, bootstrap, IoU lớp an toàn, phân tích biên đều tính offline từ đó, không chạy lại suy luận. Mọi bảng/hình cho báo cáo, slide, video do analysis/make\_tables.py và make\_figures.py sinh từ results/master.csv; cấm nhập tay số |
+| D18 | Đo hiệu năng \[CHỐT\] | Batch 1, đầu vào (1,3,512,1024), warm-up 50, đo 200 lần, 3 lượt độc lập, torch.cuda.synchronize() trước và sau mỗi lần, báo cáo trung vị và p95, FP32 và FP16; thời gian gồm forward + upsample logit về kích thước đầu vào (cùng cho mọi backend); FLOPs bằng cùng một công cụ; mọi số trong một bảng/đường Pareto đo trên cùng một loại GPU (không trộn Colab và Kaggle); ghi GPU, driver, phiên bản thư viện |
+| D19 | Quy ước nhãn \[CHỐT\] | Nhãn sau ánh xạ chỉ gồm {0..18, 255}; test tự động bắt giá trị lạ (giá trị lạ làm hỏng bincount) |
+| D20 | Phiên bản phần mềm \[CHỐT\] | Sau lần smoke test thành công đầu tiên, pip freeze vào requirements.txt; ghi phiên bản Python, PyTorch, CUDA, transformers, segmentation\_models\_pytorch, albumentations, onnxruntime vào báo cáo và Phụ lục D.3 |
+| D21 | Dữ liệu, giấy phép \[CHỐT\] | Dữ liệu gốc để ngoài repo (biến môi trường CITYSCAPES\_DATASET); chỉ lưu bản đã resize lên Drive riêng tư; không phân phối lại; ghi giấy phép phi thương mại và trích dẫn bài báo bộ dữ liệu; repo private |
+| D22 | Kỷ luật run \[CHỐT\] | Mỗi run có configs/\<run\_id>.yaml được commit (git sạch) trước khi chạy; không sửa config giữa chừng (nếu phải sửa, tạo run mới với run\_id mới); lưu git\_commit, loại GPU (nvidia-smi) vào meta.json; chạy evaluate.py và aggregate.py ngay sau run; ghi giờ GPU thật vào Phụ lục D.2 |
+| D23 | Đăng ký trước \[CHỐT\] | Mọi tham số \[KHỞI ĐIỂM\] (UDA, nhiễu, ngưỡng, nhóm điều kiện) được ghi vào configs và commit trước khi xem bất kỳ kết quả cross-domain nào; chỉ được tinh chỉnh bằng cs\_val\_tune ở W2–W3; sau đó đóng băng |
+
+### 3.2 Các mâu thuẫn và lỗi đã giải quyết khi hợp nhất
+
+1. **Định nghĩa mIoU:** hai bản khác nhau (lớp có GT > 0 và lớp có TP+FP+FN > 0). Chọn GT > 0 (D12) vì ổn định cho nhóm điều kiện nhỏ; vẫn lưu đủ để tính biến thể kia.
+2. **Rò rỉ khi chọn CNN đại diện:** bản cũ chọn bằng Cityscapes val, mâu thuẫn quy tắc chống rò rỉ. Nay chọn bằng cs\_val\_tune (D15).
+3. **Độ phân giải BDD:** chọn 1024×576 (chia hết 32, không pad) thay cho 910×512 (phải pad).
+4. **Mini-sweep LR:** dùng LR xuất phát theo họ mô hình rồi ×0.5/×1/×2, thay vì một dải chung có thể làm SegFormer mất ổn định.
+5. **Chia tập:** dùng cs\_train\_core (≈ 90%) và giữ cs\_val\_tune để theo dõi, chọn LR và mô hình đại diện; chấp nhận mất ≈ 10% ảnh huấn luyện (ghi ở Hạn chế).
+6. **Phân tích biên:** ma trận nhầm lẫn dải biên được lưu ngay lần đánh giá đầu (D17) để không phải suy luận lại.
+7. **UDA:** thêm đối chứng ngân sách (M0 huấn luyện thêm N/2 chỉ trên nguồn) để tách tác động nhãn giả khỏi tác động huấn luyện thêm; thêm paired bootstrap.
+8. **Số Oracle:** 2 mô hình đại diện (P1), mô hình thứ 3 là P2.
+9. **Lịch:** lịch gốc (tuần 1 = 18/11) đã trôi; dùng mã tuần W1–W8 và 4 chế độ lịch (mục 8) gắn ngày thật khi biết hạn nộp.
+10. **Hạn mức Kaggle “30 giờ”:** chưa chắc, coi là \[XÁC MINH\]; công thức ngân sách dùng số hiển thị trong tài khoản (7.2).
+11. **Số trang và video:** báo cáo mục tiêu 16–18 trang, tuyệt đối ≤ 20; video mục tiêu ≤ 2:50, tuyệt đối ≤ 3:00.
+12. **Mã khung metric:** bản cũ dùng ép kiểu thiếu .long() có thể tràn; mã chuẩn ở Phụ lục C đã sửa và có test.
+
+
+## B. Mục [XÁC MINH] và cách kiểm tra
+
+| # | Mục | Cách kiểm tra | Khi nào | Trạng thái 12/12/2026 |
+|---|---|---|---|---|
+| 1 | Số ảnh, độ phân giải Cityscapes; tên và dung lượng 2 zip | Đếm file sau giải nén, ghi D.4 | W1-03 / W2-02 | chờ số đếm |
+| 2 | Tên lệnh csCreateTrainIdLabelImgs | Chỉ cần nếu không dùng LUT 4.3 | W2 | chưa |
+| 3 | Thành phố trong train (18) và val (3) | Liệt kê thư mục leftImg8bit | W2-02 | chưa |
+| 4 | BDD100K: số ảnh, định dạng, giá trị nhãn | verify_bdd_download.py, sau đó data/check_bdd100k.py | W1-03, W2-02 | chưa |
+| 5 | BDD100K: tên file và trường JSON thuộc tính; tỉ lệ khớp tên | extract_bdd_attrs.py + verify_bdd_download.py | W1-03, W2-02 | chưa |
+| 6 | Thủ tục ACDC | Chỉ đọc trang đăng ký, không tải (P2) | — | không làm |
+| 7 | Hạn mức GPU Kaggle/Colab, phiên tối đa | Đọc số hiển thị trong tài khoản; thực đo | W1-04 | chưa |
+| 8 | API smp, transformers theo phiên bản | pytest + `python -m models.factory` | W1-07 | đạt trên CPU, trọng số ngẫu nhiên (torch 2.15.0, smp 0.6.0, transformers 5.27.1); chưa thử trên GPU |
+| 9 | Checkpoint nvidia/mit-b0, mit-b1; trọng số ImageNet | Smoke test có pretrained | W1-07 | chưa |
+| 10 | Lịch nghỉ Tết 2027 | Thông báo của trường | khi có | chưa |
+| 11 | Hạn nộp, số thành viên | Trả lời email giảng viên | W1-09 | chờ trả lời |
+| 12 | Trích dẫn Phụ lục A | Đối chiếu trang bài báo | W1-08 | dời sang Session 4 |
+| 13 | λ_ent của ADVENT | P2, không làm | — | không làm |
+| 14 | ONNX opset; onnxruntime-gpu khớp CUDA/cuDNN | Xuất và chạy thử khi đo E6 | E6 | chưa |
+| 15 | Quy cách in | Trả lời email | W1-09 | chờ trả lời |
+
+## C. Khác biệt giữa kế hoạch và thực tế (không sửa D1–D23)
+
+- Mục 4.2: trang chính thức BDD100K không dùng được (báo ngày 12/12/2026). Đề xuất dùng mirror Hugging Face (ảnh, mask) và Kaggle (JSON thuộc tính); chờ giảng viên xác nhận.
+- Mục 5.6: thêm `__init__.py` trong các thư mục mã để tránh trùng tên với gói đã cài (không đổi tên file nào).
+- Mục 5.1: `build(name)` có thêm tham số tùy chọn `pretrained=True` để test không phải tải trọng số.
+
+## D. D.1 Trạng thái hiện tại
+
+| Hạng mục | Giá trị |
+| --- | --- |
+| Ngày, tuần | 12/12/2026, trước W1 (W1 từ 14/12) |
+| Hạn nộp; lịch thuyết trình; chế độ lịch | chờ trả lời email |
+| Số thành viên, vai; cách chấm | chưa biết |
+| Kết hợp mã đề; quy cách in; GPU khoa | chờ trả lời email |
+| Cityscapes: đã duyệt / đã tải / thư mục | đã hoàn thành (ghi thêm ngày, thư mục) |
+| BDD100K | chưa có |
+| ACDC | không làm (P2) |
+| Cổng G0–G4 | chưa đạt |
+| Tác vụ đã xong | W1-01, W1-02 |
+| Tác vụ đang làm | W1-03, W1-04 đến W1-07, W1-09 |
+| Run đã xong | chưa có |
+| Mục đã cắt hoặc nén | P2; W1-08 dời sang Session 4 |
+| Bất thường | trang chính thức BDD100K không dùng được |
+| Đang vướng | lấy dữ liệu BDD100K |
+
+## E. Session 1 - số liệu chốt (13/12/2026, thay cho bảng D.1 ở mục D)
+
+### D.1 Trạng thái
+
+| Hạng mục | Giá trị |
+| --- | --- |
+| Cổng G0 | ĐẠT (13/12/2026) |
+| Email giảng viên | gửi 12/12; đồng ý dùng mirror BDD100K; hạn nộp, số thành viên: chưa biết |
+| Cityscapes | đăng ký 10/12; đã tải, D:\datasets\cityscapes |
+| BDD100K | đã tải từ mirror, D:\datasets\bdd100k |
+| Git | 37c377a khóa phiên bản; eb60994 khung repo |
+
+### D.2 và D.3
+
+| Mục | Giá trị |
+| --- | --- |
+| Colab | Tesla T4 15360 MiB, driver 580.82.07, CUDA 13.0 |
+| Kaggle | 2x Tesla T4, driver 580.178.04, CUDA 13.0; hạn mức giờ: chưa ghi |
+| torch / torchvision | 2.14.1+cu130 / 0.29.1+cu130 |
+| smp / transformers / albumentations | 0.6.0 / 5.24.1 / 2.0.8 |
+| opencv / numpy / fvcore | 5.1.0.95 / 2.4.6 / 0.1.5.post20221221 |
+| onnx / onnxruntime-gpu | 1.23.2 / 1.32.0 |
+| Python trên Colab | chưa ghi |
+
+### D.4 Dữ liệu thực tế
+
+| Mục | Giá trị |
+| --- | --- |
+| Cityscapes train / val / test (ảnh = nhãn) | 2975 / 500 / 1525 |
+| BDD100K train / val; kích thước | 7000 / 1000; 1280×720 |
+| BDD100K giá trị nhãn (train, val) | {0..18, 255} |
+| BDD100K revision mirror | 233ec2560094bc5fa8f3b52c05becee98a1cbbd0 |
+| Khớp thuộc tính | train 3426/7000 = 48.94%; val 0/1000 |
+| Ảnh gốc dọc đã xoay (ccw: điểm biên ủng hộ) | train 3d581db5-2564fb7e, 52e3fd10-c205dec2, 78ac84ba-07bd30c2 |
+| Ảnh đã xoay, chiều CHƯA XÁC NHẬN | train 781756b0-61e0a182 (cw); val 80a9e37d-e4548ac1, 9342e334-33d167eb (ccw) |
+
+### D.5 Thay đổi
+
+| Ngày | Mục | Nội dung | Lý do | Bị ảnh hưởng |
+| --- | --- | --- | --- | --- |
+| 12/12/2026 | 4.2 | Nguồn BDD: mirror Hugging Face, thuộc tính từ Kaggle | trang chính thức HTTP 403 | mọi run dùng BDD |
+| 12/12/2026 | 4.2 | Xoay 6 ảnh dọc về 1280×720 | khớp chiều mask | phải lặp lại trên Colab |
+| chờ E0 | 4.6, D13, E2 | bdd_val không có weather/timeofday gốc | khớp 0/1000 | E2, E4 theo điều kiện |
+
+
+## F. Session 2 - số liệu chốt (13/12/2026)
+
+### F.1 Trạng thái
+| Hạng mục | Giá trị |
+| --- | --- |
+| Cổng G1 | CHƯA ĐẠT: còn W2-07, W2-08, xem overlay bằng mắt |
+| Xong (mã + test) | W2-01..06, W2-09; pytest 29/29 |
+| Git | 0d67a59 splits; c1fc8c2 thuộc tính; 9bbd2ba Dataset+E0 (decisions.md trong commit này sai, đã thay bằng mục F) |
+
+### F.4 Dữ liệu thực tế
+| Mục | Giá trị |
+| --- | --- |
+| Cityscapes train / val / test | 2975 / 500 / 1525, ghép 1-1, 18 / 3 / 6 thành phố, nhãn 1024x2048 |
+| Cityscapes nhãn sau ánh xạ | ⊆ {0..18, 255}, đủ 19 lớp; pixel 255: train 11,47%, val 12,55% |
+| BDD thô -> hợp lệ | 7000 -> 6999 (train), 1000 -> 998 (val); nhãn ⊆ {0..18, 255}, đủ 19 lớp |
+| BDD pixel 255 (1280x720) | train 18,72%, val 13,66% |
+| Xoay ccw (data/rotation_fixes.csv) | 3d581db5-2564fb7e, 52e3fd10-c205dec2, 78ac84ba-07bd30c2 |
+| Loại | train 781756b0-61e0a182; val 80a9e37d-e4548ac1, 9342e334-33d167eb |
+| Kích thước chuẩn; gói | CS 1024x512, BDD 1024x576; D:\datasets\data_proc.zip 1803,06 MB |
+| cs_train_core / cs_val_tune / cs_val | 2414 (16 thành phố) / 561 (strasbourg, stuttgart; 18,86%) / 500 |
+| bdd_train_core / val_tune / train_unlab / val | 6499 / 500 / 6999 / 998 |
+| Khớp thuộc tính | train 3426/6999 = 48,95% (JSON train 2972, JSON val 454); val 0/998; attributes.csv 79.863 hàng |
+| Nhãn timeofday của 3426 ảnh khớp | night 137; dawn/dusk 379; daytime 2902; undefined 8 |
+| Proxy L* | tau_L = 26,0 (L*_mean < 26,0 là night_proxy); Youden 0,947; TP 132, FN 5, FP 54, TN 3227; precision night 0,710 |
+| day / night proxy | bdd_train 6649/350; bdd_val_tune 476/24; bdd_val 950/48 |
+| L* trung bình ± độ lệch chuẩn | cs_train_core 32,68±4,56; cs_val 34,24±4,23; bdd_train_core 42,65±10,48; bdd_val 41,41±10,45 |
+| D13 nhóm cuối (chỉ dựa số ảnh) | bdd_val_all 998; bdd_val_day_proxy 950; bdd_val_night_proxy 48 |
+| Ghi chú D13 | night_proxy 48 ảnh thuộc dải 30-99: chỉ tham khảo + CI; GT thiếu rider, bus, train, motorcycle, bicycle. bdd_val_tune_night_proxy 24 ảnh (< 30): chỉ liệt kê. Không có nhóm weather trên bdd_val |
+
+### F.5 Thay đổi
+| Ngày | Mục | Nội dung | Lý do | Bị ảnh hưởng |
+| --- | --- | --- | --- | --- |
+| 13/12/2026 | 4.2 | Loại 781756b0-61e0a182 (train), 80a9e37d-e4548ac1, 9342e334-33d167eb (val); giữ ccw 3 ảnh | không xác nhận được chiều xoay, mask không khớp | bdd_train 6999, bdd_val 998 |
+| 13/12/2026 | 4.6, D13 | bdd_val không có thuộc tính gốc; dùng proxy L*, tau_L = 26,0 hiệu chuẩn trên bdd_train khớp | khớp val 0/998 | E2, E4 chỉ theo day/night proxy |
+| 13/12/2026 | D3 | cs_val_tune = strasbourg + stuttgart (18,86%); cs_train_core 81,1% | tách theo thành phố, seed 42 | ghi vào Hạn chế |
+| 13/12/2026 | D5 | CHỜ QUYẾT ĐỊNH: aug lệch D5 (scale 0,8-1,2; jitter ±0,12/±0,15; crop cả ảnh) | phát hiện khi đối chiếu log | mọi run huấn luyện |

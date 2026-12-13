@@ -1,0 +1,35 @@
+{
+  "seed": 42,
+  "counts": {
+    "cs_train_core": 2414,
+    "cs_val_tune": 561,
+    "cs_val": 500,
+    "bdd_train_core": 6499,
+    "bdd_val_tune": 500,
+    "bdd_train_unlab": 6999,
+    "bdd_val": 998
+  },
+  "cs_val_tune_ratio_pct": 18.86,
+  "cs_val_tune_cities": [
+    "strasbourg",
+    "stuttgart"
+  ],
+  "cs_train_core_cities": [
+    "aachen",
+    "bochum",
+    "bremen",
+    "cologne",
+    "darmstadt",
+    "dusseldorf",
+    "erfurt",
+    "hamburg",
+    "hanover",
+    "jena",
+    "krefeld",
+    "monchengladbach",
+    "tubingen",
+    "ulm",
+    "weimar",
+    "zurich"
+  ]
+}

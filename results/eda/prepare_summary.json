@@ -1,0 +1,135 @@
+{
+  "out_dir": "D:\\datasets\\data_proc",
+  "zip_path": "D:\\datasets\\data_proc.zip",
+  "zip_size_mb": 1803.44,
+  "cityscapes_1024x512": {
+    "train": {
+      "count": 2975,
+      "size_wh": [
+        1024,
+        512
+      ],
+      "unique_labels": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        255
+      ],
+      "absent_classes": [],
+      "ignore_255_pct": 11.4642
+    },
+    "val": {
+      "count": 500,
+      "size_wh": [
+        1024,
+        512
+      ],
+      "unique_labels": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        255
+      ],
+      "absent_classes": [],
+      "ignore_255_pct": 12.5374
+    }
+  },
+  "bdd100k_1024x576": {
+    "train": {
+      "count": 6999,
+      "size_wh": [
+        1024,
+        576
+      ],
+      "unique_labels": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        255
+      ],
+      "absent_classes": [],
+      "ignore_255_pct": 18.6758,
+      "excluded_count": 1
+    },
+    "val": {
+      "count": 998,
+      "size_wh": [
+        1024,
+        576
+      ],
+      "unique_labels": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        255
+      ],
+      "absent_classes": [],
+      "ignore_255_pct": 13.6245,
+      "excluded_count": 2
+    }
+  }
+}

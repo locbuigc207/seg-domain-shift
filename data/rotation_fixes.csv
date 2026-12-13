@@ -1,0 +1,7 @@
+﻿image_id,split,action
+3d581db5-2564fb7e,train,ccw
+52e3fd10-c205dec2,train,ccw
+78ac84ba-07bd30c2,train,ccw
+781756b0-61e0a182,train,exclude
+80a9e37d-e4548ac1,val,exclude
+9342e334-33d167eb,val,exclude
