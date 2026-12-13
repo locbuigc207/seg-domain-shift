@@ -1,0 +1,96 @@
+{
+  "tau_l": 26.0,
+  "photometric_overview": {
+    "cs_train_core": {
+      "n": 2414,
+      "L_mean": 32.68,
+      "L_std": 4.56,
+      "day_proxy": 2190,
+      "night_proxy": 224,
+      "night_proxy_pct": 9.28
+    },
+    "cs_val_tune": {
+      "n": 561,
+      "L_mean": 36.31,
+      "L_std": 2.93,
+      "day_proxy": 558,
+      "night_proxy": 3,
+      "night_proxy_pct": 0.53
+    },
+    "cs_val": {
+      "n": 500,
+      "L_mean": 34.24,
+      "L_std": 4.23,
+      "day_proxy": 485,
+      "night_proxy": 15,
+      "night_proxy_pct": 3.0
+    },
+    "bdd_train_core": {
+      "n": 6499,
+      "L_mean": 42.65,
+      "L_std": 10.48,
+      "day_proxy": 6173,
+      "night_proxy": 326,
+      "night_proxy_pct": 5.02
+    },
+    "bdd_val_tune": {
+      "n": 500,
+      "L_mean": 42.55,
+      "L_std": 10.34,
+      "day_proxy": 476,
+      "night_proxy": 24,
+      "night_proxy_pct": 4.8
+    },
+    "bdd_val": {
+      "n": 998,
+      "L_mean": 41.41,
+      "L_std": 10.45,
+      "day_proxy": 950,
+      "night_proxy": 48,
+      "night_proxy_pct": 4.81
+    }
+  },
+  "d13_locked_slices": [
+    {
+      "slice": "bdd_val_all",
+      "n": 998,
+      "absent_classes": []
+    },
+    {
+      "slice": "bdd_val_day_proxy",
+      "n": 950,
+      "absent_classes": []
+    },
+    {
+      "slice": "bdd_val_night_proxy",
+      "n": 48,
+      "absent_classes": [
+        "rider",
+        "bus",
+        "train",
+        "motorcycle",
+        "bicycle"
+      ]
+    }
+  ],
+  "bdd_val_tune_slices": [
+    {
+      "slice": "bdd_val_tune_all",
+      "n": 500
+    },
+    {
+      "slice": "bdd_val_tune_day_proxy",
+      "n": 476
+    },
+    {
+      "slice": "bdd_val_tune_night_proxy",
+      "n": 24
+    }
+  ],
+  "figures": [
+    "results\\eda\\fig_E0_1_class_distribution.png",
+    "results\\eda\\fig_E0_2_lightness_calibration.png",
+    "results\\eda\\fig_E0_3_bdd_conditions_and_d13.png"
+  ],
+  "notebook": "notebooks\\01_eda.ipynb"
+}

@@ -1,0 +1,7 @@
+eval_split,slice_name,definition,n_images,pct_of_split,n_classes_present_19,absent_classes_19,status_D13
+bdd_val,all,Toàn bộ tập kiểm thử miền đích BDD100K val,998,100.0,19,none,CHỌN (Nhóm chính)
+bdd_val,day_proxy,L*_mean >= 26.0 (ban ngày / đủ sáng),950,95.19,19,none,CHỌN (Nhóm điều kiện sáng)
+bdd_val,night_proxy,L*_mean < 26.0 (ban đêm / thiếu sáng),48,4.81,14,rider;bus;train;motorcycle;bicycle,CHỌN (Nhóm điều kiện tối)
+bdd_val_tune,all,Toàn bộ tập tinh chỉnh ngưỡng BDD100K val_tune,500,100.0,19,none,CHỌN (Tập tinh chỉnh)
+bdd_val_tune,day_proxy,L*_mean >= 26.0 trên bdd_val_tune,476,95.2,19,none,CHỌN (Tinh chỉnh sáng)
+bdd_val_tune,night_proxy,L*_mean < 26.0 trên bdd_val_tune,24,4.8,18,rider,CHỌN (Tinh chỉnh tối)

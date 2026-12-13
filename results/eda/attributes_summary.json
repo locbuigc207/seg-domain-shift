@@ -1,0 +1,125 @@
+{
+  "calibration": {
+    "tau_l": 26.0,
+    "scale": "CIELAB L* [0, 100]",
+    "rule": "l_mean < 26.0 -> night_proxy, else day_proxy",
+    "method": "max_youden_j_on_matched_bdd_train",
+    "calibration_metrics": {
+      "youden_j": 0.947,
+      "night_recall_tpr": 0.9635,
+      "non_night_specificity_tnr": 0.9835,
+      "night_precision": 0.7097,
+      "night_f1": 0.8173,
+      "confusion": {
+        "tp_night": 132,
+        "fn_night": 5,
+        "fp_non_night": 54,
+        "tn_non_night": 3227
+      }
+    },
+    "l_mean_by_timeofday": {
+      "night": {
+        "count": 137,
+        "mean": 11.68,
+        "std": 6.48,
+        "p10": 4.9,
+        "median": 10.09,
+        "p90": 20.89
+      },
+      "dawn_dusk": {
+        "count": 379,
+        "mean": 37.11,
+        "std": 9.37,
+        "p10": 26.36,
+        "median": 36.77,
+        "p90": 50.16
+      },
+      "daytime": {
+        "count": 2902,
+        "mean": 43.12,
+        "std": 7.37,
+        "p10": 34.43,
+        "median": 42.62,
+        "p90": 52.88
+      },
+      "all_non_night": {
+        "count": 3281,
+        "mean": 42.43,
+        "std": 7.87,
+        "p10": 33.41,
+        "median": 42.1,
+        "p90": 52.52
+      }
+    }
+  },
+  "train": {
+    "total": 6999,
+    "matched": 3426,
+    "match_rate_pct": 48.95,
+    "l_mean_overall": {
+      "mean": 42.64,
+      "std": 10.47,
+      "min": 1.49,
+      "median": 42.88,
+      "max": 85.72
+    },
+    "proxy_counts": {
+      "day_proxy": 6649,
+      "night_proxy": 350
+    },
+    "effective_timeofday_counts": {
+      "day_proxy": 3417,
+      "daytime": 2902,
+      "dawn/dusk": 379,
+      "night_proxy": 164,
+      "night": 137
+    },
+    "weather_counts": {
+      "unknown": 3573,
+      "clear": 1197,
+      "undefined": 594,
+      "partly cloudy": 391,
+      "overcast": 715,
+      "snowy": 274,
+      "rainy": 253,
+      "foggy": 2
+    },
+    "scene_counts": {
+      "unknown": 3573,
+      "city street": 2010,
+      "parking lot": 25,
+      "highway": 820,
+      "undefined": 12,
+      "residential": 552,
+      "tunnel": 6,
+      "gas stations": 1
+    }
+  },
+  "val": {
+    "total": 998,
+    "matched": 0,
+    "match_rate_pct": 0.0,
+    "l_mean_overall": {
+      "mean": 41.41,
+      "std": 10.45,
+      "min": 2.6,
+      "median": 41.3,
+      "max": 98.5
+    },
+    "proxy_counts": {
+      "day_proxy": 950,
+      "night_proxy": 48
+    },
+    "effective_timeofday_counts": {
+      "day_proxy": 950,
+      "night_proxy": 48
+    },
+    "weather_counts": {
+      "unknown": 998
+    },
+    "scene_counts": {
+      "unknown": 998
+    }
+  },
+  "zip_updated_mb": 1803.06
+}

@@ -1,0 +1,96 @@
+subset,dimension,category,count,pct
+bdd_train_all,matched,0,3573,51.05
+bdd_train_all,matched,1,3426,48.95
+bdd_train_all,weather,unknown,3573,51.05
+bdd_train_all,weather,clear,1197,17.1
+bdd_train_all,weather,overcast,715,10.22
+bdd_train_all,weather,undefined,594,8.49
+bdd_train_all,weather,partly cloudy,391,5.59
+bdd_train_all,weather,snowy,274,3.91
+bdd_train_all,weather,rainy,253,3.61
+bdd_train_all,weather,foggy,2,0.03
+bdd_train_all,scene,unknown,3573,51.05
+bdd_train_all,scene,city street,2010,28.72
+bdd_train_all,scene,highway,820,11.72
+bdd_train_all,scene,residential,552,7.89
+bdd_train_all,scene,parking lot,25,0.36
+bdd_train_all,scene,undefined,12,0.17
+bdd_train_all,scene,tunnel,6,0.09
+bdd_train_all,scene,gas stations,1,0.01
+bdd_train_all,timeofday,unknown,3573,51.05
+bdd_train_all,timeofday,daytime,2902,41.46
+bdd_train_all,timeofday,dawn/dusk,379,5.42
+bdd_train_all,timeofday,night,137,1.96
+bdd_train_all,timeofday,undefined,8,0.11
+bdd_train_all,timeofday_proxy,day_proxy,6649,95.0
+bdd_train_all,timeofday_proxy,night_proxy,350,5.0
+bdd_train_all,timeofday_effective,day_proxy,3417,48.82
+bdd_train_all,timeofday_effective,daytime,2902,41.46
+bdd_train_all,timeofday_effective,dawn/dusk,379,5.42
+bdd_train_all,timeofday_effective,night_proxy,164,2.34
+bdd_train_all,timeofday_effective,night,137,1.96
+bdd_train_core,matched,0,3298,50.75
+bdd_train_core,matched,1,3201,49.25
+bdd_train_core,weather,unknown,3298,50.75
+bdd_train_core,weather,clear,1122,17.26
+bdd_train_core,weather,overcast,671,10.32
+bdd_train_core,weather,undefined,555,8.54
+bdd_train_core,weather,partly cloudy,360,5.54
+bdd_train_core,weather,snowy,254,3.91
+bdd_train_core,weather,rainy,238,3.66
+bdd_train_core,weather,foggy,1,0.02
+bdd_train_core,scene,unknown,3298,50.75
+bdd_train_core,scene,city street,1884,28.99
+bdd_train_core,scene,highway,754,11.6
+bdd_train_core,scene,residential,522,8.03
+bdd_train_core,scene,parking lot,24,0.37
+bdd_train_core,scene,undefined,10,0.15
+bdd_train_core,scene,tunnel,6,0.09
+bdd_train_core,scene,gas stations,1,0.02
+bdd_train_core,timeofday,unknown,3298,50.75
+bdd_train_core,timeofday,daytime,2702,41.58
+bdd_train_core,timeofday,dawn/dusk,364,5.6
+bdd_train_core,timeofday,night,127,1.95
+bdd_train_core,timeofday,undefined,8,0.12
+bdd_train_core,timeofday_proxy,day_proxy,6173,94.98
+bdd_train_core,timeofday_proxy,night_proxy,326,5.02
+bdd_train_core,timeofday_effective,day_proxy,3153,48.52
+bdd_train_core,timeofday_effective,daytime,2702,41.58
+bdd_train_core,timeofday_effective,dawn/dusk,364,5.6
+bdd_train_core,timeofday_effective,night_proxy,153,2.35
+bdd_train_core,timeofday_effective,night,127,1.95
+bdd_val_tune,matched,0,275,55.0
+bdd_val_tune,matched,1,225,45.0
+bdd_val_tune,weather,unknown,275,55.0
+bdd_val_tune,weather,clear,75,15.0
+bdd_val_tune,weather,overcast,44,8.8
+bdd_val_tune,weather,undefined,39,7.8
+bdd_val_tune,weather,partly cloudy,31,6.2
+bdd_val_tune,weather,snowy,20,4.0
+bdd_val_tune,weather,rainy,15,3.0
+bdd_val_tune,weather,foggy,1,0.2
+bdd_val_tune,scene,unknown,275,55.0
+bdd_val_tune,scene,city street,126,25.2
+bdd_val_tune,scene,highway,66,13.2
+bdd_val_tune,scene,residential,30,6.0
+bdd_val_tune,scene,undefined,2,0.4
+bdd_val_tune,scene,parking lot,1,0.2
+bdd_val_tune,timeofday,unknown,275,55.0
+bdd_val_tune,timeofday,daytime,200,40.0
+bdd_val_tune,timeofday,dawn/dusk,15,3.0
+bdd_val_tune,timeofday,night,10,2.0
+bdd_val_tune,timeofday_proxy,day_proxy,476,95.2
+bdd_val_tune,timeofday_proxy,night_proxy,24,4.8
+bdd_val_tune,timeofday_effective,day_proxy,264,52.8
+bdd_val_tune,timeofday_effective,daytime,200,40.0
+bdd_val_tune,timeofday_effective,dawn/dusk,15,3.0
+bdd_val_tune,timeofday_effective,night_proxy,11,2.2
+bdd_val_tune,timeofday_effective,night,10,2.0
+bdd_val,matched,0,998,100.0
+bdd_val,weather,unknown,998,100.0
+bdd_val,scene,unknown,998,100.0
+bdd_val,timeofday,unknown,998,100.0
+bdd_val,timeofday_proxy,day_proxy,950,95.19
+bdd_val,timeofday_proxy,night_proxy,48,4.81
+bdd_val,timeofday_effective,day_proxy,950,95.19
+bdd_val,timeofday_effective,night_proxy,48,4.81
