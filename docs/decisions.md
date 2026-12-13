@@ -94,3 +94,47 @@
 | Mục đã cắt hoặc nén | P2; W1-08 dời sang Session 4 |
 | Bất thường | trang chính thức BDD100K không dùng được |
 | Đang vướng | lấy dữ liệu BDD100K |
+
+## E. Session 1 - số liệu chốt (13/12/2026, thay cho bảng D.1 ở mục D)
+
+### D.1 Trạng thái
+
+| Hạng mục | Giá trị |
+| --- | --- |
+| Cổng G0 | ĐẠT (13/12/2026) |
+| Email giảng viên | gửi 12/12; đồng ý dùng mirror BDD100K; hạn nộp, số thành viên: chưa biết |
+| Cityscapes | đăng ký 10/12; đã tải, D:\datasets\cityscapes |
+| BDD100K | đã tải từ mirror, D:\datasets\bdd100k |
+| Git | 37c377a khóa phiên bản; eb60994 khung repo |
+
+### D.2 và D.3
+
+| Mục | Giá trị |
+| --- | --- |
+| Colab | Tesla T4 15360 MiB, driver 580.82.07, CUDA 13.0 |
+| Kaggle | 2x Tesla T4, driver 580.178.04, CUDA 13.0; hạn mức giờ: chưa ghi |
+| torch / torchvision | 2.14.1+cu130 / 0.29.1+cu130 |
+| smp / transformers / albumentations | 0.6.0 / 5.24.1 / 2.0.8 |
+| opencv / numpy / fvcore | 5.1.0.95 / 2.4.6 / 0.1.5.post20221221 |
+| onnx / onnxruntime-gpu | 1.23.2 / 1.32.0 |
+| Python trên Colab | chưa ghi |
+
+### D.4 Dữ liệu thực tế
+
+| Mục | Giá trị |
+| --- | --- |
+| Cityscapes train / val / test (ảnh = nhãn) | 2975 / 500 / 1525 |
+| BDD100K train / val; kích thước | 7000 / 1000; 1280×720 |
+| BDD100K giá trị nhãn (train, val) | {0..18, 255} |
+| BDD100K revision mirror | 233ec2560094bc5fa8f3b52c05becee98a1cbbd0 |
+| Khớp thuộc tính | train 3426/7000 = 48.94%; val 0/1000 |
+| Ảnh gốc dọc đã xoay (ccw: điểm biên ủng hộ) | train 3d581db5-2564fb7e, 52e3fd10-c205dec2, 78ac84ba-07bd30c2 |
+| Ảnh đã xoay, chiều CHƯA XÁC NHẬN | train 781756b0-61e0a182 (cw); val 80a9e37d-e4548ac1, 9342e334-33d167eb (ccw) |
+
+### D.5 Thay đổi
+
+| Ngày | Mục | Nội dung | Lý do | Bị ảnh hưởng |
+| --- | --- | --- | --- | --- |
+| 12/12/2026 | 4.2 | Nguồn BDD: mirror Hugging Face, thuộc tính từ Kaggle | trang chính thức HTTP 403 | mọi run dùng BDD |
+| 12/12/2026 | 4.2 | Xoay 6 ảnh dọc về 1280×720 | khớp chiều mask | phải lặp lại trên Colab |
+| chờ E0 | 4.6, D13, E2 | bdd_val không có weather/timeofday gốc | khớp 0/1000 | E2, E4 theo điều kiện |

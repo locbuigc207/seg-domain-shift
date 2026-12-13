@@ -98,6 +98,7 @@ def smoke_test(pretrained=True, device=None, names=MODEL_NAMES):
             assert tuple(out.shape) == (1, NUM_CLASSES, h, w), (name, tuple(out.shape))
             print(f"{name:16s} {h}x{w} raw={tuple(raw.shape)} out={tuple(out.shape)} "
                   f"params={n_params:.2f}M load={load_s:.1f}s vram_infer={vram}")
+            del x, out, raw
         del model
     print("SMOKE PASS")
 
