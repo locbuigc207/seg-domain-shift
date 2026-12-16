@@ -60,7 +60,7 @@ def load_eval_items(eval_set, proc_dir, split_file=None):
     sfile = Path(split_file) if split_file else Path("data/splits") / f"{eval_set}.txt"
     if not sfile.exists():
         raise FileNotFoundError(f"Không tìm thấy danh sách split: {sfile}")
-    stems = [line.strip() for line in sfile.read_text(encoding="utf-8").splitlines() if line.strip()]
+    stems = [line.strip() for line in sfile.read_text(encoding="utf-8-sig").splitlines() if line.strip()]
     base_dir = Path(proc_dir) / ds_folder / sub_split
     img_dir = base_dir / "img"
     lbl_dir = base_dir / "lbl"
@@ -276,14 +276,14 @@ def run_evaluation(args):
         "elapsed_sec": round(time.time() - t0, 3),
     }
 
-    (out_dir / "summary.json").write_text(json.dumps(summary, indent=2, ensure_ascii=False), encoding="utf-8")
+    (out_dir / "summary.json").write_text(json.dumps(summary, indent=2, ensure_ascii=False), encoding="utf-8-sig")
     np.savez_compressed(
         out_dir / "per_image_confusion.npz",
         names=np.asarray(names),
         conf=conf_arr,
         conf_band=band_arr,
     )
-    (out_dir / "meta.json").write_text(json.dumps(meta, indent=2, ensure_ascii=False), encoding="utf-8")
+    (out_dir / "meta.json").write_text(json.dumps(meta, indent=2, ensure_ascii=False), encoding="utf-8-sig")
     print(
         f"[OK] {args.run_id} | {args.eval_set} | n={len(names)} | "
         f"mIoU={summary['miou']:.4f} | pAcc={summary['pixel_acc']:.4f} -> {out_dir}"

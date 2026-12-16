@@ -59,7 +59,7 @@ def load_bdd_attributes(meta_dir, eval_set):
     if not csv_path.exists():
         return {}
     attrs = {}
-    with csv_path.open("r", encoding="utf-8", newline="") as f:
+    with csv_path.open("r", encoding="utf-8-sig", newline="") as f:
         reader = csv.DictReader(f)
         for row in reader:
             img_id = Path(row.get("image_id", "")).stem
@@ -103,9 +103,9 @@ def aggregate_results(raw_dir="results/raw", meta_dir="data/meta", out_csv="resu
     rows = []
 
     for s_path in summary_files:
-        summary = json.loads(s_path.read_text(encoding="utf-8"))
+        summary = json.loads(s_path.read_text(encoding="utf-8-sig"))
         meta_path = s_path.parent / "meta.json"
-        meta = json.loads(meta_path.read_text(encoding="utf-8")) if meta_path.exists() else {}
+        meta = json.loads(meta_path.read_text(encoding="utf-8-sig")) if meta_path.exists() else {}
         npz_path = s_path.parent / "per_image_confusion.npz"
 
         run_id = summary["run_id"]
@@ -179,7 +179,7 @@ def aggregate_results(raw_dir="results/raw", meta_dir="data/meta", out_csv="resu
 
     out_path = Path(out_csv)
     out_path.parent.mkdir(parents=True, exist_ok=True)
-    with out_path.open("w", encoding="utf-8", newline="") as f:
+    with out_path.open("w", encoding="utf-8-sig", newline="") as f:
         writer = csv.DictWriter(f, fieldnames=MASTER_COLUMNS)
         writer.writeheader()
         writer.writerows(rows)
