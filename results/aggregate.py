@@ -179,7 +179,7 @@ def aggregate_results(raw_dir="results/raw", meta_dir="data/meta", out_csv="resu
 
     out_path = Path(out_csv)
     out_path.parent.mkdir(parents=True, exist_ok=True)
-    with out_path.open("w", encoding="utf-8-sig", newline="") as f:
+    with out_path.open("w", encoding="utf-8", newline="") as f:
         writer = csv.DictWriter(f, fieldnames=MASTER_COLUMNS)
         writer.writeheader()
         writer.writerows(rows)
