@@ -1,0 +1,9 @@
+run_id: DBG-unet_r34-cs-src-s42
+exp: DBG
+seed: 42
+model: {name: unet_r34, init: imagenet}
+data: {train: cs_train_core, monitor: cs_val_tune, train_subset: 50, base_hw: [512, 1024], crop: 512}
+train: {iters: 200, batch_size: 8, accum: 1, amp: true, optimizer: adamw, lr_enc: 1.0e-4, lr_dec: 1.0e-3, weight_decay: 0.01, poly_power: 0.9, warmup_iters: 10, grad_clip: 1.0, ckpt_every: 100, monitor_every: 200}
+loss: {name: ce, ignore_index: 255}
+aug: {preset: light}
+adapt: {method: none}

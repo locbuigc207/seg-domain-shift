@@ -25,10 +25,12 @@ class BDD100KDataset(Dataset):
         self,
         proc_dir: str | Path = r"D:\datasets\data_proc",
         split: str = "bdd_val",
-        splits_dir: str | Path | None = r"data\splits",
+        splits_dir: str | Path | None = Path(__file__).resolve().parent / "splits",
         augment: bool = False,
         target_hw: tuple[int, int] = (576, 1024),
         seed: int = 42,
+        crop_hw: tuple[int, int] = (512, 512),
+        aug_preset: str = "light",
     ) -> None:
         if split not in BDD_SPLIT_SUBDIR:
             raise ValueError(f"Split BDD100K không hợp lệ: {split}. Hỗ trợ: {list(BDD_SPLIT_SUBDIR)}")
@@ -36,6 +38,10 @@ class BDD100KDataset(Dataset):
         self.split = split
         self.augment = augment
         self.target_hw = target_hw
+        self.crop_hw = tuple(crop_hw)
+        self.seed = seed
+        # "none" chỉ cắt ngẫu nhiên, dùng cho phép thử overfit (5.8)
+        self.aug_kw = {"light": {}, "none": {"scale_range": (1.0, 1.0), "jitter": 0.0, "flip_p": 0.0}}[aug_preset]
         self.rng = random.Random(seed)
 
         sub = BDD_SPLIT_SUBDIR[split]
@@ -57,7 +63,7 @@ class BDD100KDataset(Dataset):
     def __len__(self) -> int:
         return len(self.stems)
 
-    def get_with_id(self, index: int) -> tuple[torch.Tensor, torch.Tensor, str]:
+    def get_with_id(self, index: int, rng: random.Random | None = None) -> tuple[torch.Tensor, torch.Tensor, str]:
         stem = self.stems[index]
         img_path = self.img_dir / f"{stem}.jpg"
         lbl_path = self.lbl_dir / f"{stem}.png"
@@ -70,15 +76,19 @@ class BDD100KDataset(Dataset):
         # Chuyển BGR -> RGB trước khi tăng cường và chuẩn hóa ImageNet
         rgb = cv2.cvtColor(bgr, cv2.COLOR_BGR2RGB)
         if self.augment:
-            rgb, mask = apply_light_aug_d5(rgb, mask, target_hw=self.target_hw, rng=self.rng)
+            rgb, mask = apply_light_aug_d5(rgb, mask, target_hw=self.crop_hw, rng=rng or self.rng, **self.aug_kw)
         elif rgb.shape[:2] != self.target_hw:
             th, tw = self.target_hw
             rgb = cv2.resize(rgb, (tw, th), interpolation=cv2.INTER_AREA)
             mask = cv2.resize(mask, (tw, th), interpolation=cv2.INTER_NEAREST)
 
-        img_t, mask_t = to_normalized_tensors(rgb, mask)
+        img_t, mask_t = to_normalized_tensors(rgb, mask, pad_to=self.crop_hw if self.augment else None)
         return img_t, mask_t, stem
 
-    def __getitem__(self, index: int) -> tuple[torch.Tensor, torch.Tensor]:
-        img_t, mask_t, _ = self.get_with_id(index)
+    def __getitem__(self, index) -> tuple[torch.Tensor, torch.Tensor]:
+        rng = None
+        if isinstance(index, tuple):  # từ ResumableSampler
+            index, draw = index
+            rng = random.Random(f"{self.seed}-{draw}")
+        img_t, mask_t, _ = self.get_with_id(index, rng)
         return img_t, mask_t

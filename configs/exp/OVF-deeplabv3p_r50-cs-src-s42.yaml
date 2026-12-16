@@ -1,0 +1,9 @@
+run_id: OVF-deeplabv3p_r50-cs-src-s42
+exp: OVF
+seed: 42
+model: {name: deeplabv3p_r50, init: imagenet}
+data: {train: cs_train_core, monitor: train_subset, train_subset: 20, base_hw: [512, 1024], crop: 512}
+train: {iters: 600, batch_size: 8, accum: 1, amp: true, optimizer: adamw, lr_enc: 1.0e-4, lr_dec: 1.0e-3, weight_decay: 0.01, poly_power: 0.9, warmup_iters: 30, grad_clip: 1.0, ckpt_every: 100, monitor_every: 100}
+loss: {name: ce, ignore_index: 255}
+aug: {preset: none}
+adapt: {method: none}

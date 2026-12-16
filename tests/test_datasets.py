@@ -8,7 +8,7 @@ import torch
 
 from data.bdd100k import BDD100KDataset
 from data.cityscapes import CityscapesDataset
-from data.dataset_utils import apply_light_aug_d5, render_overlay
+from data.dataset_utils import apply_light_aug_d5, render_overlay, to_normalized_tensors
 
 
 def _setup_mock_proc(tmp_path: Path) -> tuple[Path, Path]:
@@ -73,9 +73,10 @@ def test_light_aug_d5_pads_mask_with_255():
     mask = np.zeros((512, 1024), dtype=np.uint8)  # Toàn bộ lớp 0 (road)
     # Ép scale < 1.0 (0.8..0.8) để kiểm tra phần viền đệm bắt buộc phải có giá trị 255
     aug_rgb, aug_mask = apply_light_aug_d5(
-        rgb, mask, target_hw=(512, 1024), rng=random.Random(7), scale_range=(0.8, 0.8)
+        rgb, mask, target_hw=(512, 512), rng=random.Random(7), scale_range=(0.5, 0.5)
     )
-    assert aug_rgb.shape == (512, 1024, 3)
-    assert aug_mask.shape == (512, 1024)
-    assert 255 in np.unique(aug_mask), "Phần đệm khi thu nhỏ ảnh phải mang nhãn 255 (IGNORE)"
-    assert set(np.unique(aug_mask)).issubset({0, 255})
+    assert aug_rgb.shape == (256, 512, 3)  # chưa đệm
+    img_t, mask_t = to_normalized_tensors(aug_rgb, aug_mask, pad_to=(512, 512))
+    assert img_t.shape == (3, 512, 512) and mask_t.shape == (512, 512)
+    assert torch.all(img_t[:, 256:, :] == 0), "D5: ảnh đệm 0 SAU chuẩn hóa"
+    assert torch.all(mask_t[256:, :] == 255) and torch.all(mask_t[:256, :] == 0)

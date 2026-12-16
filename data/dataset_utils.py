@@ -53,71 +53,81 @@ def read_split_stems(split_file: Path) -> list[str]:
 def apply_light_aug_d5(
     rgb: np.ndarray,
     mask: np.ndarray,
-    target_hw: tuple[int, int],
+    target_hw: tuple[int, int] = (512, 512),
     rng: random.Random | None = None,
-    scale_range: tuple[float, float] = (0.8, 1.2),
+    scale_range: tuple[float, float] = (0.5, 2.0),
+    jitter: float = 0.2,
+    flip_p: float = 0.5,
 ) -> tuple[np.ndarray, np.ndarray]:
-    """Tăng cường nhẹ D5: lật ngang, co giãn ngẫu nhiên, đệm mask=255, cắt về target_hw, chỉnh sáng/màu nhẹ."""
-    if rng is None:
-        rng = random.Random()
-    target_h, target_w = target_hw
+    """D5 mức nhẹ: scale 0.5-2.0 -> crop -> lật ngang -> jitter sáng/tương phản/bão hòa.
 
-    # 1. Lật ngang ngẫu nhiên (p = 0.5)
-    if rng.random() < 0.5:
-        rgb = np.ascontiguousarray(rgb[:, ::-1, :])
-        mask = np.ascontiguousarray(mask[:, ::-1])
+    Trả uint8 có kích thước <= target_hw. Phần thiếu được đệm SAU chuẩn hóa
+    bởi to_normalized_tensors(pad_to=...), đúng D5 (ảnh đệm 0, nhãn đệm 255).
+    """
+    rng = rng or random.Random()
+    th, tw = target_hw
 
-    # 2. Co giãn ngẫu nhiên trong scale_range
-    scale = rng.uniform(scale_range[0], scale_range[1])
+    scale = rng.uniform(*scale_range)
     h, w = rgb.shape[:2]
-    new_h = max(1, int(round(h * scale)))
-    new_w = max(1, int(round(w * scale)))
-    if (new_h, new_w) != (h, w):
+    nh, nw = max(1, round(h * scale)), max(1, round(w * scale))
+    if (nh, nw) != (h, w):
         interp = cv2.INTER_AREA if scale < 1.0 else cv2.INTER_LINEAR
-        rgb = cv2.resize(rgb, (new_w, new_h), interpolation=interp)
-        mask = cv2.resize(mask, (new_w, new_h), interpolation=cv2.INTER_NEAREST)
+        rgb = cv2.resize(rgb, (nw, nh), interpolation=interp)
+        mask = cv2.resize(mask, (nw, nh), interpolation=cv2.INTER_NEAREST)
 
-    # 3. Đệm nếu nhỏ hơn target_hw: ảnh đệm 0, nhãn đệm 255 (IGNORE)
-    cur_h, cur_w = rgb.shape[:2]
-    pad_h = max(0, target_h - cur_h)
-    pad_w = max(0, target_w - cur_w)
-    if pad_h > 0 or pad_w > 0:
-        rgb = cv2.copyMakeBorder(rgb, 0, pad_h, 0, pad_w, cv2.BORDER_CONSTANT, value=(0, 0, 0))
-        mask = cv2.copyMakeBorder(mask, 0, pad_h, 0, pad_w, cv2.BORDER_CONSTANT, value=int(IGNORE))
+    y0 = rng.randint(0, max(0, nh - th))
+    x0 = rng.randint(0, max(0, nw - tw))
+    rgb = rgb[y0 : y0 + th, x0 : x0 + tw]
+    mask = mask[y0 : y0 + th, x0 : x0 + tw]
 
-    # 4. Cắt ngẫu nhiên về đúng kích thước target_hw
-    cur_h, cur_w = rgb.shape[:2]
-    y0 = rng.randint(0, cur_h - target_h) if cur_h > target_h else 0
-    x0 = rng.randint(0, cur_w - target_w) if cur_w > target_w else 0
-    rgb = rgb[y0 : y0 + target_h, x0 : x0 + target_w]
-    mask = mask[y0 : y0 + target_h, x0 : x0 + target_w]
+    if rng.random() < flip_p:
+        rgb, mask = rgb[:, ::-1], mask[:, ::-1]
 
-    # 5. Biến đổi quang trắc nhẹ (chỉ tác động lên ảnh RGB)
-    if rng.random() < 0.8:
-        img_f = rgb.astype(np.float32) / 255.0
-        # Độ sáng (+/- 0.12)
-        img_f = img_f + rng.uniform(-0.12, 0.12)
-        # Độ tương phản ([0.85, 1.15])
-        alpha_c = rng.uniform(0.85, 1.15)
-        mean_val = img_f.mean(axis=(0, 1), keepdims=True)
-        img_f = (img_f - mean_val) * alpha_c + mean_val
-        # Độ bão hòa màu ([0.85, 1.15])
-        alpha_s = rng.uniform(0.85, 1.15)
-        gray = img_f.mean(axis=2, keepdims=True)
-        img_f = (img_f - gray) * alpha_s + gray
-        rgb = np.clip(img_f * 255.0, 0.0, 255.0).astype(np.uint8)
+    if jitter > 0:
+        luma = np.array([0.299, 0.587, 0.114], dtype=np.float32)
+        img = rgb.astype(np.float32)
+        img = np.clip(img * rng.uniform(1 - jitter, 1 + jitter), 0, 255)          # độ sáng
+        mean = float((img @ luma).mean())
+        img = np.clip((img - mean) * rng.uniform(1 - jitter, 1 + jitter) + mean, 0, 255)  # tương phản
+        gray = (img @ luma)[..., None]
+        img = np.clip((img - gray) * rng.uniform(1 - jitter, 1 + jitter) + gray, 0, 255)  # bão hòa
+        rgb = img.astype(np.uint8)
 
     return np.ascontiguousarray(rgb), np.ascontiguousarray(mask)
 
 
-def to_normalized_tensors(rgb: np.ndarray, mask: np.ndarray) -> tuple[torch.Tensor, torch.Tensor]:
-    """Chuyển ảnh RGB uint8 (H,W,3) sang float32 (3,H,W) chuẩn hóa ImageNet và mask sang int64 (H,W)."""
+def to_normalized_tensors(
+    rgb: np.ndarray, mask: np.ndarray, pad_to: tuple[int, int] | None = None
+) -> tuple[torch.Tensor, torch.Tensor]:
+    """RGB uint8 -> float32 (3,H,W) chuẩn hóa ImageNet; mask -> int64 (H,W). pad_to: đệm ảnh 0, nhãn 255."""
     validate_label(mask)
-    img_f = rgb.astype(np.float32) / 255.0
-    img_norm = (img_f - IMAGENET_MEAN) / IMAGENET_STD
-    img_t = torch.from_numpy(np.transpose(img_norm, (2, 0, 1))).contiguous()
+    img_f = (rgb.astype(np.float32) / 255.0 - IMAGENET_MEAN) / IMAGENET_STD
+    img_t = torch.from_numpy(np.transpose(img_f, (2, 0, 1))).contiguous()
     mask_t = torch.from_numpy(mask.astype(np.int64)).contiguous()
+    if pad_to is not None:
+        ph, pw = pad_to[0] - mask_t.shape[0], pad_to[1] - mask_t.shape[1]
+        if ph > 0 or pw > 0:
+            pad = (0, max(0, pw), 0, max(0, ph))
+            img_t = torch.nn.functional.pad(img_t, pad, value=0.0)
+            mask_t = torch.nn.functional.pad(mask_t, pad, value=int(IGNORE))
     return img_t, mask_t
+
+
+class ResumableSampler(torch.utils.data.Sampler):
+    """Sampler vô hạn, phát (index, số_thứ_tự_mẫu). Vị trí k chỉ phụ thuộc (seed, k) nên resume khớp tuyệt đối."""
+
+    def __init__(self, n: int, seed: int = 42, start: int = 0) -> None:
+        self.n, self.seed, self.start = n, seed, start
+
+    def __iter__(self):
+        k, epoch, perm = self.start, -1, None
+        while True:
+            if k // self.n != epoch:
+                epoch = k // self.n
+                g = torch.Generator().manual_seed(self.seed * 100003 + epoch)
+                perm = torch.randperm(self.n, generator=g).tolist()
+            yield perm[k % self.n], k
+            k += 1
 
 
 def denormalize_image(img_t: torch.Tensor) -> np.ndarray:
@@ -171,13 +181,13 @@ def verify_all_datasets_4_8(
 
     checks = [
         ("cityscapes", "cs_train_core", False, (512, 1024), True),
-        ("cityscapes", "cs_train_core", True, (512, 1024), False),
+        ("cityscapes", "cs_train_core", True, (512, 512), False),
         ("cityscapes", "cs_val_tune", False, (512, 1024), False),
         ("cityscapes", "cs_val", False, (512, 1024), True),
         ("bdd100k", "bdd_train_core", False, (576, 1024), True),
-        ("bdd100k", "bdd_train_core", True, (576, 1024), False),
+        ("bdd100k", "bdd_train_core", True, (512, 512), False),
         ("bdd100k", "bdd_val_tune", False, (576, 1024), False),
-        ("bdd100k", "bdd_train_unlab", True, (576, 1024), False),
+        ("bdd100k", "bdd_train_unlab", True, (512, 512), False),
         ("bdd100k", "bdd_val", False, (576, 1024), True),
     ]
 
