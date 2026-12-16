@@ -1,0 +1,35 @@
+run_id: T04-unet_r34-cs-src-s42
+exp: T04
+seed: 42
+model:
+  name: unet_r34
+  init: imagenet
+data:
+  train: cs_train_core
+  monitor: cs_val_tune
+  train_subset: null
+  base_hw:
+  - 512
+  - 1024
+  crop: 512
+train:
+  iters: 4000
+  batch_size: 8
+  accum: 1
+  amp: true
+  optimizer: adamw
+  lr_enc: 5.0e-05
+  lr_dec: 0.0005
+  weight_decay: 0.01
+  poly_power: 0.9
+  warmup_iters: 200
+  grad_clip: 1.0
+  ckpt_every: 2000
+  monitor_every: 1000
+loss:
+  name: ce
+  ignore_index: 255
+aug:
+  preset: light
+adapt:
+  method: none

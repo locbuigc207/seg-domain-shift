@@ -176,3 +176,23 @@
 | 13/12/2026 | 4.6, D13 | bdd_val không có thuộc tính gốc; dùng proxy L*, tau_L = 26,0 hiệu chuẩn trên bdd_train khớp | khớp val 0/998 | E2, E4 chỉ theo day/night proxy |
 | 13/12/2026 | D3 | cs_val_tune = strasbourg + stuttgart (18,86%); cs_train_core 81,1% | tách theo thành phố, seed 42 | ghi vào Hạn chế |
 | 13/12/2026 | D5 | CHỜ QUYẾT ĐỊNH: aug lệch D5 (scale 0,8-1,2; jitter ±0,12/±0,15; crop cả ảnh) | phát hiện khi đối chiếu log | mọi run huấn luyện |
+## F. Session 3 - s? li?u ch?t W2-07, W2-08 v? C?ng G1 (16/12/2026)
+
+### D.1 Tr?ng th?i ti?n ??
+| H?ng m?c | Gi? tr? |
+| --- | --- |
+| C?ng G1 | **??T** (16/12/2026) |
+| W2-07a / W2-07b | Xong (`33c25fc` / `39fcd05`), `38 passed` tr?n Windows & Colab |
+| W2-07c (Sanity 5.8) | ??t c? 5 m?c tr?n Tesla T4: DBG 50 ?nh (`mIoU=0.3345`), OVF 20 ?nh (`loss 2.2905->0.06809, pAcc=0.9771, mIoU=0.7500`), GT->GT (`mIoU=1.000000`), t?ng `per_image_confusion` kh?p `summary.json`, resume `--stop_at 100` -> `200` li?n t?c |
+| W2-08 (Ch?t ng?n s?ch) | Ch?t **`N_iter = 16.000`** (Oracle `16.000`, UDA/M0 `8.000`); **`batch_size = 8, accum = 1, amp = true`** cho c? 3 m? h?nh ch?nh |
+| T?c v? ti?p theo | `W3-01`: Mini-sweep LR `T01?T09` (`4.000 iter`/run) ch?n LR tr?n `cs_val_tune` |
+
+### D.2 B?ng ?o t?c ?? & b? nh? th?c t? (Tesla T4, 1024?512, crop 512, batch 8?1, AMP fp16, aug=light)
+| M? h?nh | B?A | sec/iter | sec/1k iter | VRAM ??nh (MB) | eval ms/?nh | Th?i gian 8k | Th?i gian 16k |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| `deeplabv3p_r50` | 8?1 | 0.3368 | 336.8 | 3414 | 318.7 | 44.9 ph | 89.8 ph (1.50 h) |
+| `unet_r34` | 8?1 | 0.3134 | 313.4 | 3104 | 303.2 | 41.8 ph | 83.6 ph (1.39 h) |
+| `segformer_b1` | 8?1 | 0.3030 | 303.0 | 3399 | 308.6 | 40.4 ph | 80.8 ph (1.35 h) |
+
+### D.3 Ghi ch? m?i tr??ng b? sung
+* Colab runtime: `Python 3.13.18`, `torch 2.14.1+cu130`, `torchvision 0.29.1+cu130`, `segmentation-models-pytorch 0.6.0`, `transformers 5.24.1`, `numpy 2.4.6`, GPU `Tesla T4` (`39fcd05`).
