@@ -276,14 +276,14 @@ def run_evaluation(args):
         "elapsed_sec": round(time.time() - t0, 3),
     }
 
-    (out_dir / "summary.json").write_text(json.dumps(summary, indent=2, ensure_ascii=False), encoding="utf-8-sig")
+    (out_dir / "summary.json").write_text(json.dumps(summary, indent=2, ensure_ascii=False), encoding="utf-8")
     np.savez_compressed(
         out_dir / "per_image_confusion.npz",
         names=np.asarray(names),
         conf=conf_arr,
         conf_band=band_arr,
     )
-    (out_dir / "meta.json").write_text(json.dumps(meta, indent=2, ensure_ascii=False), encoding="utf-8-sig")
+    (out_dir / "meta.json").write_text(json.dumps(meta, indent=2, ensure_ascii=False), encoding="utf-8")
     print(
         f"[OK] {args.run_id} | {args.eval_set} | n={len(names)} | "
         f"mIoU={summary['miou']:.4f} | pAcc={summary['pixel_acc']:.4f} -> {out_dir}"
