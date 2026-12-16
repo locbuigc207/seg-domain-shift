@@ -1,0 +1,35 @@
+run_id: E1-segformer_b0-cs-src-s43
+exp: E1
+seed: 43
+model:
+  name: segformer_b0
+  init: imagenet
+data:
+  train: cs_train_core
+  monitor: cs_val_tune
+  train_subset: null
+  base_hw:
+  - 512
+  - 1024
+  crop: 512
+train:
+  iters: 16000
+  batch_size: 8
+  accum: 1
+  amp: true
+  optimizer: adamw
+  lr_enc: 6.0e-05
+  lr_dec: 0.0006
+  weight_decay: 0.01
+  poly_power: 0.9
+  warmup_iters: 500
+  grad_clip: 1.0
+  ckpt_every: 4000
+  monitor_every: 4000
+loss:
+  name: ce
+  ignore_index: 255
+aug:
+  preset: light
+adapt:
+  method: none

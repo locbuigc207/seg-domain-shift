@@ -196,3 +196,20 @@
 
 ### D.3 Ghi ch? m?i tr??ng b? sung
 * Colab runtime: `Python 3.13.18`, `torch 2.14.1+cu130`, `torchvision 0.29.1+cu130`, `segmentation-models-pytorch 0.6.0`, `transformers 5.24.1`, `numpy 2.4.6`, GPU `Tesla T4` (`39fcd05`).
+## G. Session 4 - ch?t Sweep LR W3-01 v? c?u h?nh E1 (16/12/2026)
+
+### K?t qu? Mini-sweep LR W3-01 (cs_val_tune, n=561, 4.000 iter)
+| Run ID | M? h?nh | H? s? LR | `lr_enc` | `lr_dec` | `mIoU` | 95% CI | `pAcc` | Quy?t ??nh |
+| --- | --- | --- | ---: | ---: | ---: | --- | ---: | --- |
+| `T01-deeplabv3p_r50-cs-src-s42` | `deeplabv3p_r50` | ?0.5 | 5.0e-5 | 5.0e-4 | 0.6417 | [0.6212, 0.6571] | 0.9400 | ? |
+| `T02-deeplabv3p_r50-cs-src-s42` | `deeplabv3p_r50` | ?1.0 | 1.0e-4 | 1.0e-3 | **0.6434** | [0.6189, 0.6632] | 0.9414 | **CH?T cho E1/E3/E4** |
+| `T03-deeplabv3p_r50-cs-src-s42` | `deeplabv3p_r50` | ?2.0 | 2.0e-4 | 2.0e-3 | 0.6362 | [0.6160, 0.6507] | 0.9416 | ? |
+| `T04-unet_r34-cs-src-s42` | `unet_r34` | ?0.5 | 5.0e-5 | 5.0e-4 | **0.5949** | [0.5811, 0.6062] | 0.9375 | **CH?T cho E1/E3/E4** |
+| `T05-unet_r34-cs-src-s42` | `unet_r34` | ?1.0 | 1.0e-4 | 1.0e-3 | 0.5909 | [0.5744, 0.6048] | 0.9384 | ? |
+| `T06-unet_r34-cs-src-s42` | `unet_r34` | ?2.0 | 2.0e-4 | 2.0e-3 | 0.5277 | [0.5155, 0.5385] | 0.9354 | ? |
+| `T07-segformer_b1-cs-src-s42` | `segformer_b1` | ?0.5 | 3.0e-5 | 3.0e-4 | 0.6195 | [0.5994, 0.6346] | 0.9337 | ? |
+| `T08-segformer_b1-cs-src-s42` | `segformer_b1` | ?1.0 | 6.0e-5 | 6.0e-4 | 0.6394 | [0.6177, 0.6567] | 0.9383 | ? |
+| `T09-segformer_b1-cs-src-s42` | `segformer_b1` | ?2.0 | 1.2e-4 | 1.2e-3 | **0.6427** | [0.6194, 0.6640] | 0.9408 | **CH?T cho E1/E3/E4** |
+
+* M? h?nh nh? (`segformer_b0`: `6.0e-5 / 6.0e-4`; `deeplabv3p_mnv2`: `1.0e-4 / 1.0e-3`) d?ng m?c kh?i ?i?m D7.
+* M?i run E1 hu?n luy?n `16.000 iter` (`warmup_iters = 500`), ??nh gi? checkpoint cu?i (`last.pt`) tr?n `cs_val_tune`, `cs_val` v? `bdd_val`.
