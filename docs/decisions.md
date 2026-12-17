@@ -213,3 +213,18 @@
 
 * M? h?nh nh? (`segformer_b0`: `6.0e-5 / 6.0e-4`; `deeplabv3p_mnv2`: `1.0e-4 / 1.0e-3`) d?ng m?c kh?i ?i?m D7.
 * M?i run E1 hu?n luy?n `16.000 iter` (`warmup_iters = 500`), ??nh gi? checkpoint cu?i (`last.pt`) tr?n `cs_val_tune`, `cs_val` v? `bdd_val`.
+### K?t qu? E1 ch?nh th?c (phi?n Commit c? checkpoint, 16.000 iter, 17/12/2026)
+| Run ID | `cs_val_tune` mIoU | `cs_val` mIoU | `bdd_val` mIoU | `bdd_val` pAcc | `? mIoU` (`bdd ? cs`) |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| `E1-deeplabv3p_mnv2-cs-src-s42` | 0.6493 | 0.6558 | 0.3864 | 0.8505 | -0.2694 |
+| `E1-deeplabv3p_r50-cs-src-s42` | 0.6916 | **0.7076** | 0.4095 | 0.8291 | -0.2981 |
+| `E1-unet_r34-cs-src-s42` | 0.6655 | 0.6875 | 0.4172 | 0.8752 | -0.2703 |
+| `E1-segformer_b0-cs-src-s42` | 0.6434 | 0.6600 | 0.4247 | 0.8656 | -0.2353 |
+| `E1-segformer_b0-cs-src-s43` | 0.6453 | 0.6493 | 0.4234 | 0.8648 | -0.2259 |
+| `E1-segformer_b0-cs-src-s44` | 0.6432 | 0.6446 | 0.4235 | 0.8686 | -0.2211 |
+| `E1-segformer_b1-cs-src-s42` | **0.6976** | 0.7047 | **0.4503** | **0.8788** | -0.2544 |
+
+* **Nhi?u hu?n luy?n D13 (`segformer_b0`, seeds 42/43/44):** `cs_val_tune` = `0.6440 ? 0.0012` (spread `0.0022`); `cs_val` = `0.6513 ? 0.0079` (spread `0.0154`); `bdd_val` = `0.4239 ? 0.0007` (spread `0.0013`).
+* **Ch?t m? h?nh ??i di?n D15:** Tr?n `cs_val_tune`, `deeplabv3p_r50` (`0.6916`) v??t `unet_r34` (`0.6655`) l? `+0.0261` mIoU. C?p ??i di?n P1 cho **E3 Oracle** v? **E4 UDA** l? **`segformer_b1`** v? **`deeplabv3p_r50`**.
+* **Artifact ??nh gi?:** `evaluate.py` xu?t b? 3 t?p `meta.json`, `summary.json`, `per_image_confusion.npz` (?? 21/21 l??t E1 + 9/9 l??t T01?T09 trong `results/master.csv` UTF-8 kh?ng BOM).
+* **E3 Oracle:** Gi? nguy?n `N_iter = 16.000`, `warmup = 500`, `batch = 8?1`, `amp = true`, LR kh?a t? W3-01 (`T02`, `T09`), d?ng `base_hw = [576, 1024]` v? `crop = 512` ??ng t? l? g?c `bdd100k_1024x576`.
