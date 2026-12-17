@@ -20,9 +20,13 @@ import torch.nn.functional as F
 import yaml
 from torch.utils.data import DataLoader
 
+from torch.utils.data import Dataset
+
 from data.bdd100k import BDD100KDataset
 from data.cityscapes import CityscapesDataset
-from data.dataset_utils import ResumableSampler
+from data.dataset_utils import IMAGENET_MEAN, IMAGENET_STD, ResumableSampler, read_split_stems
+from fda import apply_fda_torch
+from pseudo_label import CBSTThresholdTracker, apply_strong_aug_torch, init_ema, update_ema
 from metrics.miou import miou, new_confusion, pixel_acc, update_confusion
 from models.factory import build, forward_logits, param_groups, poly_lr_factor
 from utils.seed import set_seed
@@ -45,8 +49,17 @@ def load_config(path):
         raise ValueError(f"data.monitor='{d.get('monitor')}' bị cấm (rò rỉ, D3)")
     if d.get("monitor") == "train_subset" and not d.get("train_subset"):
         raise ValueError("monitor=train_subset cần data.train_subset")
-    if cfg["adapt"]["method"] != "none":
-        raise NotImplementedError("adapt.method p1/cbst/ctrl sẽ cài ở Session 6")
+    adapt = cfg["adapt"]
+    method = adapt["method"]
+    if method not in {"none", "ctrl", "cbst", "p1"}:
+        raise ValueError(f"adapt.method không hợp lệ: {method}")
+    if method in {"ctrl", "cbst", "p1"} and not adapt.get("init_ckpt"):
+        raise ValueError(f"adapt.method={method} yêu cầu adapt.init_ckpt")
+    if method in {"cbst", "p1"}:
+        if adapt.get("target_split") != "bdd_train_unlab":
+            raise ValueError("D14: UDA chỉ được phép dùng target_split='bdd_train_unlab'")
+        if d.get("monitor") in {"bdd_val", "bdd_val_tune"}:
+            raise ValueError("D14: UDA không được dùng nhãn BDD để monitor")
     if cfg["loss"]["name"] != "ce":
         raise NotImplementedError("Dice/OHEM chỉ ở E7")
     return cfg
@@ -58,6 +71,56 @@ def make_dataset(split, data_root, cfg, augment):
     return cls(proc_dir=data_root, split=split, splits_dir=ROOT / "data" / "splits", augment=augment,
                target_hw=tuple(d["base_hw"]), seed=seed, crop_hw=(d["crop"], d["crop"]),
                aug_preset=cfg["aug"]["preset"])
+
+
+class UnlabeledBDDDataset(Dataset):
+    """Chỉ đọc ảnh bdd_train_unlab; TUYỆT ĐỐI không mở thư mục lbl (D3, D14)."""
+
+    def __init__(self, proc_dir, split="bdd_train_unlab", splits_dir=None, crop_hw=(512, 512), seed=42):
+        if split != "bdd_train_unlab":
+            raise ValueError(f"Chỉ hỗ trợ split bdd_train_unlab, nhận: {split}")
+        self.img_dir = Path(proc_dir) / "bdd100k_1024x576" / "train" / "img"
+        if not self.img_dir.is_dir():
+            raise FileNotFoundError(f"Thiếu thư mục ảnh BDD không nhãn: {self.img_dir}")
+        sp_dir = Path(splits_dir) if splits_dir is not None else (ROOT / "data" / "splits")
+        self.stems = read_split_stems(sp_dir / f"{split}.txt")
+        self.crop_hw = tuple(crop_hw)
+        self.seed = int(seed)
+        self.rng = random.Random(seed)
+
+    def __len__(self):
+        return len(self.stems)
+
+    def _find_img(self, stem):
+        for ext in (".jpg", ".png", ".jpeg"):
+            p = self.img_dir / f"{stem}{ext}"
+            if p.exists():
+                return p
+        raise FileNotFoundError(f"Không thấy ảnh đích cho stem={stem} trong {self.img_dir}")
+
+    def __getitem__(self, index):
+        if isinstance(index, (tuple, list)):
+            idx, sample_k = int(index[0]), int(index[1])
+            rng = random.Random(self.seed * 100003 + sample_k)
+        else:
+            idx, rng = int(index), self.rng
+        img_p = self._find_img(self.stems[idx])
+        bgr = cv2.imread(str(img_p), cv2.IMREAD_COLOR)
+        if bgr is None:
+            raise RuntimeError(f"Lỗi đọc ảnh đích: {img_p}")
+        rgb = cv2.cvtColor(bgr, cv2.COLOR_BGR2RGB)
+        th, tw = self.crop_hw
+        h, w = rgb.shape[:2]
+        if h < th or w < tw:
+            rgb = cv2.resize(rgb, (max(w, tw), max(h, th)), interpolation=cv2.INTER_LINEAR)
+            h, w = rgb.shape[:2]
+        y0 = rng.randint(0, h - th)
+        x0 = rng.randint(0, w - tw)
+        rgb = rgb[y0 : y0 + th, x0 : x0 + tw]
+        if rng.random() < 0.5:
+            rgb = rgb[:, ::-1]
+        img_f = (np.ascontiguousarray(rgb).astype(np.float32) / 255.0 - IMAGENET_MEAN) / IMAGENET_STD
+        return torch.from_numpy(np.transpose(img_f, (2, 0, 1))).contiguous()
 
 
 def take_subset(ds, n, seed):
@@ -148,7 +211,7 @@ def open_csv(path, fields, start):
     return f, w
 
 
-def train(config_path, data_root, ckpt_root, num_workers=2, stop_at=None, device=None):
+def train(config_path, data_root, ckpt_root, num_workers=2, stop_at=None, device=None, init_ckpt_root=None):
     cfg = load_config(config_path)
     t, d, run_id, seed = cfg["train"], cfg["data"], cfg["run_id"], cfg["seed"]
     commit, dirty = git_info(config_path, require_clean=cfg["exp"] not in DEBUG_EXPS)
@@ -165,6 +228,22 @@ def train(config_path, data_root, ckpt_root, num_workers=2, stop_at=None, device
         opt, lambda i: poly_lr_factor(i, t["iters"], t["warmup_iters"], t["poly_power"]))
     scaler = torch.amp.GradScaler("cuda", enabled=amp)
 
+    adapt = cfg["adapt"]
+    method = adapt["method"]
+    is_uda = method in {"cbst", "p1"}
+    init_ckpt_used = None
+    teacher, tracker = None, None
+    if is_uda:
+        pl_cfg = adapt.get("pseudo_label", {})
+        tracker = CBSTThresholdTracker(
+            num_classes=pl_cfg.get("num_classes", 19),
+            keep_ratio=pl_cfg.get("keep_ratio", 0.5),
+            min_conf=pl_cfg.get("min_conf", 0.60),
+            max_thresh=pl_cfg.get("max_thresh", 0.95),
+            thresh_ema=pl_cfg.get("thresh_ema", 0.9),
+            max_quantile_samples=pl_cfg.get("max_quantile_samples", 100000),
+        )
+
     out = Path(ckpt_root) / run_id
     out.mkdir(parents=True, exist_ok=True)
     last, start = out / "last.pt", 0
@@ -178,7 +257,27 @@ def train(config_path, data_root, ckpt_root, num_workers=2, stop_at=None, device
         scaler.load_state_dict(ck["scaler"])
         set_rng_state(ck["rng"])
         start = ck["iteration"]
+        if is_uda:
+            teacher = init_ema(model)
+            if "teacher" in ck:
+                teacher.load_state_dict(ck["teacher"])
+            if "cbst" in ck:
+                tracker.load_state_dict(ck["cbst"])
         print(f"RESUME từ iter {start}")
+    else:
+        if adapt.get("init_ckpt"):
+            cand = Path(adapt["init_ckpt"])
+            if not cand.is_absolute() and not cand.exists():
+                base_init = Path(init_ckpt_root) if init_ckpt_root else Path(ckpt_root)
+                cand = base_init / adapt["init_ckpt"]
+            if not cand.exists():
+                raise FileNotFoundError(f"Không tìm thấy checkpoint khởi đầu E1: {cand}")
+            ck_init = torch.load(cand, map_location="cpu", weights_only=False)
+            model.load_state_dict(ck_init["model"], strict=True)
+            init_ckpt_used = str(cand)
+            print(f"INIT trọng số từ {cand}", flush=True)
+        if is_uda:
+            teacher = init_ema(model)
 
     train_ds = make_dataset(d["train"], data_root, cfg, augment=True)
     if d.get("train_subset"):
@@ -203,6 +302,8 @@ def train(config_path, data_root, ckpt_root, num_workers=2, stop_at=None, device
         "start_iter": start, "git_commit": commit, "git_dirty": dirty, "libs": lib_versions(),
         "gpu": torch.cuda.get_device_name(0) if cuda else "cpu",
         "time_utc": datetime.now(timezone.utc).isoformat(timespec="seconds")})
+    if init_ckpt_used is not None:
+        meta["init_ckpt"] = init_ckpt_used
     meta["finished"] = False
     meta_path.write_text(json.dumps(meta, indent=2), encoding="utf-8")
     (out / "config.yaml").write_text(yaml.safe_dump(cfg, sort_keys=False), encoding="utf-8")
@@ -215,22 +316,74 @@ def train(config_path, data_root, ckpt_root, num_workers=2, stop_at=None, device
     except ImportError:
         tb = None
 
+    tgt_batches = None
+    mean_t = torch.tensor(IMAGENET_MEAN, device=device, dtype=torch.float32).view(1, 3, 1, 1)
+    std_t = torch.tensor(IMAGENET_STD, device=device, dtype=torch.float32).view(1, 3, 1, 1)
+    if is_uda:
+        tgt_bs = int(adapt.get("tgt_batch_size", t["batch_size"]))
+        tgt_ds = UnlabeledBDDDataset(data_root, split=adapt["target_split"],
+                                     splits_dir=ROOT / "data" / "splits",
+                                     crop_hw=(d["crop"], d["crop"]), seed=seed + 7919)
+        tgt_loader = DataLoader(tgt_ds, batch_size=tgt_bs, num_workers=num_workers,
+                                sampler=ResumableSampler(len(tgt_ds), seed + 7919, start * tgt_bs * t["accum"]),
+                                pin_memory=cuda, worker_init_fn=worker_init,
+                                generator=torch.Generator().manual_seed(seed + 7919))
+        tgt_batches = iter(tgt_loader) if start < min(t["iters"], stop_at or t["iters"]) else None
+
     end = min(t["iters"], stop_at or t["iters"])
     batches = iter(loader) if start < end else None
     log_every = t.get("log_every", 20)
     it, t0, n_timed, running = start, time.time(), 0, 0.0
+    running_tgt, running_pl = 0.0, 0.0
+    ignore_idx = cfg["loss"]["ignore_index"]
+    use_fda = bool(adapt.get("use_fda", False))
+    use_strong = bool(adapt.get("use_strong_aug", False))
+    fda_cfg = adapt.get("fda", {})
+    saug_cfg = adapt.get("strong_aug", {})
+    ema_decay = float(adapt.get("ema", {}).get("decay", 0.999))
+    lambda_tgt = float(adapt.get("pseudo_label", {}).get("lambda_tgt", 0.5))
     if cuda:
         torch.cuda.reset_peak_memory_stats()
     while it < end:
         opt.zero_grad(set_to_none=True)
-        step_loss = 0.0
+        step_loss, step_tgt, step_pl = 0.0, 0.0, 0.0
         for _ in range(t["accum"]):
             img, lbl = next(batches)
             img, lbl = img.to(device, non_blocking=True), lbl.to(device, non_blocking=True)
+            img_t = None
+            if is_uda:
+                img_t = next(tgt_batches).to(device, non_blocking=True)
+                if use_fda or use_strong:
+                    s_01 = (img.float() * std_t + mean_t).clamp(0.0, 1.0)
+                    t_01 = (img_t.float() * std_t + mean_t).clamp(0.0, 1.0)
+                    if use_fda:
+                        s_01 = apply_fda_torch(s_01, t_01, beta=float(fda_cfg.get("beta", 0.05)),
+                                               prob=float(fda_cfg.get("prob", 0.5)))
+                    if use_strong:
+                        s_01 = apply_strong_aug_torch(s_01, saug_cfg)
+                    img = (s_01 - mean_t) / std_t
             with torch.autocast(device.type, dtype=torch.float16, enabled=amp):
-                loss = compute_loss(model, img, lbl, cfg["loss"]["ignore_index"]) / t["accum"]
-            scaler.scale(loss).backward()
-            step_loss += loss.item()
+                loss_s = compute_loss(model, img, lbl, ignore_idx) / t["accum"]
+            scaler.scale(loss_s).backward()
+            step_loss += loss_s.item()
+            if is_uda:
+                with torch.no_grad():
+                    with torch.autocast(device.type, dtype=torch.float16, enabled=amp):
+                        logits_tea = forward_logits(teacher, img_t)
+                    pseudo, pl_frac = tracker.generate(logits_tea, ignore_index=ignore_idx)
+                step_pl += pl_frac / t["accum"]
+                valid_px = int((pseudo != ignore_idx).sum().item())
+                if valid_px > 0 and lambda_tgt > 0.0:
+                    img_t_s = img_t
+                    if use_strong:
+                        t_s_01 = apply_strong_aug_torch((img_t.float() * std_t + mean_t).clamp(0.0, 1.0), saug_cfg)
+                        img_t_s = (t_s_01 - mean_t) / std_t
+                    with torch.autocast(device.type, dtype=torch.float16, enabled=amp):
+                        loss_t = compute_loss(model, img_t_s, pseudo, ignore_idx)
+                        scaled_t = (lambda_tgt * loss_t) / t["accum"]
+                    scaler.scale(scaled_t).backward()
+                    step_tgt += loss_t.item() / t["accum"]
+                    step_loss += scaled_t.item()
         if not np.isfinite(step_loss):
             raise RuntimeError(f"Loss = {step_loss} tại iter {it + 1}; last.pt trước đó vẫn còn")
         lrs = [g["lr"] for g in opt.param_groups]  # LR dùng cho đúng bước này
@@ -240,7 +393,11 @@ def train(config_path, data_root, ckpt_root, num_workers=2, stop_at=None, device
         scaler.update()
         sched.step()
         it += 1
+        if is_uda:
+            update_ema(teacher, model, it, max_decay=ema_decay)
         running += step_loss
+        running_tgt += step_tgt
+        running_pl += step_pl
         n_timed += 1
 
         if it % log_every == 0 or it == end:
@@ -253,8 +410,9 @@ def train(config_path, data_root, ckpt_root, num_workers=2, stop_at=None, device
             if tb:
                 tb.add_scalar("loss", row["loss"], it)
                 tb.add_scalar("lr_enc", lrs[0], it)
-            print(" ".join(f"{k}={v}" for k, v in row.items()), flush=True)
-            t0, n_timed, running = time.time(), 0, 0.0
+            extra = f" loss_tgt={running_tgt / n_timed:.4f} pl_frac={running_pl / n_timed:.3f}" if is_uda else ""
+            print(" ".join(f"{k}={v}" for k, v in row.items()) + extra, flush=True)
+            t0, n_timed, running, running_tgt, running_pl = time.time(), 0, 0.0, 0.0, 0.0
 
         # monitor TRƯỚC khi lưu ckpt để resume không bỏ sót
         if mon_loader is not None and (it % t["monitor_every"] == 0 or it == t["iters"]):
@@ -266,9 +424,13 @@ def train(config_path, data_root, ckpt_root, num_workers=2, stop_at=None, device
             print(f"[monitor {d['monitor']}] iter={it} mIoU={m:.4f} pixel_acc={pa:.4f} n_classes={n}", flush=True)
             t0, n_timed, running = time.time(), 0, 0.0
         if it % t["ckpt_every"] == 0 or it == end:
-            save_ckpt(last, model=model.state_dict(), optimizer=opt.state_dict(), scheduler=sched.state_dict(),
-                      scaler=scaler.state_dict(), iteration=it, rng=rng_state(), config=cfg)
-            t0, n_timed, running = time.time(), 0, 0.0
+            ckpt_state = dict(model=model.state_dict(), optimizer=opt.state_dict(), scheduler=sched.state_dict(),
+                              scaler=scaler.state_dict(), iteration=it, rng=rng_state(), config=cfg)
+            if is_uda:
+                ckpt_state["teacher"] = teacher.state_dict()
+                ckpt_state["cbst"] = tracker.state_dict()
+            save_ckpt(last, **ckpt_state)
+            t0, n_timed, running, running_tgt, running_pl = time.time(), 0, 0.0, 0.0, 0.0
 
     log_f.close()
     mon_f.close()
@@ -287,7 +449,8 @@ if __name__ == "__main__":
     ap.add_argument("--ckpt_root", default=os.environ.get("CKPT_ROOT", "runs"))
     ap.add_argument("--num_workers", type=int, default=2)
     ap.add_argument("--stop_at", type=int, help="giả lập ngắt phiên (5.8)")
+    ap.add_argument("--init_ckpt_root", default=os.environ.get("INIT_CKPT_ROOT", ""))
     a = ap.parse_args()
     if not a.data_root:
         ap.error("cần --data_root hoặc biến môi trường DATA_PROC")
-    train(a.config, a.data_root, a.ckpt_root, a.num_workers, a.stop_at)
+    train(a.config, a.data_root, a.ckpt_root, a.num_workers, a.stop_at, init_ckpt_root=a.init_ckpt_root or None)

@@ -176,45 +176,48 @@
 | 13/12/2026 | 4.6, D13 | bdd_val không có thuộc tính gốc; dùng proxy L*, tau_L = 26,0 hiệu chuẩn trên bdd_train khớp | khớp val 0/998 | E2, E4 chỉ theo day/night proxy |
 | 13/12/2026 | D3 | cs_val_tune = strasbourg + stuttgart (18,86%); cs_train_core 81,1% | tách theo thành phố, seed 42 | ghi vào Hạn chế |
 | 13/12/2026 | D5 | CHỜ QUYẾT ĐỊNH: aug lệch D5 (scale 0,8-1,2; jitter ±0,12/±0,15; crop cả ảnh) | phát hiện khi đối chiếu log | mọi run huấn luyện |
-## F. Session 3 - s? li?u ch?t W2-07, W2-08 v? C?ng G1 (16/12/2026)
 
-### D.1 Tr?ng th?i ti?n ??
-| H?ng m?c | Gi? tr? |
+## G. Session 3 - số liệu chốt W2-07, W2-08 và Cổng G1 (16/12/2026)
+
+### D.1 Trạng thái tiến độ
+| Hạng mục | Giá trị |
 | --- | --- |
-| C?ng G1 | **??T** (16/12/2026) |
-| W2-07a / W2-07b | Xong (`33c25fc` / `39fcd05`), `38 passed` tr?n Windows & Colab |
-| W2-07c (Sanity 5.8) | ??t c? 5 m?c tr?n Tesla T4: DBG 50 ?nh (`mIoU=0.3345`), OVF 20 ?nh (`loss 2.2905->0.06809, pAcc=0.9771, mIoU=0.7500`), GT->GT (`mIoU=1.000000`), t?ng `per_image_confusion` kh?p `summary.json`, resume `--stop_at 100` -> `200` li?n t?c |
-| W2-08 (Ch?t ng?n s?ch) | Ch?t **`N_iter = 16.000`** (Oracle `16.000`, UDA/M0 `8.000`); **`batch_size = 8, accum = 1, amp = true`** cho c? 3 m? h?nh ch?nh |
-| T?c v? ti?p theo | `W3-01`: Mini-sweep LR `T01?T09` (`4.000 iter`/run) ch?n LR tr?n `cs_val_tune` |
+| Cổng G1 | **ĐẠT** (16/12/2026) |
+| W2-07a / W2-07b | Xong (`33c25fc` / `39fcd05`), `38 passed` trên Windows & Colab |
+| W2-07c (Sanity 5.8) | Đạt cả 5 mục trên Tesla T4: DBG 50 ảnh (`mIoU=0.3345`), OVF 20 ảnh (`loss 2.2905->0.06809, pAcc=0.9771, mIoU=0.7500`), GT->GT (`mIoU=1.000000`), tổng `per_image_confusion` khớp `summary.json`, resume `--stop_at 100` -> `200` liền tục |
+| W2-08 (Chốt ngân sách) | Chốt **`N_iter = 16.000`** (Oracle `16.000`, UDA/M0 `8.000`); **`batch_size = 8, accum = 1, amp = true`** cho cả 3 mô hình chính |
+| Tác vụ tiếp theo | `W3-01`: Mini-sweep LR `T01–T09` (`4.000 iter`/run) chọn LR trên `cs_val_tune` |
 
-### D.2 B?ng ?o t?c ?? & b? nh? th?c t? (Tesla T4, 1024?512, crop 512, batch 8?1, AMP fp16, aug=light)
-| M? h?nh | B?A | sec/iter | sec/1k iter | VRAM ??nh (MB) | eval ms/?nh | Th?i gian 8k | Th?i gian 16k |
+### D.2 Bảng đo tốc độ & bộ nhớ thực tế (Tesla T4, 1024×512, crop 512, batch 8×1, AMP fp16, aug=light)
+| Mô hình | B×A | sec/iter | sec/1k iter | VRAM đỉnh (MB) | eval ms/ảnh | Thời gian 8k | Thời gian 16k |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| `deeplabv3p_r50` | 8?1 | 0.3368 | 336.8 | 3414 | 318.7 | 44.9 ph | 89.8 ph (1.50 h) |
-| `unet_r34` | 8?1 | 0.3134 | 313.4 | 3104 | 303.2 | 41.8 ph | 83.6 ph (1.39 h) |
-| `segformer_b1` | 8?1 | 0.3030 | 303.0 | 3399 | 308.6 | 40.4 ph | 80.8 ph (1.35 h) |
+| `deeplabv3p_r50` | 8×1 | 0.3368 | 336.8 | 3414 | 318.7 | 44.9 ph | 89.8 ph (1.50 h) |
+| `unet_r34` | 8×1 | 0.3134 | 313.4 | 3104 | 303.2 | 41.8 ph | 83.6 ph (1.39 h) |
+| `segformer_b1` | 8×1 | 0.3030 | 303.0 | 3399 | 308.6 | 40.4 ph | 80.8 ph (1.35 h) |
 
-### D.3 Ghi ch? m?i tr??ng b? sung
+### D.3 Ghi chú môi trường bổ sung
 * Colab runtime: `Python 3.13.18`, `torch 2.14.1+cu130`, `torchvision 0.29.1+cu130`, `segmentation-models-pytorch 0.6.0`, `transformers 5.24.1`, `numpy 2.4.6`, GPU `Tesla T4` (`39fcd05`).
-## G. Session 4 - ch?t Sweep LR W3-01 v? c?u h?nh E1 (16/12/2026)
 
-### K?t qu? Mini-sweep LR W3-01 (cs_val_tune, n=561, 4.000 iter)
-| Run ID | M? h?nh | H? s? LR | `lr_enc` | `lr_dec` | `mIoU` | 95% CI | `pAcc` | Quy?t ??nh |
+## H. Session 4 - chốt Sweep LR W3-01, E1 chính thức và cấu hình E2/E3/E4 (16–17/12/2026)
+
+### Kết quả Mini-sweep LR W3-01 (`cs_val_tune`, n=561, 4.000 iter)
+| Run ID | Mô hình | Hệ số LR | `lr_enc` | `lr_dec` | `mIoU` | 95% CI | `pAcc` | Quyết định |
 | --- | --- | --- | ---: | ---: | ---: | --- | ---: | --- |
-| `T01-deeplabv3p_r50-cs-src-s42` | `deeplabv3p_r50` | ?0.5 | 5.0e-5 | 5.0e-4 | 0.6417 | [0.6212, 0.6571] | 0.9400 | ? |
-| `T02-deeplabv3p_r50-cs-src-s42` | `deeplabv3p_r50` | ?1.0 | 1.0e-4 | 1.0e-3 | **0.6434** | [0.6189, 0.6632] | 0.9414 | **CH?T cho E1/E3/E4** |
-| `T03-deeplabv3p_r50-cs-src-s42` | `deeplabv3p_r50` | ?2.0 | 2.0e-4 | 2.0e-3 | 0.6362 | [0.6160, 0.6507] | 0.9416 | ? |
-| `T04-unet_r34-cs-src-s42` | `unet_r34` | ?0.5 | 5.0e-5 | 5.0e-4 | **0.5949** | [0.5811, 0.6062] | 0.9375 | **CH?T cho E1/E3/E4** |
-| `T05-unet_r34-cs-src-s42` | `unet_r34` | ?1.0 | 1.0e-4 | 1.0e-3 | 0.5909 | [0.5744, 0.6048] | 0.9384 | ? |
-| `T06-unet_r34-cs-src-s42` | `unet_r34` | ?2.0 | 2.0e-4 | 2.0e-3 | 0.5277 | [0.5155, 0.5385] | 0.9354 | ? |
-| `T07-segformer_b1-cs-src-s42` | `segformer_b1` | ?0.5 | 3.0e-5 | 3.0e-4 | 0.6195 | [0.5994, 0.6346] | 0.9337 | ? |
-| `T08-segformer_b1-cs-src-s42` | `segformer_b1` | ?1.0 | 6.0e-5 | 6.0e-4 | 0.6394 | [0.6177, 0.6567] | 0.9383 | ? |
-| `T09-segformer_b1-cs-src-s42` | `segformer_b1` | ?2.0 | 1.2e-4 | 1.2e-3 | **0.6427** | [0.6194, 0.6640] | 0.9408 | **CH?T cho E1/E3/E4** |
+| `T01-deeplabv3p_r50-cs-src-s42` | `deeplabv3p_r50` | ×0.5 | 5.0e-5 | 5.0e-4 | 0.6417 | [0.6212, 0.6571] | 0.9400 | — |
+| `T02-deeplabv3p_r50-cs-src-s42` | `deeplabv3p_r50` | ×1.0 | 1.0e-4 | 1.0e-3 | **0.6434** | [0.6189, 0.6632] | 0.9414 | **CHỐT cho E1/E3/E4** |
+| `T03-deeplabv3p_r50-cs-src-s42` | `deeplabv3p_r50` | ×2.0 | 2.0e-4 | 2.0e-3 | 0.6362 | [0.6160, 0.6507] | 0.9416 | — |
+| `T04-unet_r34-cs-src-s42` | `unet_r34` | ×0.5 | 5.0e-5 | 5.0e-4 | **0.5949** | [0.5811, 0.6062] | 0.9375 | **CHỐT cho E1/E3/E4** |
+| `T05-unet_r34-cs-src-s42` | `unet_r34` | ×1.0 | 1.0e-4 | 1.0e-3 | 0.5909 | [0.5744, 0.6048] | 0.9384 | — |
+| `T06-unet_r34-cs-src-s42` | `unet_r34` | ×2.0 | 2.0e-4 | 2.0e-3 | 0.5277 | [0.5155, 0.5385] | 0.9354 | — |
+| `T07-segformer_b1-cs-src-s42` | `segformer_b1` | ×0.5 | 3.0e-5 | 3.0e-4 | 0.6195 | [0.5994, 0.6346] | 0.9337 | — |
+| `T08-segformer_b1-cs-src-s42` | `segformer_b1` | ×1.0 | 6.0e-5 | 6.0e-4 | 0.6394 | [0.6177, 0.6567] | 0.9383 | — |
+| `T09-segformer_b1-cs-src-s42` | `segformer_b1` | ×2.0 | 1.2e-4 | 1.2e-3 | **0.6427** | [0.6194, 0.6640] | 0.9408 | **CHỐT cho E1/E3/E4** |
 
-* M? h?nh nh? (`segformer_b0`: `6.0e-5 / 6.0e-4`; `deeplabv3p_mnv2`: `1.0e-4 / 1.0e-3`) d?ng m?c kh?i ?i?m D7.
-* M?i run E1 hu?n luy?n `16.000 iter` (`warmup_iters = 500`), ??nh gi? checkpoint cu?i (`last.pt`) tr?n `cs_val_tune`, `cs_val` v? `bdd_val`.
-### K?t qu? E1 ch?nh th?c (phi?n Commit c? checkpoint, 16.000 iter, 17/12/2026)
-| Run ID | `cs_val_tune` mIoU | `cs_val` mIoU | `bdd_val` mIoU | `bdd_val` pAcc | `? mIoU` (`bdd ? cs`) |
+* Mô hình nhẹ (`segformer_b0`: `6.0e-5 / 6.0e-4`; `deeplabv3p_mnv2`: `1.0e-4 / 1.0e-3`) dùng mức khởi điểm D7.
+* Mọi run E1 huấn luyện `16.000 iter` (`warmup_iters = 500`), đánh giá checkpoint cuối (`last.pt`) trên `cs_val_tune`, `cs_val` và `bdd_val`.
+
+### Kết quả E1 chính thức (phiên Commit có checkpoint, 16.000 iter, 17/12/2026)
+| Run ID | `cs_val_tune` mIoU | `cs_val` mIoU | `bdd_val` mIoU | `bdd_val` pAcc | `Δ mIoU` (`bdd − cs`) |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | `E1-deeplabv3p_mnv2-cs-src-s42` | 0.6493 | 0.6558 | 0.3864 | 0.8505 | -0.2694 |
 | `E1-deeplabv3p_r50-cs-src-s42` | 0.6916 | **0.7076** | 0.4095 | 0.8291 | -0.2981 |
@@ -224,7 +227,10 @@
 | `E1-segformer_b0-cs-src-s44` | 0.6432 | 0.6446 | 0.4235 | 0.8686 | -0.2211 |
 | `E1-segformer_b1-cs-src-s42` | **0.6976** | 0.7047 | **0.4503** | **0.8788** | -0.2544 |
 
-* **Nhi?u hu?n luy?n D13 (`segformer_b0`, seeds 42/43/44):** `cs_val_tune` = `0.6440 ? 0.0012` (spread `0.0022`); `cs_val` = `0.6513 ? 0.0079` (spread `0.0154`); `bdd_val` = `0.4239 ? 0.0007` (spread `0.0013`).
-* **Ch?t m? h?nh ??i di?n D15:** Tr?n `cs_val_tune`, `deeplabv3p_r50` (`0.6916`) v??t `unet_r34` (`0.6655`) l? `+0.0261` mIoU. C?p ??i di?n P1 cho **E3 Oracle** v? **E4 UDA** l? **`segformer_b1`** v? **`deeplabv3p_r50`**.
-* **Artifact ??nh gi?:** `evaluate.py` xu?t b? 3 t?p `meta.json`, `summary.json`, `per_image_confusion.npz` (?? 21/21 l??t E1 + 9/9 l??t T01?T09 trong `results/master.csv` UTF-8 kh?ng BOM).
-* **E3 Oracle:** Gi? nguy?n `N_iter = 16.000`, `warmup = 500`, `batch = 8?1`, `amp = true`, LR kh?a t? W3-01 (`T02`, `T09`), d?ng `base_hw = [576, 1024]` v? `crop = 512` ??ng t? l? g?c `bdd100k_1024x576`.
+* **Nhiễu huấn luyện D13 (`segformer_b0`, seeds 42/43/44):** `cs_val_tune` = `0.6440 ± 0.0012` (spread `0.0022`); `cs_val` = `0.6513 ± 0.0079` (spread `0.0154`); `bdd_val` = `0.4239 ± 0.0007` (spread `0.0013`).
+* **Chốt mô hình đại diện D15:** Trên `cs_val_tune`, `deeplabv3p_r50` (`0.6916`) vượt `unet_r34` (`0.6655`) là `+0.0261` mIoU. Cặp đại diện P1 cho **E3 Oracle** và **E4 UDA** là **`segformer_b1`** và **`deeplabv3p_r50`**.
+* **Artifact đánh giá:** `evaluate.py` xuất bộ 3 tệp `meta.json`, `summary.json`, `per_image_confusion.npz` (chứa cả `conf` và `conf_band` 4px); đủ 21/21 lượt E1 + 9/9 lượt T01–T09 trong `results/master.csv` UTF-8 không BOM.
+* **E3 Oracle (`d0cad4f`):** `N_iter = 16.000`, `warmup = 500`, `batch = 8×1`, `amp = true`, LR khóa từ W3-01 (`T02`, `T09`), dùng `base_hw = [576, 1024]` và `crop = 512` đúng tỷ lệ gốc `bdd100k_1024x576`.
+* **Đăng ký trước E2 & E4 (D14, D23):**
+  * **E2 (`configs/corruptions.yaml`):** 6 họ nhiễu (`gaussian_noise`, `defocus_blur`, `motion_blur`, `fog`, `rain`, `low_light`), đánh giá mặc định `cs_val` ở mức `[1, 3, 5]` trên cặp đại diện D15.
+  * **E4 (`configs/uda.yaml`):** Fine-tune `N_iter/2 = 8.000` (`warmup = 400`, `lr = 0.2 × LR_E1`), monitor chỉ dùng `cs_val_tune`, target chỉ đọc ảnh `bdd_train_unlab` (không mở nhãn); FDA (`beta=0.05, prob=0.5`), aug mạnh D5, EMA (`decay=0.999`), CBST (`keep_ratio=0.5, min_conf=0.60, max_thresh=0.95, thresh_ema=0.9, lambda_tgt=0.5`).

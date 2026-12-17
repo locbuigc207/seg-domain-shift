@@ -1,1 +1,25 @@
-# Chưa viết: tham số nhiễu (6.7)
+# Đăng ký trước (D23) các tham số nhiễu nhân tạo cho đánh giá bền vững E2
+e2_plan:
+  eval_set: cs_val
+  severities: [1, 3, 5]
+  models: [segformer_b1, deeplabv3p_r50]
+
+corruptions:
+  gaussian_noise:
+    std_01: [0.04, 0.08, 0.12, 0.16, 0.22]
+  defocus_blur:
+    sigma: [1.0, 2.0, 3.0, 4.5, 6.0]
+  motion_blur:
+    kernel: [5, 9, 13, 19, 25]
+    max_angle_deg: 15.0
+  fog:
+    alpha: [0.20, 0.35, 0.50, 0.65, 0.78]
+    veil: [0.80, 0.84, 0.88, 0.91, 0.94]
+  rain:
+    density: [0.002, 0.004, 0.007, 0.011, 0.016]
+    streak_len: [10, 14, 18, 24, 30]
+    darken: [0.95, 0.90, 0.85, 0.78, 0.70]
+    alpha: [0.35, 0.45, 0.55, 0.65, 0.75]
+  low_light:
+    gamma: [1.3, 1.7, 2.2, 2.8, 3.6]
+    gain: [0.85, 0.70, 0.55, 0.42, 0.30]

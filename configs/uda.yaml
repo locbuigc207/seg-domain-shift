@@ -1,1 +1,36 @@
-# Chưa viết: tham số UDA (6.6)
+# Đăng ký trước (D14, D23) các tham số thích nghi miền UDA cho E4
+common:
+  iters: 8000
+  warmup_iters: 400
+  ckpt_every: 2000
+  monitor_every: 2000
+  lr_scale_from_e1: 0.2
+  target_split: bdd_train_unlab
+  monitor_split: cs_val_tune
+  tgt_batch_size: 8
+
+fda:
+  beta: 0.05
+  prob: 0.5
+
+strong_aug:
+  jitter: 0.5
+  gamma_range: [0.6, 1.6]
+  p_blur: 0.2
+  p_noise: 0.2
+  p_fog: 0.2
+  p_rain: 0.2
+  p_dark: 0.2
+
+ema:
+  decay: 0.999
+
+pseudo_label:
+  mode: cbst
+  num_classes: 19
+  keep_ratio: 0.5
+  min_conf: 0.60
+  max_thresh: 0.95
+  thresh_ema: 0.9
+  lambda_tgt: 0.5
+  max_quantile_samples: 100000

@@ -1,0 +1,64 @@
+run_id: E4-deeplabv3p_r50-cs2bdd-p1-s42
+exp: E4
+seed: 42
+model:
+  name: deeplabv3p_r50
+  init: imagenet
+data:
+  train: cs_train_core
+  monitor: cs_val_tune
+  train_subset: null
+  base_hw:
+  - 512
+  - 1024
+  crop: 512
+train:
+  iters: 8000
+  batch_size: 8
+  accum: 1
+  amp: true
+  optimizer: adamw
+  lr_enc: 2.0e-05
+  lr_dec: 0.0002
+  weight_decay: 0.01
+  poly_power: 0.9
+  warmup_iters: 400
+  grad_clip: 1.0
+  ckpt_every: 2000
+  monitor_every: 2000
+loss:
+  name: ce
+  ignore_index: 255
+aug:
+  preset: light
+adapt:
+  method: p1
+  init_ckpt: E1-deeplabv3p_r50-cs-src-s42/last.pt
+  target_split: bdd_train_unlab
+  tgt_batch_size: 8
+  use_fda: true
+  use_strong_aug: true
+  fda:
+    beta: 0.05
+    prob: 0.5
+  strong_aug:
+    jitter: 0.5
+    gamma_range:
+    - 0.6
+    - 1.6
+    p_blur: 0.2
+    p_noise: 0.2
+    p_fog: 0.2
+    p_rain: 0.2
+    p_dark: 0.2
+  ema:
+    decay: 0.999
+  pseudo_label:
+    mode: cbst
+    num_classes: 19
+    keep_ratio: 0.5
+    min_conf: 0.6
+    max_thresh: 0.95
+    thresh_ema: 0.9
+    lambda_tgt: 0.5
+    max_quantile_samples: 100000
