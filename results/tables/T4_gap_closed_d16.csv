@@ -1,0 +1,3 @@
+model,e1_cs_val,e1_bdd_val,e3_bdd_val,oracle_gap_e3_minus_e1,e3_cs_val,drop_cs_to_bdd,drop_bdd_to_cs,e4_ctrl_bdd_val,gap_closed_ctrl_pct,e4_cbst_bdd_val,gap_closed_cbst_pct,e4_p1_bdd_val,gap_closed_p1_pct
+deeplabv3p_r50,0.707579,0.409472,0.553491,0.144019,0.514107,-0.298107,-0.039384,,,,,,
+segformer_b1,0.704716,0.450342,0.570211,0.119869,0.520014,-0.254374,-0.050197,,,,,,

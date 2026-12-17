@@ -1,0 +1,12 @@
+note,run_a,run_b,eval_set,region,n_images,miou_a,miou_b,diff_a_minus_b,ci_lo,ci_hi,sigma_b0_ref,exceeds_sigma_b0,verdict_d13
+D15 chọn CNN đại diện,E1-deeplabv3p_r50-cs-src-s42,E1-unet_r34-cs-src-s42,cs_val_tune,conf,561,0.691611,0.665534,+0.026077,+0.005379,+0.045763,0.001203,True,có ý nghĩa
+E1 in-domain SegB1 vs DLv3+,E1-segformer_b1-cs-src-s42,E1-deeplabv3p_r50-cs-src-s42,cs_val,conf,500,0.704716,0.707579,-0.002863,-0.013126,+0.006188,0.007876,False,chưa phân biệt được
+E1 zero-shot SegB1 vs DLv3+,E1-segformer_b1-cs-src-s42,E1-deeplabv3p_r50-cs-src-s42,bdd_val,conf,998,0.450342,0.409472,+0.040871,+0.028581,+0.053354,0.000710,True,có ý nghĩa
+E1 zero-shot SegB1 vs UNet,E1-segformer_b1-cs-src-s42,E1-unet_r34-cs-src-s42,bdd_val,conf,998,0.450342,0.417238,+0.033104,+0.021005,+0.043723,0.000710,True,có ý nghĩa
+E1 zero-shot UNet vs DLv3+,E1-unet_r34-cs-src-s42,E1-deeplabv3p_r50-cs-src-s42,bdd_val,conf,998,0.417238,0.409472,+0.007766,-0.001532,+0.018316,0.000710,True,chưa phân biệt được
+E3 Oracle SegB1 vs DLv3+,E3-segformer_b1-bdd-orc-s42,E3-deeplabv3p_r50-bdd-orc-s42,bdd_val,conf,998,0.570211,0.553491,+0.016720,+0.004840,+0.026839,0.000710,True,có ý nghĩa
+E3 reverse BDD->CS SegB1 vs DLv3+,E3-segformer_b1-bdd-orc-s42,E3-deeplabv3p_r50-bdd-orc-s42,cs_val,conf,500,0.520014,0.514107,+0.005907,-0.004123,+0.016292,0.007876,False,chưa phân biệt được
+Oracle gain DLv3+,E3-deeplabv3p_r50-bdd-orc-s42,E1-deeplabv3p_r50-cs-src-s42,bdd_val,conf,998,0.553491,0.409472,+0.144020,+0.124932,+0.161366,0.000710,True,có ý nghĩa
+Oracle gain SegB1,E3-segformer_b1-bdd-orc-s42,E1-segformer_b1-cs-src-s42,bdd_val,conf,998,0.570211,0.450342,+0.119869,+0.099076,+0.138897,0.000710,True,có ý nghĩa
+Dải biên 4px E1 SegB1 vs DLv3+,E1-segformer_b1-cs-src-s42,E1-deeplabv3p_r50-cs-src-s42,bdd_val,conf_band,998,0.347777,0.313912,+0.033865,+0.027921,+0.040158,0.000710,True,có ý nghĩa
+Dải biên 4px E3 SegB1 vs DLv3+,E3-segformer_b1-bdd-orc-s42,E3-deeplabv3p_r50-bdd-orc-s42,bdd_val,conf_band,998,0.392846,0.387257,+0.005589,-0.001016,+0.011794,0.000710,True,chưa phân biệt được

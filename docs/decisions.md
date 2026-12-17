@@ -234,3 +234,18 @@
 * **Đăng ký trước E2 & E4 (D14, D23):**
   * **E2 (`configs/corruptions.yaml`):** 6 họ nhiễu (`gaussian_noise`, `defocus_blur`, `motion_blur`, `fog`, `rain`, `low_light`), đánh giá mặc định `cs_val` ở mức `[1, 3, 5]` trên cặp đại diện D15.
   * **E4 (`configs/uda.yaml`):** Fine-tune `N_iter/2 = 8.000` (`warmup = 400`, `lr = 0.2 × LR_E1`), monitor chỉ dùng `cs_val_tune`, target chỉ đọc ảnh `bdd_train_unlab` (không mở nhãn); FDA (`beta=0.05, prob=0.5`), aug mạnh D5, EMA (`decay=0.999`), CBST (`keep_ratio=0.5, min_conf=0.60, max_thresh=0.95, thresh_ema=0.9, lambda_tgt=0.5`).
+### Kết quả E3 Oracle và phân tích T1–T7 (17/12/2026)
+| Run ID | `cs_val` (BDD→CS) | `bdd_val` (Oracle) | `bdd_val` 95% CI | `bdd_val` `band_4px` | `bdd_val_tune` | Mẫu số Gap (`E3−E1`) |
+| --- | ---: | ---: | --- | ---: | ---: | ---: |
+| `E3-deeplabv3p_r50-bdd-orc-s42` | 0.5141 | 0.5535 | `[0.5333, 0.5686]` | 0.3873 | 0.5077 | **+0.1440** |
+| `E3-segformer_b1-bdd-orc-s42` | 0.5200 | **0.5702** | `[0.5478, 0.5872]` | **0.3928** | 0.4999 | **+0.1199** |
+
+* **Dịch chuyển hai chiều (D16):** `CS→BDD` rớt `-0.2981` (`deeplabv3p_r50`) và `-0.2544` (`segformer_b1`), trong khi `BDD→CS` chỉ rớt `-0.0394` và `-0.0502`. Hai mẫu số Gap closed (`+0.1440`, `+0.1199`) đều vượt xa ngưỡng 0.01 mIoU.
+* **Kiểm định paired bootstrap (`B=1000, seed=0`, D13):**
+  * `D15` (`deeplabv3p_r50` vs `unet_r34` trên `cs_val_tune`): `Δ=+0.0261 [+0.0054, +0.0458]` — có ý nghĩa.
+  * `E1 zero-shot bdd_val`: `segformer_b1` > `deeplabv3p_r50` (`Δ=+0.0409 [+0.0286, +0.0534]`) và > `unet_r34` (`Δ=+0.0331 [+0.0210, +0.0437]`); `unet_r34` vs `deeplabv3p_r50` chưa phân biệt được (`Δ=+0.0078 [-0.0015, +0.0183]`).
+  * `E3 Oracle bdd_val`: `segformer_b1` > `deeplabv3p_r50` (`Δ=+0.0167 [+0.0048, +0.0268]`) — có ý nghĩa khi ghép cặp theo ảnh.
+  * Chưa phân biệt được giữa `segformer_b1` và `deeplabv3p_r50`: `E1 cs_val` (`-0.0029`), `E3 cs_val` (`+0.0059`), và `E3 bdd_val band_4px` (`+0.0056`).
+* **Giải trình nhiễu `σ_b0` trên `cs_val` (`0.0079` vs `0.0007` trên `bdd_val`):** Tập trung ở các lớp hiếm/diện tích nhỏ: `wall` (`spread=0.0976`), `truck` (`0.0935`), `bus` (`0.0395`), `train` (`0.0323`). `σ_b0` chỉ là mốc nhiễu tham chiếu lấy từ `segformer_b0`.
+* **Lưu ý dữ liệu `bdd_attr_val.csv`:** Tỷ lệ khớp ID đạt `998/998` nhưng `matched=0/998` (`weather`/`timeofday` gốc đều `unknown`). Phân tích ngày/đêm trên `bdd_val` dựa trên `timeofday_proxy` theo độ sáng `L*` (`day_proxy=950`, `night_proxy=48` — mức tham khảo + CI theo D13).
+* **Phân tích lớp bất thường E1 `bdd_val`:** `deeplabv3p_r50` tụt `pAcc` (`0.8291`) chủ yếu do `sky` (`0.6367` vs `0.8708`/`0.8897`) và `building` (`0.5965` vs `0.7566`/`0.7400`); ngược lại `deeplabv3p_r50` giữ `bus` (`0.3913` vs `0.2121`), kéo nhóm `Vehicles (4)` vượt `segformer_b1`. Lớp `train` có `IoU=0.0000` ở cả E1 và E3 trên `bdd_val`.

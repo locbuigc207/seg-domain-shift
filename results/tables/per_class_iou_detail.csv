@@ -1,0 +1,191 @@
+run_id,eval_set,class_id,class_name,gt_pixels,iou
+E1-deeplabv3p_r50-cs-src-s42,cs_val,0,road,86348254,0.977722
+E1-deeplabv3p_r50-cs-src-s42,cs_val,1,sidewalk,12402955,0.818427
+E1-deeplabv3p_r50-cs-src-s42,cs_val,2,building,50243822,0.903772
+E1-deeplabv3p_r50-cs-src-s42,cs_val,3,wall,1681293,0.494375
+E1-deeplabv3p_r50-cs-src-s42,cs_val,4,fence,1882263,0.515576
+E1-deeplabv3p_r50-cs-src-s42,cs_val,5,pole,3392321,0.492639
+E1-deeplabv3p_r50-cs-src-s42,cs_val,6,traffic light,452023,0.561162
+E1-deeplabv3p_r50-cs-src-s42,cs_val,7,traffic sign,1524443,0.685519
+E1-deeplabv3p_r50-cs-src-s42,cs_val,8,vegetation,39700936,0.905601
+E1-deeplabv3p_r50-cs-src-s42,cs_val,9,terrain,1908152,0.621873
+E1-deeplabv3p_r50-cs-src-s42,cs_val,10,sky,7675860,0.938390
+E1-deeplabv3p_r50-cs-src-s42,cs_val,11,person,2979586,0.731692
+E1-deeplabv3p_r50-cs-src-s42,cs_val,12,rider,493992,0.517830
+E1-deeplabv3p_r50-cs-src-s42,cs_val,13,car,14943194,0.927552
+E1-deeplabv3p_r50-cs-src-s42,cs_val,14,truck,690382,0.759353
+E1-deeplabv3p_r50-cs-src-s42,cs_val,15,bus,890986,0.761275
+E1-deeplabv3p_r50-cs-src-s42,cs_val,16,train,257957,0.599805
+E1-deeplabv3p_r50-cs-src-s42,cs_val,17,motorcycle,182430,0.541820
+E1-deeplabv3p_r50-cs-src-s42,cs_val,18,bicycle,1627069,0.689622
+E1-deeplabv3p_r50-cs-src-s42,bdd_val,0,road,126731636,0.907986
+E1-deeplabv3p_r50-cs-src-s42,bdd_val,1,sidewalk,12066830,0.532959
+E1-deeplabv3p_r50-cs-src-s42,bdd_val,2,building,87760892,0.596526
+E1-deeplabv3p_r50-cs-src-s42,bdd_val,3,wall,2099756,0.122516
+E1-deeplabv3p_r50-cs-src-s42,bdd_val,4,fence,4748025,0.233237
+E1-deeplabv3p_r50-cs-src-s42,bdd_val,5,pole,5711464,0.304329
+E1-deeplabv3p_r50-cs-src-s42,bdd_val,6,traffic light,798925,0.319559
+E1-deeplabv3p_r50-cs-src-s42,bdd_val,7,traffic sign,1359309,0.311294
+E1-deeplabv3p_r50-cs-src-s42,bdd_val,8,vegetation,91042339,0.789496
+E1-deeplabv3p_r50-cs-src-s42,bdd_val,9,terrain,5370298,0.349283
+E1-deeplabv3p_r50-cs-src-s42,bdd_val,10,sky,105891476,0.636719
+E1-deeplabv3p_r50-cs-src-s42,bdd_val,11,person,1458709,0.566089
+E1-deeplabv3p_r50-cs-src-s42,bdd_val,12,rider,58358,0.203780
+E1-deeplabv3p_r50-cs-src-s42,bdd_val,13,car,53349593,0.828360
+E1-deeplabv3p_r50-cs-src-s42,bdd_val,14,truck,5986104,0.220101
+E1-deeplabv3p_r50-cs-src-s42,bdd_val,15,bus,3708499,0.391321
+E1-deeplabv3p_r50-cs-src-s42,bdd_val,16,train,69616,0.000000
+E1-deeplabv3p_r50-cs-src-s42,bdd_val,17,motorcycle,139560,0.246674
+E1-deeplabv3p_r50-cs-src-s42,bdd_val,18,bicycle,93171,0.219731
+E1-unet_r34-cs-src-s42,cs_val,0,road,86348254,0.974710
+E1-unet_r34-cs-src-s42,cs_val,1,sidewalk,12402955,0.797956
+E1-unet_r34-cs-src-s42,cs_val,2,building,50243822,0.902602
+E1-unet_r34-cs-src-s42,cs_val,3,wall,1681293,0.485859
+E1-unet_r34-cs-src-s42,cs_val,4,fence,1882263,0.498438
+E1-unet_r34-cs-src-s42,cs_val,5,pole,3392321,0.513330
+E1-unet_r34-cs-src-s42,cs_val,6,traffic light,452023,0.531111
+E1-unet_r34-cs-src-s42,cs_val,7,traffic sign,1524443,0.671852
+E1-unet_r34-cs-src-s42,cs_val,8,vegetation,39700936,0.906967
+E1-unet_r34-cs-src-s42,cs_val,9,terrain,1908152,0.600060
+E1-unet_r34-cs-src-s42,cs_val,10,sky,7675860,0.939339
+E1-unet_r34-cs-src-s42,cs_val,11,person,2979586,0.730069
+E1-unet_r34-cs-src-s42,cs_val,12,rider,493992,0.500583
+E1-unet_r34-cs-src-s42,cs_val,13,car,14943194,0.927252
+E1-unet_r34-cs-src-s42,cs_val,14,truck,690382,0.670204
+E1-unet_r34-cs-src-s42,cs_val,15,bus,890986,0.737979
+E1-unet_r34-cs-src-s42,cs_val,16,train,257957,0.540901
+E1-unet_r34-cs-src-s42,cs_val,17,motorcycle,182430,0.466524
+E1-unet_r34-cs-src-s42,cs_val,18,bicycle,1627069,0.665825
+E1-unet_r34-cs-src-s42,bdd_val,0,road,126731636,0.884904
+E1-unet_r34-cs-src-s42,bdd_val,1,sidewalk,12066830,0.504163
+E1-unet_r34-cs-src-s42,bdd_val,2,building,87760892,0.740015
+E1-unet_r34-cs-src-s42,bdd_val,3,wall,2099756,0.128435
+E1-unet_r34-cs-src-s42,bdd_val,4,fence,4748025,0.194229
+E1-unet_r34-cs-src-s42,bdd_val,5,pole,5711464,0.328677
+E1-unet_r34-cs-src-s42,bdd_val,6,traffic light,798925,0.360665
+E1-unet_r34-cs-src-s42,bdd_val,7,traffic sign,1359309,0.376344
+E1-unet_r34-cs-src-s42,bdd_val,8,vegetation,91042339,0.814080
+E1-unet_r34-cs-src-s42,bdd_val,9,terrain,5370298,0.344236
+E1-unet_r34-cs-src-s42,bdd_val,10,sky,105891476,0.889701
+E1-unet_r34-cs-src-s42,bdd_val,11,person,1458709,0.535044
+E1-unet_r34-cs-src-s42,bdd_val,12,rider,58358,0.169409
+E1-unet_r34-cs-src-s42,bdd_val,13,car,53349593,0.803719
+E1-unet_r34-cs-src-s42,bdd_val,14,truck,5986104,0.220394
+E1-unet_r34-cs-src-s42,bdd_val,15,bus,3708499,0.246490
+E1-unet_r34-cs-src-s42,bdd_val,16,train,69616,0.000014
+E1-unet_r34-cs-src-s42,bdd_val,17,motorcycle,139560,0.148731
+E1-unet_r34-cs-src-s42,bdd_val,18,bicycle,93171,0.238271
+E1-segformer_b1-cs-src-s42,cs_val,0,road,86348254,0.975445
+E1-segformer_b1-cs-src-s42,cs_val,1,sidewalk,12402955,0.799432
+E1-segformer_b1-cs-src-s42,cs_val,2,building,50243822,0.905076
+E1-segformer_b1-cs-src-s42,cs_val,3,wall,1681293,0.514991
+E1-segformer_b1-cs-src-s42,cs_val,4,fence,1882263,0.514866
+E1-segformer_b1-cs-src-s42,cs_val,5,pole,3392321,0.506081
+E1-segformer_b1-cs-src-s42,cs_val,6,traffic light,452023,0.578219
+E1-segformer_b1-cs-src-s42,cs_val,7,traffic sign,1524443,0.691953
+E1-segformer_b1-cs-src-s42,cs_val,8,vegetation,39700936,0.912539
+E1-segformer_b1-cs-src-s42,cs_val,9,terrain,1908152,0.608677
+E1-segformer_b1-cs-src-s42,cs_val,10,sky,7675860,0.940855
+E1-segformer_b1-cs-src-s42,cs_val,11,person,2979586,0.738540
+E1-segformer_b1-cs-src-s42,cs_val,12,rider,493992,0.498477
+E1-segformer_b1-cs-src-s42,cs_val,13,car,14943194,0.925636
+E1-segformer_b1-cs-src-s42,cs_val,14,truck,690382,0.728126
+E1-segformer_b1-cs-src-s42,cs_val,15,bus,890986,0.740868
+E1-segformer_b1-cs-src-s42,cs_val,16,train,257957,0.544592
+E1-segformer_b1-cs-src-s42,cs_val,17,motorcycle,182430,0.566495
+E1-segformer_b1-cs-src-s42,cs_val,18,bicycle,1627069,0.698737
+E1-segformer_b1-cs-src-s42,bdd_val,0,road,126731636,0.888621
+E1-segformer_b1-cs-src-s42,bdd_val,1,sidewalk,12066830,0.487710
+E1-segformer_b1-cs-src-s42,bdd_val,2,building,87760892,0.756573
+E1-segformer_b1-cs-src-s42,bdd_val,3,wall,2099756,0.188941
+E1-segformer_b1-cs-src-s42,bdd_val,4,fence,4748025,0.256116
+E1-segformer_b1-cs-src-s42,bdd_val,5,pole,5711464,0.362743
+E1-segformer_b1-cs-src-s42,bdd_val,6,traffic light,798925,0.373968
+E1-segformer_b1-cs-src-s42,bdd_val,7,traffic sign,1359309,0.389220
+E1-segformer_b1-cs-src-s42,bdd_val,8,vegetation,91042339,0.795969
+E1-segformer_b1-cs-src-s42,bdd_val,9,terrain,5370298,0.342225
+E1-segformer_b1-cs-src-s42,bdd_val,10,sky,105891476,0.870784
+E1-segformer_b1-cs-src-s42,bdd_val,11,person,1458709,0.592185
+E1-segformer_b1-cs-src-s42,bdd_val,12,rider,58358,0.292675
+E1-segformer_b1-cs-src-s42,bdd_val,13,car,53349593,0.826171
+E1-segformer_b1-cs-src-s42,bdd_val,14,truck,5986104,0.216585
+E1-segformer_b1-cs-src-s42,bdd_val,15,bus,3708499,0.212146
+E1-segformer_b1-cs-src-s42,bdd_val,16,train,69616,0.000000
+E1-segformer_b1-cs-src-s42,bdd_val,17,motorcycle,139560,0.348459
+E1-segformer_b1-cs-src-s42,bdd_val,18,bicycle,93171,0.355413
+E3-deeplabv3p_r50-bdd-orc-s42,bdd_val,0,road,126731636,0.948047
+E3-deeplabv3p_r50-bdd-orc-s42,bdd_val,1,sidewalk,12066830,0.640518
+E3-deeplabv3p_r50-bdd-orc-s42,bdd_val,2,building,87760892,0.849316
+E3-deeplabv3p_r50-bdd-orc-s42,bdd_val,3,wall,2099756,0.301063
+E3-deeplabv3p_r50-bdd-orc-s42,bdd_val,4,fence,4748025,0.461494
+E3-deeplabv3p_r50-bdd-orc-s42,bdd_val,5,pole,5711464,0.429153
+E3-deeplabv3p_r50-bdd-orc-s42,bdd_val,6,traffic light,798925,0.471878
+E3-deeplabv3p_r50-bdd-orc-s42,bdd_val,7,traffic sign,1359309,0.484745
+E3-deeplabv3p_r50-bdd-orc-s42,bdd_val,8,vegetation,91042339,0.861732
+E3-deeplabv3p_r50-bdd-orc-s42,bdd_val,9,terrain,5370298,0.491308
+E3-deeplabv3p_r50-bdd-orc-s42,bdd_val,10,sky,105891476,0.951488
+E3-deeplabv3p_r50-bdd-orc-s42,bdd_val,11,person,1458709,0.655181
+E3-deeplabv3p_r50-bdd-orc-s42,bdd_val,12,rider,58358,0.132150
+E3-deeplabv3p_r50-bdd-orc-s42,bdd_val,13,car,53349593,0.894763
+E3-deeplabv3p_r50-bdd-orc-s42,bdd_val,14,truck,5986104,0.529809
+E3-deeplabv3p_r50-bdd-orc-s42,bdd_val,15,bus,3708499,0.730901
+E3-deeplabv3p_r50-bdd-orc-s42,bdd_val,16,train,69616,0.000000
+E3-deeplabv3p_r50-bdd-orc-s42,bdd_val,17,motorcycle,139560,0.292021
+E3-deeplabv3p_r50-bdd-orc-s42,bdd_val,18,bicycle,93171,0.390767
+E3-deeplabv3p_r50-bdd-orc-s42,cs_val,0,road,86348254,0.951464
+E3-deeplabv3p_r50-bdd-orc-s42,cs_val,1,sidewalk,12402955,0.660234
+E3-deeplabv3p_r50-bdd-orc-s42,cs_val,2,building,50243822,0.862826
+E3-deeplabv3p_r50-bdd-orc-s42,cs_val,3,wall,1681293,0.301859
+E3-deeplabv3p_r50-bdd-orc-s42,cs_val,4,fence,1882263,0.338096
+E3-deeplabv3p_r50-bdd-orc-s42,cs_val,5,pole,3392321,0.346185
+E3-deeplabv3p_r50-bdd-orc-s42,cs_val,6,traffic light,452023,0.336818
+E3-deeplabv3p_r50-bdd-orc-s42,cs_val,7,traffic sign,1524443,0.419205
+E3-deeplabv3p_r50-bdd-orc-s42,cs_val,8,vegetation,39700936,0.871995
+E3-deeplabv3p_r50-bdd-orc-s42,cs_val,9,terrain,1908152,0.457886
+E3-deeplabv3p_r50-bdd-orc-s42,cs_val,10,sky,7675860,0.916448
+E3-deeplabv3p_r50-bdd-orc-s42,cs_val,11,person,2979586,0.582873
+E3-deeplabv3p_r50-bdd-orc-s42,cs_val,12,rider,493992,0.085656
+E3-deeplabv3p_r50-bdd-orc-s42,cs_val,13,car,14943194,0.902901
+E3-deeplabv3p_r50-bdd-orc-s42,cs_val,14,truck,690382,0.553821
+E3-deeplabv3p_r50-bdd-orc-s42,cs_val,15,bus,890986,0.563051
+E3-deeplabv3p_r50-bdd-orc-s42,cs_val,16,train,257957,0.000000
+E3-deeplabv3p_r50-bdd-orc-s42,cs_val,17,motorcycle,182430,0.127470
+E3-deeplabv3p_r50-bdd-orc-s42,cs_val,18,bicycle,1627069,0.489253
+E3-segformer_b1-bdd-orc-s42,bdd_val,0,road,126731636,0.943636
+E3-segformer_b1-bdd-orc-s42,bdd_val,1,sidewalk,12066830,0.623054
+E3-segformer_b1-bdd-orc-s42,bdd_val,2,building,87760892,0.846515
+E3-segformer_b1-bdd-orc-s42,bdd_val,3,wall,2099756,0.350684
+E3-segformer_b1-bdd-orc-s42,bdd_val,4,fence,4748025,0.493259
+E3-segformer_b1-bdd-orc-s42,bdd_val,5,pole,5711464,0.404895
+E3-segformer_b1-bdd-orc-s42,bdd_val,6,traffic light,798925,0.466976
+E3-segformer_b1-bdd-orc-s42,bdd_val,7,traffic sign,1359309,0.465657
+E3-segformer_b1-bdd-orc-s42,bdd_val,8,vegetation,91042339,0.859298
+E3-segformer_b1-bdd-orc-s42,bdd_val,9,terrain,5370298,0.487537
+E3-segformer_b1-bdd-orc-s42,bdd_val,10,sky,105891476,0.952970
+E3-segformer_b1-bdd-orc-s42,bdd_val,11,person,1458709,0.643983
+E3-segformer_b1-bdd-orc-s42,bdd_val,12,rider,58358,0.210972
+E3-segformer_b1-bdd-orc-s42,bdd_val,13,car,53349593,0.886207
+E3-segformer_b1-bdd-orc-s42,bdd_val,14,truck,5986104,0.499141
+E3-segformer_b1-bdd-orc-s42,bdd_val,15,bus,3708499,0.804653
+E3-segformer_b1-bdd-orc-s42,bdd_val,16,train,69616,0.000000
+E3-segformer_b1-bdd-orc-s42,bdd_val,17,motorcycle,139560,0.406510
+E3-segformer_b1-bdd-orc-s42,bdd_val,18,bicycle,93171,0.488065
+E3-segformer_b1-bdd-orc-s42,cs_val,0,road,86348254,0.931347
+E3-segformer_b1-bdd-orc-s42,cs_val,1,sidewalk,12402955,0.591739
+E3-segformer_b1-bdd-orc-s42,cs_val,2,building,50243822,0.852472
+E3-segformer_b1-bdd-orc-s42,cs_val,3,wall,1681293,0.309181
+E3-segformer_b1-bdd-orc-s42,cs_val,4,fence,1882263,0.290289
+E3-segformer_b1-bdd-orc-s42,cs_val,5,pole,3392321,0.281896
+E3-segformer_b1-bdd-orc-s42,cs_val,6,traffic light,452023,0.324618
+E3-segformer_b1-bdd-orc-s42,cs_val,7,traffic sign,1524443,0.406014
+E3-segformer_b1-bdd-orc-s42,cs_val,8,vegetation,39700936,0.881261
+E3-segformer_b1-bdd-orc-s42,cs_val,9,terrain,1908152,0.489887
+E3-segformer_b1-bdd-orc-s42,cs_val,10,sky,7675860,0.896544
+E3-segformer_b1-bdd-orc-s42,cs_val,11,person,2979586,0.605457
+E3-segformer_b1-bdd-orc-s42,cs_val,12,rider,493992,0.196120
+E3-segformer_b1-bdd-orc-s42,cs_val,13,car,14943194,0.895779
+E3-segformer_b1-bdd-orc-s42,cs_val,14,truck,690382,0.640841
+E3-segformer_b1-bdd-orc-s42,cs_val,15,bus,890986,0.498457
+E3-segformer_b1-bdd-orc-s42,cs_val,16,train,257957,0.000000
+E3-segformer_b1-bdd-orc-s42,cs_val,17,motorcycle,182430,0.253519
+E3-segformer_b1-bdd-orc-s42,cs_val,18,bicycle,1627069,0.534853

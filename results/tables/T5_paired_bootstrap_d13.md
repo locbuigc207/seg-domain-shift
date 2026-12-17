@@ -1,0 +1,15 @@
+## T5. Kiểm định paired bootstrap (B=1000, seed=0, D13)
+
+| So sánh | Tập | Vùng | Δ (A−B) | 95% CI | σ_b0 | Kết luận D13 |
+| --- | --- | --- | --- | --- | --- | --- |
+| D15 chọn CNN đại diện | cs_val_tune | conf | +0.0261 | [+0.0054, +0.0458] | 0.0012 | có ý nghĩa |
+| E1 in-domain SegB1 vs DLv3+ | cs_val | conf | -0.0029 | [-0.0131, +0.0062] | 0.0079 | chưa phân biệt được |
+| E1 zero-shot SegB1 vs DLv3+ | bdd_val | conf | +0.0409 | [+0.0286, +0.0534] | 0.0007 | có ý nghĩa |
+| E1 zero-shot SegB1 vs UNet | bdd_val | conf | +0.0331 | [+0.0210, +0.0437] | 0.0007 | có ý nghĩa |
+| E1 zero-shot UNet vs DLv3+ | bdd_val | conf | +0.0078 | [-0.0015, +0.0183] | 0.0007 | chưa phân biệt được |
+| E3 Oracle SegB1 vs DLv3+ | bdd_val | conf | +0.0167 | [+0.0048, +0.0268] | 0.0007 | có ý nghĩa |
+| E3 reverse BDD->CS SegB1 vs DLv3+ | cs_val | conf | +0.0059 | [-0.0041, +0.0163] | 0.0079 | chưa phân biệt được |
+| Oracle gain DLv3+ | bdd_val | conf | +0.1440 | [+0.1249, +0.1614] | 0.0007 | có ý nghĩa |
+| Oracle gain SegB1 | bdd_val | conf | +0.1199 | [+0.0991, +0.1389] | 0.0007 | có ý nghĩa |
+| Dải biên 4px E1 SegB1 vs DLv3+ | bdd_val | conf_band | +0.0339 | [+0.0279, +0.0402] | 0.0007 | có ý nghĩa |
+| Dải biên 4px E3 SegB1 vs DLv3+ | bdd_val | conf_band | +0.0056 | [-0.0010, +0.0118] | 0.0007 | chưa phân biệt được |

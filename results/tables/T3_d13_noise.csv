@@ -1,0 +1,4 @@
+model,eval_set,n_seeds,mean_miou,std_ddof1,spread,values
+segformer_b0,cs_val_tune,3,0.643957,0.001203,0.002166,0.643352;0.645343;0.643177
+segformer_b0,cs_val,3,0.651274,0.007876,0.015369,0.659955;0.649282;0.644586
+segformer_b0,bdd_val,3,0.423878,0.000710,0.001302,0.424693;0.423391;0.423550
