@@ -51,11 +51,11 @@ def load_config(path):
         raise ValueError("monitor=train_subset cần data.train_subset")
     adapt = cfg["adapt"]
     method = adapt["method"]
-    if method not in {"none", "ctrl", "cbst", "p1"}:
+    if method not in {"none", "ctrl", "cbst", "cbst_fda", "cbst_saug", "p1"}:
         raise ValueError(f"adapt.method không hợp lệ: {method}")
-    if method in {"ctrl", "cbst", "p1"} and not adapt.get("init_ckpt"):
+    if method in {"ctrl", "cbst", "cbst_fda", "cbst_saug", "p1"} and not adapt.get("init_ckpt"):
         raise ValueError(f"adapt.method={method} yêu cầu adapt.init_ckpt")
-    if method in {"cbst", "p1"}:
+    if method in {"cbst", "cbst_fda", "cbst_saug", "p1"}:
         if adapt.get("target_split") != "bdd_train_unlab":
             raise ValueError("D14: UDA chỉ được phép dùng target_split='bdd_train_unlab'")
         if d.get("monitor") in {"bdd_val", "bdd_val_tune"}:
@@ -230,7 +230,7 @@ def train(config_path, data_root, ckpt_root, num_workers=2, stop_at=None, device
 
     adapt = cfg["adapt"]
     method = adapt["method"]
-    is_uda = method in {"cbst", "p1"}
+    is_uda = method in {"cbst", "cbst_fda", "cbst_saug", "p1"}
     init_ckpt_used = None
     teacher, tracker = None, None
     if is_uda:

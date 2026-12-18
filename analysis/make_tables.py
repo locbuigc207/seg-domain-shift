@@ -192,7 +192,7 @@ def main(n_boot: int = 1000, seed: int = 0):
             "drop_cs_to_bdd": f"{m_src - float(e1_cs['miou']):+.6f}" if e1_cs else "",
             "drop_bdd_to_cs": f"{float(e3_cs['miou']) - m_orc:+.6f}" if e3_cs else "",
         }
-        for method in ("ctrl", "cbst", "p1"):
+        for method in ("ctrl", "cbst", "cbst_fda", "cbst_saug", "p1"):
             e4_bdd = clean_all.get((f"E4-{m_name}-cs2bdd-{method}-s42", "bdd_val"))
             if e4_bdd:
                 m_da = float(e4_bdd["miou"])
@@ -238,6 +238,14 @@ def main(n_boot: int = 1000, seed: int = 0):
             (f"E4-{m_name}-cs2bdd-p1-s42", f"E4-{m_name}-cs2bdd-ctrl-s42", "bdd_val", "conf", f"E4 p1 vs ctrl ({m_name})"),
             (f"E4-{m_name}-cs2bdd-p1-s42", f"E4-{m_name}-cs2bdd-cbst-s42", "bdd_val", "conf", f"E4 p1 vs cbst ({m_name})"),
             (f"E4-{m_name}-cs2bdd-cbst-s42", f"E4-{m_name}-cs2bdd-ctrl-s42", "bdd_val", "conf", f"E4 cbst vs ctrl ({m_name})"),
+            (f"E4-{m_name}-cs2bdd-cbst_fda-s42", f"E4-{m_name}-cs2bdd-cbst-s42", "bdd_val", "conf", f"E4 cbst_fda vs cbst ({m_name})"),
+            (f"E4-{m_name}-cs2bdd-cbst_saug-s42", f"E4-{m_name}-cs2bdd-cbst-s42", "bdd_val", "conf", f"E4 cbst_saug vs cbst ({m_name})"),
+            (f"E4-{m_name}-cs2bdd-p1-s42", f"E4-{m_name}-cs2bdd-cbst_fda-s42", "bdd_val", "conf", f"E4 p1 vs cbst_fda ({m_name})"),
+            (f"E4-{m_name}-cs2bdd-p1-s42", f"E4-{m_name}-cs2bdd-cbst_saug-s42", "bdd_val", "conf", f"E4 p1 vs cbst_saug ({m_name})"),
+            (f"E4-{m_name}-cs2bdd-cbst_fda-s42", f"E4-{m_name}-cs2bdd-cbst_saug-s42", "bdd_val", "conf", f"E4 cbst_fda vs cbst_saug ({m_name})"),
+            (f"E4-{m_name}-cs2bdd-cbst-s42", f"E1-{m_name}-cs-src-s42", "cs_val", "conf", f"E4 cbst vs E1 cs_val ({m_name})"),
+            (f"E4-{m_name}-cs2bdd-cbst_fda-s42", f"E1-{m_name}-cs-src-s42", "cs_val", "conf", f"E4 cbst_fda vs E1 cs_val ({m_name})"),
+            (f"E4-{m_name}-cs2bdd-cbst_saug-s42", f"E1-{m_name}-cs-src-s42", "cs_val", "conf", f"E4 cbst_saug vs E1 cs_val ({m_name})"),
             (f"E4-{m_name}-cs2bdd-ctrl-s42", f"E1-{m_name}-cs-src-s42", "bdd_val", "conf", f"E4 ctrl vs E1 ({m_name})"),
         ])
     comparisons.extend([
@@ -247,6 +255,12 @@ def main(n_boot: int = 1000, seed: int = 0):
         ("E4-segformer_b1-cs2bdd-p1-s42", "E3-segformer_b1-bdd-orc-s42", "bdd_val", "conf", "E4 p1 vs E3 Oracle (segformer_b1)"),
         ("E4-deeplabv3p_r50-cs2bdd-p1-s42", "E1-deeplabv3p_r50-cs-src-s42", "cs_val", "conf", "E4 p1 vs E1 cs_val (deeplabv3p_r50)"),
         ("E4-segformer_b1-cs2bdd-p1-s42", "E1-segformer_b1-cs-src-s42", "cs_val", "conf", "E4 p1 vs E1 cs_val (segformer_b1)"),
+        ("E4-segformer_b1-cs2bdd-cbst-s42", "E4-deeplabv3p_r50-cs2bdd-cbst-s42", "bdd_val", "conf", "E4 cbst SegB1 vs DLv3+"),
+        ("E4-segformer_b1-cs2bdd-cbst-s42", "E4-deeplabv3p_r50-cs2bdd-cbst-s42", "bdd_val", "conf_band", "Dải biên 4px E4 cbst SegB1 vs DLv3+"),
+        ("E4-segformer_b1-cs2bdd-cbst_fda-s42", "E4-deeplabv3p_r50-cs2bdd-cbst_fda-s42", "bdd_val", "conf", "E4 cbst_fda SegB1 vs DLv3+"),
+        ("E4-segformer_b1-cs2bdd-cbst_fda-s42", "E4-deeplabv3p_r50-cs2bdd-cbst_fda-s42", "bdd_val", "conf_band", "Dải biên 4px E4 cbst_fda SegB1 vs DLv3+"),
+        ("E4-segformer_b1-cs2bdd-cbst_saug-s42", "E4-deeplabv3p_r50-cs2bdd-cbst_saug-s42", "bdd_val", "conf", "E4 cbst_saug SegB1 vs DLv3+"),
+        ("E4-segformer_b1-cs2bdd-cbst_saug-s42", "E4-{m}-cs2bdd-cbst_saug-s42".replace("{m}", "deeplabv3p_r50"), "bdd_val", "conf_band", "Dải biên 4px E4 cbst_saug SegB1 vs DLv3+"),
     ])
 
     t5_rows = []
