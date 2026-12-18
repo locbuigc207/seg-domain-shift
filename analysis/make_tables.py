@@ -240,6 +240,14 @@ def main(n_boot: int = 1000, seed: int = 0):
             (f"E4-{m_name}-cs2bdd-cbst-s42", f"E4-{m_name}-cs2bdd-ctrl-s42", "bdd_val", "conf", f"E4 cbst vs ctrl ({m_name})"),
             (f"E4-{m_name}-cs2bdd-ctrl-s42", f"E1-{m_name}-cs-src-s42", "bdd_val", "conf", f"E4 ctrl vs E1 ({m_name})"),
         ])
+    comparisons.extend([
+        ("E4-segformer_b1-cs2bdd-p1-s42", "E4-deeplabv3p_r50-cs2bdd-p1-s42", "bdd_val", "conf", "E4 p1 SegB1 vs DLv3+"),
+        ("E4-segformer_b1-cs2bdd-p1-s42", "E4-deeplabv3p_r50-cs2bdd-p1-s42", "bdd_val", "conf_band", "Dải biên 4px E4 p1 SegB1 vs DLv3+"),
+        ("E4-deeplabv3p_r50-cs2bdd-p1-s42", "E3-deeplabv3p_r50-bdd-orc-s42", "bdd_val", "conf", "E4 p1 vs E3 Oracle (deeplabv3p_r50)"),
+        ("E4-segformer_b1-cs2bdd-p1-s42", "E3-segformer_b1-bdd-orc-s42", "bdd_val", "conf", "E4 p1 vs E3 Oracle (segformer_b1)"),
+        ("E4-deeplabv3p_r50-cs2bdd-p1-s42", "E1-deeplabv3p_r50-cs-src-s42", "cs_val", "conf", "E4 p1 vs E1 cs_val (deeplabv3p_r50)"),
+        ("E4-segformer_b1-cs2bdd-p1-s42", "E1-segformer_b1-cs-src-s42", "cs_val", "conf", "E4 p1 vs E1 cs_val (segformer_b1)"),
+    ])
 
     t5_rows = []
     for ra, rb, ev, key, note in comparisons:

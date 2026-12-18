@@ -19,3 +19,9 @@
 | E4 p1 vs E1 (segformer_b1) | bdd_val | conf | +0.0671 | [+0.0556, +0.0776] | 0.0007 | có ý nghĩa |
 | E4 p1 vs ctrl (segformer_b1) | bdd_val | conf | +0.0706 | [+0.0583, +0.0816] | 0.0007 | có ý nghĩa |
 | E4 ctrl vs E1 (segformer_b1) | bdd_val | conf | -0.0035 | [-0.0081, +0.0008] | 0.0007 | chưa phân biệt được |
+| E4 p1 SegB1 vs DLv3+ | bdd_val | conf | +0.0017 | [-0.0123, +0.0170] | 0.0007 | chưa phân biệt được |
+| Dải biên 4px E4 p1 SegB1 vs DLv3+ | bdd_val | conf_band | +0.0031 | [-0.0038, +0.0091] | 0.0007 | chưa phân biệt được |
+| E4 p1 vs E3 Oracle (deeplabv3p_r50) | bdd_val | conf | -0.0377 | [-0.0561, -0.0203] | 0.0007 | có ý nghĩa |
+| E4 p1 vs E3 Oracle (segformer_b1) | bdd_val | conf | -0.0528 | [-0.0724, -0.0326] | 0.0007 | có ý nghĩa |
+| E4 p1 vs E1 cs_val (deeplabv3p_r50) | cs_val | conf | -0.0074 | [-0.0169, +0.0022] | 0.0079 | chưa phân biệt được |
+| E4 p1 vs E1 cs_val (segformer_b1) | cs_val | conf | +0.0017 | [-0.0084, +0.0091] | 0.0079 | chưa phân biệt được |
