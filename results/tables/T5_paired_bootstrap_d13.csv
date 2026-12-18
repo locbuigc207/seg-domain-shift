@@ -10,3 +10,9 @@ Oracle gain DLv3+,E3-deeplabv3p_r50-bdd-orc-s42,E1-deeplabv3p_r50-cs-src-s42,bdd
 Oracle gain SegB1,E3-segformer_b1-bdd-orc-s42,E1-segformer_b1-cs-src-s42,bdd_val,conf,998,0.570211,0.450342,+0.119869,+0.099076,+0.138897,0.000710,True,có ý nghĩa
 Dải biên 4px E1 SegB1 vs DLv3+,E1-segformer_b1-cs-src-s42,E1-deeplabv3p_r50-cs-src-s42,bdd_val,conf_band,998,0.347777,0.313912,+0.033865,+0.027921,+0.040158,0.000710,True,có ý nghĩa
 Dải biên 4px E3 SegB1 vs DLv3+,E3-segformer_b1-bdd-orc-s42,E3-deeplabv3p_r50-bdd-orc-s42,bdd_val,conf_band,998,0.392846,0.387257,+0.005589,-0.001016,+0.011794,0.000710,True,chưa phân biệt được
+E4 p1 vs E1 (deeplabv3p_r50),E4-deeplabv3p_r50-cs2bdd-p1-s42,E1-deeplabv3p_r50-cs-src-s42,bdd_val,conf,998,0.515770,0.409472,+0.106298,+0.092510,+0.118147,0.000710,True,có ý nghĩa
+E4 p1 vs ctrl (deeplabv3p_r50),E4-deeplabv3p_r50-cs2bdd-p1-s42,E4-deeplabv3p_r50-cs2bdd-ctrl-s42,bdd_val,conf,998,0.515770,0.409554,+0.106216,+0.091914,+0.117873,0.000710,True,có ý nghĩa
+E4 ctrl vs E1 (deeplabv3p_r50),E4-deeplabv3p_r50-cs2bdd-ctrl-s42,E1-deeplabv3p_r50-cs-src-s42,bdd_val,conf,998,0.409554,0.409472,+0.000083,-0.004650,+0.004869,0.000710,False,chưa phân biệt được
+E4 p1 vs E1 (segformer_b1),E4-segformer_b1-cs2bdd-p1-s42,E1-segformer_b1-cs-src-s42,bdd_val,conf,998,0.517433,0.450342,+0.067091,+0.055620,+0.077578,0.000710,True,có ý nghĩa
+E4 p1 vs ctrl (segformer_b1),E4-segformer_b1-cs2bdd-p1-s42,E4-segformer_b1-cs2bdd-ctrl-s42,bdd_val,conf,998,0.517433,0.446828,+0.070605,+0.058312,+0.081613,0.000710,True,có ý nghĩa
+E4 ctrl vs E1 (segformer_b1),E4-segformer_b1-cs2bdd-ctrl-s42,E1-segformer_b1-cs-src-s42,bdd_val,conf,998,0.446828,0.450342,-0.003514,-0.008051,+0.000831,0.000710,True,chưa phân biệt được

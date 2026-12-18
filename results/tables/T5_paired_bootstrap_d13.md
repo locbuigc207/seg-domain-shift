@@ -13,3 +13,9 @@
 | Oracle gain SegB1 | bdd_val | conf | +0.1199 | [+0.0991, +0.1389] | 0.0007 | có ý nghĩa |
 | Dải biên 4px E1 SegB1 vs DLv3+ | bdd_val | conf_band | +0.0339 | [+0.0279, +0.0402] | 0.0007 | có ý nghĩa |
 | Dải biên 4px E3 SegB1 vs DLv3+ | bdd_val | conf_band | +0.0056 | [-0.0010, +0.0118] | 0.0007 | chưa phân biệt được |
+| E4 p1 vs E1 (deeplabv3p_r50) | bdd_val | conf | +0.1063 | [+0.0925, +0.1181] | 0.0007 | có ý nghĩa |
+| E4 p1 vs ctrl (deeplabv3p_r50) | bdd_val | conf | +0.1062 | [+0.0919, +0.1179] | 0.0007 | có ý nghĩa |
+| E4 ctrl vs E1 (deeplabv3p_r50) | bdd_val | conf | +0.0001 | [-0.0046, +0.0049] | 0.0007 | chưa phân biệt được |
+| E4 p1 vs E1 (segformer_b1) | bdd_val | conf | +0.0671 | [+0.0556, +0.0776] | 0.0007 | có ý nghĩa |
+| E4 p1 vs ctrl (segformer_b1) | bdd_val | conf | +0.0706 | [+0.0583, +0.0816] | 0.0007 | có ý nghĩa |
+| E4 ctrl vs E1 (segformer_b1) | bdd_val | conf | -0.0035 | [-0.0081, +0.0008] | 0.0007 | chưa phân biệt được |

@@ -10,3 +10,11 @@
 | E3-deeplabv3p_r50-bdd-orc-s42 | night_proxy | 48 | tham khảo + CI (30-99) | 0.4952 | [0.4343, 0.5314] |
 | E3-segformer_b1-bdd-orc-s42 | day_proxy | 950 | phân tích (>=100) | 0.5744 | [0.5517, 0.5917] |
 | E3-segformer_b1-bdd-orc-s42 | night_proxy | 48 | tham khảo + CI (30-99) | 0.4870 | [0.4195, 0.5304] |
+| E4-deeplabv3p_r50-cs2bdd-ctrl-s42 | day_proxy | 950 | phân tích (>=100) | 0.4199 | [0.4030, 0.4350] |
+| E4-deeplabv3p_r50-cs2bdd-ctrl-s42 | night_proxy | 48 | tham khảo + CI (30-99) | 0.3287 | [0.2782, 0.3725] |
+| E4-deeplabv3p_r50-cs2bdd-p1-s42 | day_proxy | 950 | phân tích (>=100) | 0.5228 | [0.5013, 0.5362] |
+| E4-deeplabv3p_r50-cs2bdd-p1-s42 | night_proxy | 48 | tham khảo + CI (30-99) | 0.4387 | [0.3712, 0.4771] |
+| E4-segformer_b1-cs2bdd-ctrl-s42 | day_proxy | 950 | phân tích (>=100) | 0.4574 | [0.4390, 0.4706] |
+| E4-segformer_b1-cs2bdd-ctrl-s42 | night_proxy | 48 | tham khảo + CI (30-99) | 0.3219 | [0.2748, 0.3612] |
+| E4-segformer_b1-cs2bdd-p1-s42 | day_proxy | 950 | phân tích (>=100) | 0.5251 | [0.5054, 0.5407] |
+| E4-segformer_b1-cs2bdd-p1-s42 | night_proxy | 48 | tham khảo + CI (30-99) | 0.4030 | [0.3521, 0.4487] |

@@ -49,3 +49,43 @@ E3-segformer_b1-bdd-orc-s42,cs_val,vehicles,"car,truck,bus,train",4,0.508769,0.4
 E3-segformer_b1-bdd-orc-s42,cs_val,traffic_control,"traffic light,traffic sign",2,0.365316,0.337471,0.392579
 E3-segformer_b1-bdd-orc-s42,cs_val,safety_critical,"traffic light,traffic sign,person,rider,car,truck,bus,train,motorcycle,bicycle",10,0.435566,0.410297,0.456735
 E3-segformer_b1-bdd-orc-s42,cs_val,infrastructure,"road,sidewalk,building,wall,fence,pole,vegetation,terrain,sky",9,0.613846,0.595075,0.629767
+E4-deeplabv3p_r50-cs2bdd-ctrl-s42,bdd_val,vru,"person,rider,motorcycle,bicycle",4,0.299319,0.241111,0.345970
+E4-deeplabv3p_r50-cs2bdd-ctrl-s42,bdd_val,vehicles,"car,truck,bus,train",4,0.340180,0.306160,0.369227
+E4-deeplabv3p_r50-cs2bdd-ctrl-s42,bdd_val,traffic_control,"traffic light,traffic sign",2,0.339986,0.316614,0.363540
+E4-deeplabv3p_r50-cs2bdd-ctrl-s42,bdd_val,safety_critical,"traffic light,traffic sign,person,rider,car,truck,bus,train,motorcycle,bicycle",10,0.323797,0.296509,0.347502
+E4-deeplabv3p_r50-cs2bdd-ctrl-s42,bdd_val,infrastructure,"road,sidewalk,building,wall,fence,pole,vegetation,terrain,sky",9,0.504840,0.490467,0.519498
+E4-deeplabv3p_r50-cs2bdd-ctrl-s42,cs_val,vru,"person,rider,motorcycle,bicycle",4,0.625633,0.592562,0.649820
+E4-deeplabv3p_r50-cs2bdd-ctrl-s42,cs_val,vehicles,"car,truck,bus,train",4,0.772990,0.696238,0.823824
+E4-deeplabv3p_r50-cs2bdd-ctrl-s42,cs_val,traffic_control,"traffic light,traffic sign",2,0.635835,0.619866,0.651257
+E4-deeplabv3p_r50-cs2bdd-ctrl-s42,cs_val,safety_critical,"traffic light,traffic sign,person,rider,car,truck,bus,train,motorcycle,bicycle",10,0.686616,0.650923,0.709185
+E4-deeplabv3p_r50-cs2bdd-ctrl-s42,cs_val,infrastructure,"road,sidewalk,building,wall,fence,pole,vegetation,terrain,sky",9,0.738736,0.723836,0.751869
+E4-deeplabv3p_r50-cs2bdd-p1-s42,bdd_val,vru,"person,rider,motorcycle,bicycle",4,0.506922,0.425219,0.554614
+E4-deeplabv3p_r50-cs2bdd-p1-s42,bdd_val,vehicles,"car,truck,bus,train",4,0.392880,0.351626,0.425682
+E4-deeplabv3p_r50-cs2bdd-p1-s42,bdd_val,traffic_control,"traffic light,traffic sign",2,0.436121,0.413385,0.458748
+E4-deeplabv3p_r50-cs2bdd-p1-s42,bdd_val,safety_critical,"traffic light,traffic sign,person,rider,car,truck,bus,train,motorcycle,bicycle",10,0.447145,0.410938,0.470327
+E4-deeplabv3p_r50-cs2bdd-p1-s42,bdd_val,infrastructure,"road,sidewalk,building,wall,fence,pole,vegetation,terrain,sky",9,0.592020,0.574852,0.608526
+E4-deeplabv3p_r50-cs2bdd-p1-s42,cs_val,vru,"person,rider,motorcycle,bicycle",4,0.583363,0.551457,0.606269
+E4-deeplabv3p_r50-cs2bdd-p1-s42,cs_val,vehicles,"car,truck,bus,train",4,0.784884,0.717089,0.820689
+E4-deeplabv3p_r50-cs2bdd-p1-s42,cs_val,traffic_control,"traffic light,traffic sign",2,0.592432,0.573840,0.610740
+E4-deeplabv3p_r50-cs2bdd-p1-s42,cs_val,safety_critical,"traffic light,traffic sign,person,rider,car,truck,bus,train,motorcycle,bicycle",10,0.665785,0.635116,0.682702
+E4-deeplabv3p_r50-cs2bdd-p1-s42,cs_val,infrastructure,"road,sidewalk,building,wall,fence,pole,vegetation,terrain,sky",9,0.738445,0.721620,0.751430
+E4-segformer_b1-cs2bdd-ctrl-s42,bdd_val,vru,"person,rider,motorcycle,bicycle",4,0.394875,0.317242,0.446581
+E4-segformer_b1-cs2bdd-ctrl-s42,bdd_val,vehicles,"car,truck,bus,train",4,0.306394,0.280891,0.334980
+E4-segformer_b1-cs2bdd-ctrl-s42,bdd_val,traffic_control,"traffic light,traffic sign",2,0.381661,0.356530,0.406078
+E4-segformer_b1-cs2bdd-ctrl-s42,bdd_val,safety_critical,"traffic light,traffic sign,person,rider,car,truck,bus,train,motorcycle,bicycle",10,0.356840,0.324784,0.379863
+E4-segformer_b1-cs2bdd-ctrl-s42,bdd_val,infrastructure,"road,sidewalk,building,wall,fence,pole,vegetation,terrain,sky",9,0.546815,0.534020,0.560369
+E4-segformer_b1-cs2bdd-ctrl-s42,cs_val,vru,"person,rider,motorcycle,bicycle",4,0.628489,0.600240,0.648266
+E4-segformer_b1-cs2bdd-ctrl-s42,cs_val,vehicles,"car,truck,bus,train",4,0.698670,0.608044,0.767647
+E4-segformer_b1-cs2bdd-ctrl-s42,cs_val,traffic_control,"traffic light,traffic sign",2,0.640524,0.623736,0.657306
+E4-segformer_b1-cs2bdd-ctrl-s42,cs_val,safety_critical,"traffic light,traffic sign,person,rider,car,truck,bus,train,motorcycle,bicycle",10,0.658968,0.616148,0.689132
+E4-segformer_b1-cs2bdd-ctrl-s42,cs_val,infrastructure,"road,sidewalk,building,wall,fence,pole,vegetation,terrain,sky",9,0.740453,0.723667,0.756238
+E4-segformer_b1-cs2bdd-p1-s42,bdd_val,vru,"person,rider,motorcycle,bicycle",4,0.453296,0.378769,0.505269
+E4-segformer_b1-cs2bdd-p1-s42,bdd_val,vehicles,"car,truck,bus,train",4,0.418826,0.384319,0.448720
+E4-segformer_b1-cs2bdd-p1-s42,bdd_val,traffic_control,"traffic light,traffic sign",2,0.423221,0.398932,0.445529
+E4-segformer_b1-cs2bdd-p1-s42,bdd_val,safety_critical,"traffic light,traffic sign,person,rider,car,truck,bus,train,motorcycle,bicycle",10,0.433493,0.399894,0.457489
+E4-segformer_b1-cs2bdd-p1-s42,bdd_val,infrastructure,"road,sidewalk,building,wall,fence,pole,vegetation,terrain,sky",9,0.610699,0.593786,0.626241
+E4-segformer_b1-cs2bdd-p1-s42,cs_val,vru,"person,rider,motorcycle,bicycle",4,0.606410,0.577504,0.626570
+E4-segformer_b1-cs2bdd-p1-s42,cs_val,vehicles,"car,truck,bus,train",4,0.767028,0.672749,0.814204
+E4-segformer_b1-cs2bdd-p1-s42,cs_val,traffic_control,"traffic light,traffic sign",2,0.616005,0.598516,0.633827
+E4-segformer_b1-cs2bdd-p1-s42,cs_val,safety_critical,"traffic light,traffic sign,person,rider,car,truck,bus,train,motorcycle,bicycle",10,0.672576,0.632623,0.694117
+E4-segformer_b1-cs2bdd-p1-s42,cs_val,infrastructure,"road,sidewalk,building,wall,fence,pole,vegetation,terrain,sky",9,0.744040,0.726823,0.758203
