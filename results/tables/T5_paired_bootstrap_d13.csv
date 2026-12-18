@@ -12,9 +12,13 @@ Dải biên 4px E1 SegB1 vs DLv3+,E1-segformer_b1-cs-src-s42,E1-deeplabv3p_r50-c
 Dải biên 4px E3 SegB1 vs DLv3+,E3-segformer_b1-bdd-orc-s42,E3-deeplabv3p_r50-bdd-orc-s42,bdd_val,conf_band,998,0.392846,0.387257,+0.005589,-0.001016,+0.011794,0.000710,True,chưa phân biệt được
 E4 p1 vs E1 (deeplabv3p_r50),E4-deeplabv3p_r50-cs2bdd-p1-s42,E1-deeplabv3p_r50-cs-src-s42,bdd_val,conf,998,0.515770,0.409472,+0.106298,+0.092510,+0.118147,0.000710,True,có ý nghĩa
 E4 p1 vs ctrl (deeplabv3p_r50),E4-deeplabv3p_r50-cs2bdd-p1-s42,E4-deeplabv3p_r50-cs2bdd-ctrl-s42,bdd_val,conf,998,0.515770,0.409554,+0.106216,+0.091914,+0.117873,0.000710,True,có ý nghĩa
+E4 p1 vs cbst (deeplabv3p_r50),E4-deeplabv3p_r50-cs2bdd-p1-s42,E4-deeplabv3p_r50-cs2bdd-cbst-s42,bdd_val,conf,998,0.515770,0.425583,+0.090187,+0.075324,+0.104636,0.000710,True,có ý nghĩa
+E4 cbst vs ctrl (deeplabv3p_r50),E4-deeplabv3p_r50-cs2bdd-cbst-s42,E4-deeplabv3p_r50-cs2bdd-ctrl-s42,bdd_val,conf,998,0.425583,0.409554,+0.016029,+0.005787,+0.024536,0.000710,True,có ý nghĩa
 E4 ctrl vs E1 (deeplabv3p_r50),E4-deeplabv3p_r50-cs2bdd-ctrl-s42,E1-deeplabv3p_r50-cs-src-s42,bdd_val,conf,998,0.409554,0.409472,+0.000083,-0.004650,+0.004869,0.000710,False,chưa phân biệt được
 E4 p1 vs E1 (segformer_b1),E4-segformer_b1-cs2bdd-p1-s42,E1-segformer_b1-cs-src-s42,bdd_val,conf,998,0.517433,0.450342,+0.067091,+0.055620,+0.077578,0.000710,True,có ý nghĩa
 E4 p1 vs ctrl (segformer_b1),E4-segformer_b1-cs2bdd-p1-s42,E4-segformer_b1-cs2bdd-ctrl-s42,bdd_val,conf,998,0.517433,0.446828,+0.070605,+0.058312,+0.081613,0.000710,True,có ý nghĩa
+E4 p1 vs cbst (segformer_b1),E4-segformer_b1-cs2bdd-p1-s42,E4-segformer_b1-cs2bdd-cbst-s42,bdd_val,conf,998,0.517433,0.499535,+0.017898,+0.006544,+0.027778,0.000710,True,có ý nghĩa
+E4 cbst vs ctrl (segformer_b1),E4-segformer_b1-cs2bdd-cbst-s42,E4-segformer_b1-cs2bdd-ctrl-s42,bdd_val,conf,998,0.499535,0.446828,+0.052707,+0.041984,+0.064213,0.000710,True,có ý nghĩa
 E4 ctrl vs E1 (segformer_b1),E4-segformer_b1-cs2bdd-ctrl-s42,E1-segformer_b1-cs-src-s42,bdd_val,conf,998,0.446828,0.450342,-0.003514,-0.008051,+0.000831,0.000710,True,chưa phân biệt được
 E4 p1 SegB1 vs DLv3+,E4-segformer_b1-cs2bdd-p1-s42,E4-deeplabv3p_r50-cs2bdd-p1-s42,bdd_val,conf,998,0.517433,0.515770,+0.001663,-0.012290,+0.017002,0.000710,True,chưa phân biệt được
 Dải biên 4px E4 p1 SegB1 vs DLv3+,E4-segformer_b1-cs2bdd-p1-s42,E4-deeplabv3p_r50-cs2bdd-p1-s42,bdd_val,conf_band,998,0.382426,0.379279,+0.003148,-0.003773,+0.009100,0.000710,True,chưa phân biệt được

@@ -49,6 +49,16 @@ E3-segformer_b1-bdd-orc-s42,cs_val,vehicles,"car,truck,bus,train",4,0.508769,0.4
 E3-segformer_b1-bdd-orc-s42,cs_val,traffic_control,"traffic light,traffic sign",2,0.365316,0.337471,0.392579
 E3-segformer_b1-bdd-orc-s42,cs_val,safety_critical,"traffic light,traffic sign,person,rider,car,truck,bus,train,motorcycle,bicycle",10,0.435566,0.410297,0.456735
 E3-segformer_b1-bdd-orc-s42,cs_val,infrastructure,"road,sidewalk,building,wall,fence,pole,vegetation,terrain,sky",9,0.613846,0.595075,0.629767
+E4-deeplabv3p_r50-cs2bdd-cbst-s42,bdd_val,vru,"person,rider,motorcycle,bicycle",4,0.456990,0.373887,0.509403
+E4-deeplabv3p_r50-cs2bdd-cbst-s42,bdd_val,vehicles,"car,truck,bus,train",4,0.284675,0.261006,0.310213
+E4-deeplabv3p_r50-cs2bdd-cbst-s42,bdd_val,traffic_control,"traffic light,traffic sign",2,0.392970,0.368657,0.417787
+E4-deeplabv3p_r50-cs2bdd-cbst-s42,bdd_val,safety_critical,"traffic light,traffic sign,person,rider,car,truck,bus,train,motorcycle,bicycle",10,0.375260,0.340691,0.399988
+E4-deeplabv3p_r50-cs2bdd-cbst-s42,bdd_val,infrastructure,"road,sidewalk,building,wall,fence,pole,vegetation,terrain,sky",9,0.481498,0.464973,0.497847
+E4-deeplabv3p_r50-cs2bdd-cbst-s42,cs_val,vru,"person,rider,motorcycle,bicycle",4,0.602383,0.570876,0.627119
+E4-deeplabv3p_r50-cs2bdd-cbst-s42,cs_val,vehicles,"car,truck,bus,train",4,0.742300,0.661738,0.796409
+E4-deeplabv3p_r50-cs2bdd-cbst-s42,cs_val,traffic_control,"traffic light,traffic sign",2,0.604644,0.585427,0.622589
+E4-deeplabv3p_r50-cs2bdd-cbst-s42,cs_val,safety_critical,"traffic light,traffic sign,person,rider,car,truck,bus,train,motorcycle,bicycle",10,0.658802,0.624193,0.682610
+E4-deeplabv3p_r50-cs2bdd-cbst-s42,cs_val,infrastructure,"road,sidewalk,building,wall,fence,pole,vegetation,terrain,sky",9,0.738335,0.723186,0.751840
 E4-deeplabv3p_r50-cs2bdd-ctrl-s42,bdd_val,vru,"person,rider,motorcycle,bicycle",4,0.299319,0.241111,0.345970
 E4-deeplabv3p_r50-cs2bdd-ctrl-s42,bdd_val,vehicles,"car,truck,bus,train",4,0.340180,0.306160,0.369227
 E4-deeplabv3p_r50-cs2bdd-ctrl-s42,bdd_val,traffic_control,"traffic light,traffic sign",2,0.339986,0.316614,0.363540
@@ -69,6 +79,16 @@ E4-deeplabv3p_r50-cs2bdd-p1-s42,cs_val,vehicles,"car,truck,bus,train",4,0.784884
 E4-deeplabv3p_r50-cs2bdd-p1-s42,cs_val,traffic_control,"traffic light,traffic sign",2,0.592432,0.573840,0.610740
 E4-deeplabv3p_r50-cs2bdd-p1-s42,cs_val,safety_critical,"traffic light,traffic sign,person,rider,car,truck,bus,train,motorcycle,bicycle",10,0.665785,0.635116,0.682702
 E4-deeplabv3p_r50-cs2bdd-p1-s42,cs_val,infrastructure,"road,sidewalk,building,wall,fence,pole,vegetation,terrain,sky",9,0.738445,0.721620,0.751430
+E4-segformer_b1-cs2bdd-cbst-s42,bdd_val,vru,"person,rider,motorcycle,bicycle",4,0.387719,0.320585,0.434148
+E4-segformer_b1-cs2bdd-cbst-s42,bdd_val,vehicles,"car,truck,bus,train",4,0.408725,0.373814,0.443455
+E4-segformer_b1-cs2bdd-cbst-s42,bdd_val,traffic_control,"traffic light,traffic sign",2,0.424275,0.401196,0.446532
+E4-segformer_b1-cs2bdd-cbst-s42,bdd_val,safety_critical,"traffic light,traffic sign,person,rider,car,truck,bus,train,motorcycle,bicycle",10,0.403433,0.373018,0.427054
+E4-segformer_b1-cs2bdd-cbst-s42,bdd_val,infrastructure,"road,sidewalk,building,wall,fence,pole,vegetation,terrain,sky",9,0.606315,0.590048,0.621962
+E4-segformer_b1-cs2bdd-cbst-s42,cs_val,vru,"person,rider,motorcycle,bicycle",4,0.621229,0.592255,0.641097
+E4-segformer_b1-cs2bdd-cbst-s42,cs_val,vehicles,"car,truck,bus,train",4,0.707768,0.620317,0.772779
+E4-segformer_b1-cs2bdd-cbst-s42,cs_val,traffic_control,"traffic light,traffic sign",2,0.635857,0.618543,0.653439
+E4-segformer_b1-cs2bdd-cbst-s42,cs_val,safety_critical,"traffic light,traffic sign,person,rider,car,truck,bus,train,motorcycle,bicycle",10,0.658770,0.619510,0.687206
+E4-segformer_b1-cs2bdd-cbst-s42,cs_val,infrastructure,"road,sidewalk,building,wall,fence,pole,vegetation,terrain,sky",9,0.752950,0.736586,0.766692
 E4-segformer_b1-cs2bdd-ctrl-s42,bdd_val,vru,"person,rider,motorcycle,bicycle",4,0.394875,0.317242,0.446581
 E4-segformer_b1-cs2bdd-ctrl-s42,bdd_val,vehicles,"car,truck,bus,train",4,0.306394,0.280891,0.334980
 E4-segformer_b1-cs2bdd-ctrl-s42,bdd_val,traffic_control,"traffic light,traffic sign",2,0.381661,0.356530,0.406078

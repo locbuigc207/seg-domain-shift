@@ -189,6 +189,44 @@ E3-segformer_b1-bdd-orc-s42,cs_val,15,bus,890986,0.498457
 E3-segformer_b1-bdd-orc-s42,cs_val,16,train,257957,0.000000
 E3-segformer_b1-bdd-orc-s42,cs_val,17,motorcycle,182430,0.253519
 E3-segformer_b1-bdd-orc-s42,cs_val,18,bicycle,1627069,0.534853
+E4-deeplabv3p_r50-cs2bdd-cbst-s42,bdd_val,0,road,126731636,0.848394
+E4-deeplabv3p_r50-cs2bdd-cbst-s42,bdd_val,1,sidewalk,12066830,0.543949
+E4-deeplabv3p_r50-cs2bdd-cbst-s42,bdd_val,2,building,87760892,0.523116
+E4-deeplabv3p_r50-cs2bdd-cbst-s42,bdd_val,3,wall,2099756,0.085835
+E4-deeplabv3p_r50-cs2bdd-cbst-s42,bdd_val,4,fence,4748025,0.223450
+E4-deeplabv3p_r50-cs2bdd-cbst-s42,bdd_val,5,pole,5711464,0.344608
+E4-deeplabv3p_r50-cs2bdd-cbst-s42,bdd_val,6,traffic light,798925,0.403248
+E4-deeplabv3p_r50-cs2bdd-cbst-s42,bdd_val,7,traffic sign,1359309,0.382692
+E4-deeplabv3p_r50-cs2bdd-cbst-s42,bdd_val,8,vegetation,91042339,0.762162
+E4-deeplabv3p_r50-cs2bdd-cbst-s42,bdd_val,9,terrain,5370298,0.384124
+E4-deeplabv3p_r50-cs2bdd-cbst-s42,bdd_val,10,sky,105891476,0.617841
+E4-deeplabv3p_r50-cs2bdd-cbst-s42,bdd_val,11,person,1458709,0.624051
+E4-deeplabv3p_r50-cs2bdd-cbst-s42,bdd_val,12,rider,58358,0.416264
+E4-deeplabv3p_r50-cs2bdd-cbst-s42,bdd_val,13,car,53349593,0.792481
+E4-deeplabv3p_r50-cs2bdd-cbst-s42,bdd_val,14,truck,5986104,0.124971
+E4-deeplabv3p_r50-cs2bdd-cbst-s42,bdd_val,15,bus,3708499,0.221246
+E4-deeplabv3p_r50-cs2bdd-cbst-s42,bdd_val,16,train,69616,0.000000
+E4-deeplabv3p_r50-cs2bdd-cbst-s42,bdd_val,17,motorcycle,139560,0.470105
+E4-deeplabv3p_r50-cs2bdd-cbst-s42,bdd_val,18,bicycle,93171,0.317540
+E4-deeplabv3p_r50-cs2bdd-cbst-s42,cs_val,0,road,86348254,0.977014
+E4-deeplabv3p_r50-cs2bdd-cbst-s42,cs_val,1,sidewalk,12402955,0.816207
+E4-deeplabv3p_r50-cs2bdd-cbst-s42,cs_val,2,building,50243822,0.900563
+E4-deeplabv3p_r50-cs2bdd-cbst-s42,cs_val,3,wall,1681293,0.506836
+E4-deeplabv3p_r50-cs2bdd-cbst-s42,cs_val,4,fence,1882263,0.499493
+E4-deeplabv3p_r50-cs2bdd-cbst-s42,cs_val,5,pole,3392321,0.497224
+E4-deeplabv3p_r50-cs2bdd-cbst-s42,cs_val,6,traffic light,452023,0.533492
+E4-deeplabv3p_r50-cs2bdd-cbst-s42,cs_val,7,traffic sign,1524443,0.675796
+E4-deeplabv3p_r50-cs2bdd-cbst-s42,cs_val,8,vegetation,39700936,0.901526
+E4-deeplabv3p_r50-cs2bdd-cbst-s42,cs_val,9,terrain,1908152,0.611771
+E4-deeplabv3p_r50-cs2bdd-cbst-s42,cs_val,10,sky,7675860,0.934377
+E4-deeplabv3p_r50-cs2bdd-cbst-s42,cs_val,11,person,2979586,0.725907
+E4-deeplabv3p_r50-cs2bdd-cbst-s42,cs_val,12,rider,493992,0.509494
+E4-deeplabv3p_r50-cs2bdd-cbst-s42,cs_val,13,car,14943194,0.927116
+E4-deeplabv3p_r50-cs2bdd-cbst-s42,cs_val,14,truck,690382,0.675644
+E4-deeplabv3p_r50-cs2bdd-cbst-s42,cs_val,15,bus,890986,0.735670
+E4-deeplabv3p_r50-cs2bdd-cbst-s42,cs_val,16,train,257957,0.630772
+E4-deeplabv3p_r50-cs2bdd-cbst-s42,cs_val,17,motorcycle,182430,0.489173
+E4-deeplabv3p_r50-cs2bdd-cbst-s42,cs_val,18,bicycle,1627069,0.684960
 E4-deeplabv3p_r50-cs2bdd-ctrl-s42,bdd_val,0,road,126731636,0.911961
 E4-deeplabv3p_r50-cs2bdd-ctrl-s42,bdd_val,1,sidewalk,12066830,0.535902
 E4-deeplabv3p_r50-cs2bdd-ctrl-s42,bdd_val,2,building,87760892,0.605942
@@ -265,6 +303,44 @@ E4-deeplabv3p_r50-cs2bdd-p1-s42,cs_val,15,bus,890986,0.781034
 E4-deeplabv3p_r50-cs2bdd-p1-s42,cs_val,16,train,257957,0.708511
 E4-deeplabv3p_r50-cs2bdd-p1-s42,cs_val,17,motorcycle,182430,0.477203
 E4-deeplabv3p_r50-cs2bdd-p1-s42,cs_val,18,bicycle,1627069,0.661689
+E4-segformer_b1-cs2bdd-cbst-s42,bdd_val,0,road,126731636,0.917898
+E4-segformer_b1-cs2bdd-cbst-s42,bdd_val,1,sidewalk,12066830,0.554388
+E4-segformer_b1-cs2bdd-cbst-s42,bdd_val,2,building,87760892,0.819217
+E4-segformer_b1-cs2bdd-cbst-s42,bdd_val,3,wall,2099756,0.260390
+E4-segformer_b1-cs2bdd-cbst-s42,bdd_val,4,fence,4748025,0.361821
+E4-segformer_b1-cs2bdd-cbst-s42,bdd_val,5,pole,5711464,0.414702
+E4-segformer_b1-cs2bdd-cbst-s42,bdd_val,6,traffic light,798925,0.431117
+E4-segformer_b1-cs2bdd-cbst-s42,bdd_val,7,traffic sign,1359309,0.417433
+E4-segformer_b1-cs2bdd-cbst-s42,bdd_val,8,vegetation,91042339,0.810498
+E4-segformer_b1-cs2bdd-cbst-s42,bdd_val,9,terrain,5370298,0.402151
+E4-segformer_b1-cs2bdd-cbst-s42,bdd_val,10,sky,105891476,0.915770
+E4-segformer_b1-cs2bdd-cbst-s42,bdd_val,11,person,1458709,0.609696
+E4-segformer_b1-cs2bdd-cbst-s42,bdd_val,12,rider,58358,0.354667
+E4-segformer_b1-cs2bdd-cbst-s42,bdd_val,13,car,53349593,0.854980
+E4-segformer_b1-cs2bdd-cbst-s42,bdd_val,14,truck,5986104,0.352165
+E4-segformer_b1-cs2bdd-cbst-s42,bdd_val,15,bus,3708499,0.427753
+E4-segformer_b1-cs2bdd-cbst-s42,bdd_val,16,train,69616,0.000000
+E4-segformer_b1-cs2bdd-cbst-s42,bdd_val,17,motorcycle,139560,0.184753
+E4-segformer_b1-cs2bdd-cbst-s42,bdd_val,18,bicycle,93171,0.401762
+E4-segformer_b1-cs2bdd-cbst-s42,cs_val,0,road,86348254,0.976016
+E4-segformer_b1-cs2bdd-cbst-s42,cs_val,1,sidewalk,12402955,0.810209
+E4-segformer_b1-cs2bdd-cbst-s42,cs_val,2,building,50243822,0.906668
+E4-segformer_b1-cs2bdd-cbst-s42,cs_val,3,wall,1681293,0.568799
+E4-segformer_b1-cs2bdd-cbst-s42,cs_val,4,fence,1882263,0.523158
+E4-segformer_b1-cs2bdd-cbst-s42,cs_val,5,pole,3392321,0.515805
+E4-segformer_b1-cs2bdd-cbst-s42,cs_val,6,traffic light,452023,0.579601
+E4-segformer_b1-cs2bdd-cbst-s42,cs_val,7,traffic sign,1524443,0.692113
+E4-segformer_b1-cs2bdd-cbst-s42,cs_val,8,vegetation,39700936,0.912892
+E4-segformer_b1-cs2bdd-cbst-s42,cs_val,9,terrain,1908152,0.624884
+E4-segformer_b1-cs2bdd-cbst-s42,cs_val,10,sky,7675860,0.938122
+E4-segformer_b1-cs2bdd-cbst-s42,cs_val,11,person,2979586,0.735140
+E4-segformer_b1-cs2bdd-cbst-s42,cs_val,12,rider,493992,0.492182
+E4-segformer_b1-cs2bdd-cbst-s42,cs_val,13,car,14943194,0.926267
+E4-segformer_b1-cs2bdd-cbst-s42,cs_val,14,truck,690382,0.729707
+E4-segformer_b1-cs2bdd-cbst-s42,cs_val,15,bus,890986,0.719432
+E4-segformer_b1-cs2bdd-cbst-s42,cs_val,16,train,257957,0.455665
+E4-segformer_b1-cs2bdd-cbst-s42,cs_val,17,motorcycle,182430,0.562517
+E4-segformer_b1-cs2bdd-cbst-s42,cs_val,18,bicycle,1627069,0.695078
 E4-segformer_b1-cs2bdd-ctrl-s42,bdd_val,0,road,126731636,0.892569
 E4-segformer_b1-cs2bdd-ctrl-s42,bdd_val,1,sidewalk,12066830,0.493564
 E4-segformer_b1-cs2bdd-ctrl-s42,bdd_val,2,building,87760892,0.755325

@@ -23,6 +23,12 @@ bdd_val,E3-segformer_b1-bdd-orc-s42,timeofday_proxy,day_proxy,950,phân tích (>
 bdd_val,E3-segformer_b1-bdd-orc-s42,timeofday_proxy,night_proxy,48,tham khảo + CI (30-99),14,0.486958,0.419514,0.530398,0.869721
 bdd_val,E3-segformer_b1-bdd-orc-s42,timeofday_effective,day_proxy,950,phân tích (>=100),19,0.574396,0.551665,0.591691,0.932307
 bdd_val,E3-segformer_b1-bdd-orc-s42,timeofday_effective,night_proxy,48,tham khảo + CI (30-99),14,0.486958,0.419514,0.530398,0.869721
+bdd_val,E4-deeplabv3p_r50-cs2bdd-cbst-s42,weather,unknown,998,phân tích (>=100),19,0.425583,0.404858,0.441088,0.789743
+bdd_val,E4-deeplabv3p_r50-cs2bdd-cbst-s42,timeofday,unknown,998,phân tích (>=100),19,0.425583,0.404858,0.441088,0.789743
+bdd_val,E4-deeplabv3p_r50-cs2bdd-cbst-s42,timeofday_proxy,day_proxy,950,phân tích (>=100),19,0.437985,0.417568,0.453107,0.807412
+bdd_val,E4-deeplabv3p_r50-cs2bdd-cbst-s42,timeofday_proxy,night_proxy,48,tham khảo + CI (30-99),14,0.228447,0.167472,0.288089,0.434939
+bdd_val,E4-deeplabv3p_r50-cs2bdd-cbst-s42,timeofday_effective,day_proxy,950,phân tích (>=100),19,0.437985,0.417568,0.453107,0.807412
+bdd_val,E4-deeplabv3p_r50-cs2bdd-cbst-s42,timeofday_effective,night_proxy,48,tham khảo + CI (30-99),14,0.228447,0.167472,0.288089,0.434939
 bdd_val,E4-deeplabv3p_r50-cs2bdd-ctrl-s42,weather,unknown,998,phân tích (>=100),19,0.409554,0.391841,0.424973,0.834513
 bdd_val,E4-deeplabv3p_r50-cs2bdd-ctrl-s42,timeofday,unknown,998,phân tích (>=100),19,0.409554,0.391841,0.424973,0.834513
 bdd_val,E4-deeplabv3p_r50-cs2bdd-ctrl-s42,timeofday_proxy,day_proxy,950,phân tích (>=100),19,0.419938,0.402982,0.435000,0.841894
@@ -35,6 +41,12 @@ bdd_val,E4-deeplabv3p_r50-cs2bdd-p1-s42,timeofday_proxy,day_proxy,950,phân tíc
 bdd_val,E4-deeplabv3p_r50-cs2bdd-p1-s42,timeofday_proxy,night_proxy,48,tham khảo + CI (30-99),14,0.438721,0.371158,0.477121,0.733426
 bdd_val,E4-deeplabv3p_r50-cs2bdd-p1-s42,timeofday_effective,day_proxy,950,phân tích (>=100),19,0.522848,0.501333,0.536230,0.902675
 bdd_val,E4-deeplabv3p_r50-cs2bdd-p1-s42,timeofday_effective,night_proxy,48,tham khảo + CI (30-99),14,0.438721,0.371158,0.477121,0.733426
+bdd_val,E4-segformer_b1-cs2bdd-cbst-s42,weather,unknown,998,phân tích (>=100),19,0.499535,0.481662,0.513893,0.901584
+bdd_val,E4-segformer_b1-cs2bdd-cbst-s42,timeofday,unknown,998,phân tích (>=100),19,0.499535,0.481662,0.513893,0.901584
+bdd_val,E4-segformer_b1-cs2bdd-cbst-s42,timeofday_proxy,day_proxy,950,phân tích (>=100),19,0.516711,0.497772,0.529907,0.911523
+bdd_val,E4-segformer_b1-cs2bdd-cbst-s42,timeofday_proxy,night_proxy,48,tham khảo + CI (30-99),14,0.357293,0.307322,0.411283,0.701985
+bdd_val,E4-segformer_b1-cs2bdd-cbst-s42,timeofday_effective,day_proxy,950,phân tích (>=100),19,0.516711,0.497772,0.529907,0.911523
+bdd_val,E4-segformer_b1-cs2bdd-cbst-s42,timeofday_effective,night_proxy,48,tham khảo + CI (30-99),14,0.357293,0.307322,0.411283,0.701985
 bdd_val,E4-segformer_b1-cs2bdd-ctrl-s42,weather,unknown,998,phân tích (>=100),19,0.446828,0.428556,0.460311,0.878991
 bdd_val,E4-segformer_b1-cs2bdd-ctrl-s42,timeofday,unknown,998,phân tích (>=100),19,0.446828,0.428556,0.460311,0.878991
 bdd_val,E4-segformer_b1-cs2bdd-ctrl-s42,timeofday_proxy,day_proxy,950,phân tích (>=100),19,0.457357,0.438983,0.470586,0.888853

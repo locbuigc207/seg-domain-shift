@@ -15,9 +15,13 @@
 | Dải biên 4px E3 SegB1 vs DLv3+ | bdd_val | conf_band | +0.0056 | [-0.0010, +0.0118] | 0.0007 | chưa phân biệt được |
 | E4 p1 vs E1 (deeplabv3p_r50) | bdd_val | conf | +0.1063 | [+0.0925, +0.1181] | 0.0007 | có ý nghĩa |
 | E4 p1 vs ctrl (deeplabv3p_r50) | bdd_val | conf | +0.1062 | [+0.0919, +0.1179] | 0.0007 | có ý nghĩa |
+| E4 p1 vs cbst (deeplabv3p_r50) | bdd_val | conf | +0.0902 | [+0.0753, +0.1046] | 0.0007 | có ý nghĩa |
+| E4 cbst vs ctrl (deeplabv3p_r50) | bdd_val | conf | +0.0160 | [+0.0058, +0.0245] | 0.0007 | có ý nghĩa |
 | E4 ctrl vs E1 (deeplabv3p_r50) | bdd_val | conf | +0.0001 | [-0.0046, +0.0049] | 0.0007 | chưa phân biệt được |
 | E4 p1 vs E1 (segformer_b1) | bdd_val | conf | +0.0671 | [+0.0556, +0.0776] | 0.0007 | có ý nghĩa |
 | E4 p1 vs ctrl (segformer_b1) | bdd_val | conf | +0.0706 | [+0.0583, +0.0816] | 0.0007 | có ý nghĩa |
+| E4 p1 vs cbst (segformer_b1) | bdd_val | conf | +0.0179 | [+0.0065, +0.0278] | 0.0007 | có ý nghĩa |
+| E4 cbst vs ctrl (segformer_b1) | bdd_val | conf | +0.0527 | [+0.0420, +0.0642] | 0.0007 | có ý nghĩa |
 | E4 ctrl vs E1 (segformer_b1) | bdd_val | conf | -0.0035 | [-0.0081, +0.0008] | 0.0007 | chưa phân biệt được |
 | E4 p1 SegB1 vs DLv3+ | bdd_val | conf | +0.0017 | [-0.0123, +0.0170] | 0.0007 | chưa phân biệt được |
 | Dải biên 4px E4 p1 SegB1 vs DLv3+ | bdd_val | conf_band | +0.0031 | [-0.0038, +0.0091] | 0.0007 | chưa phân biệt được |
