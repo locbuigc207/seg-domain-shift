@@ -17,5 +17,12 @@ leftImg8bit/
 gtFine/
 bdd100k/
 
-# overlays n?ng (ch? gi? trên máy/Drive)
+# overlays nang (chi giu tren may/Drive)
 results/eda/overlays/
+
+# secrets & credentials
+.env.*
+!.env.example
+kaggle.json
+*.pem
+*.key

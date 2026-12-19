@@ -1,0 +1,1 @@
+[OK] E1-deeplabv3p_mnv2-cs-src-s42 | cs_val_tune | n=561 | mIoU=0.6493 | pAcc=0.9412 -> /kaggle/working/e6_out/parity_deeplabv3p_mnv2_cs_val_tune

@@ -1,0 +1,1 @@
+[OK] E1-unet_r34-cs-src-s42 | cs_val_tune | n=561 | mIoU=0.6655 | pAcc=0.9466 -> /kaggle/working/e6_out/parity_unet_r34_cs_val_tune

@@ -1,0 +1,17 @@
+{
+  "model": "deeplabv3p_mnv2",
+  "ckpt": "/kaggle/input/datasets/locbuilol/e1-ckpts-d15/e1_b2_ckpts/E1-deeplabv3p_mnv2-cs-src-s42/last.pt",
+  "onnx": "/kaggle/working/e6_onnx/deeplabv3p_mnv2_512x1024.onnx",
+  "hw": [
+    512,
+    1024
+  ],
+  "opset": 17,
+  "size_mb": 16.699,
+  "ort_providers": [
+    "CPUExecutionProvider"
+  ],
+  "max_abs_diff": 0.0001392364501953125,
+  "mean_abs_diff": 4.190576419205172e-06,
+  "argmax_agree": 1.0
+}

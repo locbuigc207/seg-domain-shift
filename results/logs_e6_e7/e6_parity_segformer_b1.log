@@ -1,0 +1,1 @@
+[OK] E1-segformer_b1-cs-src-s42 | cs_val_tune | n=561 | mIoU=0.6976 | pAcc=0.9492 -> /kaggle/working/e6_out/parity_segformer_b1_cs_val_tune

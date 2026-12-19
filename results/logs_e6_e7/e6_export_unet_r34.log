@@ -1,0 +1,17 @@
+{
+  "model": "unet_r34",
+  "ckpt": "/kaggle/input/datasets/locbuilol/e1-ckpts-d15/e1_b1_ckpts/E1-unet_r34-cs-src-s42/last.pt",
+  "onnx": "/kaggle/working/e6_onnx/unet_r34_512x1024.onnx",
+  "hw": [
+    512,
+    1024
+  ],
+  "opset": 17,
+  "size_mb": 93.224,
+  "ort_providers": [
+    "CPUExecutionProvider"
+  ],
+  "max_abs_diff": 1.9311904907226562e-05,
+  "mean_abs_diff": 1.7949818129636697e-06,
+  "argmax_agree": 0.9999980926513672
+}

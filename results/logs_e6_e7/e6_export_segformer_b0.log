@@ -1,0 +1,19 @@
+/usr/local/lib/python3.13/dist-packages/transformers/integrations/sdpa_attention.py:136: TracerWarning: Converting a tensor to a Python boolean might cause the trace to be incorrect. We can't record the data flow of Python values, so this value will be treated as a constant in the future. This means that the trace might not generalize to other inputs!
+  is_causal = q_length > 1 and attention_mask is None and is_causal
+{
+  "model": "segformer_b0",
+  "ckpt": "/kaggle/input/datasets/locbuilol/e1-ckpts-d15/e1_b2_ckpts/E1-segformer_b0-cs-src-s42/last.pt",
+  "onnx": "/kaggle/working/e6_onnx/segformer_b0_512x1024.onnx",
+  "hw": [
+    512,
+    1024
+  ],
+  "opset": 17,
+  "size_mb": 14.346,
+  "ort_providers": [
+    "CPUExecutionProvider"
+  ],
+  "max_abs_diff": 7.152557373046875e-06,
+  "mean_abs_diff": 9.094143820220779e-07,
+  "argmax_agree": 1.0
+}

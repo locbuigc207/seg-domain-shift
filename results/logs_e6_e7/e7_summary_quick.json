@@ -1,0 +1,26 @@
+{
+  "E7-segformer_b0-cs-ce_dice-s42__bdd_val": {
+    "miou": 0.4307795484596213,
+    "pixel_acc": 0.8652791250239751
+  },
+  "E7-segformer_b0-cs-ce_dice-s42__cs_val": {
+    "miou": 0.6669743865461332,
+    "pixel_acc": 0.9382789231364183
+  },
+  "E7-segformer_b0-cs-ce_dice-s42__cs_val_tune": {
+    "miou": 0.6549626525881616,
+    "pixel_acc": 0.9385545262528985
+  },
+  "E7-segformer_b0-cs-ohem_ce-s42__bdd_val": {
+    "miou": 0.4291611473819791,
+    "pixel_acc": 0.8690629318563267
+  },
+  "E7-segformer_b0-cs-ohem_ce-s42__cs_val": {
+    "miou": 0.6620170513489068,
+    "pixel_acc": 0.9393250116655368
+  },
+  "E7-segformer_b0-cs-ohem_ce-s42__cs_val_tune": {
+    "miou": 0.6437175559767937,
+    "pixel_acc": 0.9390134397877972
+  }
+}
