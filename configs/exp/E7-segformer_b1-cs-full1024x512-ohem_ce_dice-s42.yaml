@@ -1,0 +1,42 @@
+run_id: E7-segformer_b1-cs-full1024x512-ohem_ce_dice-s42
+exp: E7
+seed: 42
+model:
+  name: segformer_b1
+  init: imagenet
+data:
+  train: cs_train_core
+  monitor: cs_val_tune
+  train_subset: null
+  base_hw:
+  - 512
+  - 1024
+  crop:
+  - 512
+  - 1024
+train:
+  iters: 16000
+  batch_size: 4
+  accum: 2
+  amp: true
+  optimizer: adamw
+  lr_enc: 0.00012
+  lr_dec: 0.0012
+  weight_decay: 0.01
+  poly_power: 0.9
+  warmup_iters: 500
+  grad_clip: 1.0
+  ckpt_every: 4000
+  monitor_every: 4000
+loss:
+  name: ohem_ce_dice
+  ignore_index: 255
+  ohem_weight: 1.0
+  dice_weight: 1.0
+  smooth: 1.0
+  thresh: 0.7
+  min_kept_ratio: 0.0625
+aug:
+  preset: light
+adapt:
+  method: none

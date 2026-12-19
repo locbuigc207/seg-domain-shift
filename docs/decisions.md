@@ -249,3 +249,15 @@
 * **Giải trình nhiễu `σ_b0` trên `cs_val` (`0.0079` vs `0.0007` trên `bdd_val`):** Tập trung ở các lớp hiếm/diện tích nhỏ: `wall` (`spread=0.0976`), `truck` (`0.0935`), `bus` (`0.0395`), `train` (`0.0323`). `σ_b0` chỉ là mốc nhiễu tham chiếu lấy từ `segformer_b0`.
 * **Lưu ý dữ liệu `bdd_attr_val.csv`:** Tỷ lệ khớp ID đạt `998/998` nhưng `matched=0/998` (`weather`/`timeofday` gốc đều `unknown`). Phân tích ngày/đêm trên `bdd_val` dựa trên `timeofday_proxy` theo độ sáng `L*` (`day_proxy=950`, `night_proxy=48` — mức tham khảo + CI theo D13).
 * **Phân tích lớp bất thường E1 `bdd_val`:** `deeplabv3p_r50` tụt `pAcc` (`0.8291`) chủ yếu do `sky` (`0.6367` vs `0.8708`/`0.8897`) và `building` (`0.5965` vs `0.7566`/`0.7400`); ngược lại `deeplabv3p_r50` giữ `bus` (`0.3913` vs `0.2121`), kéo nhóm `Vehicles (4)` vượt `segformer_b1`. Lớp `train` có `IoU=0.0000` ở cả E1 và E3 trên `bdd_val`.
+
+### D24 - Ma trận hình học 2×2 (R18a/R18b/R18c) và ghép loss cho SegFormer-B1 (R19) (19/12/2026)
+* **Mục tiêu:** Tách bạch hiệu ứng tỷ lệ khung (`1:1 -> 2:1`), FOV (`56.25% -> 100%`) và mật độ pixel (`0.75× -> 1.00×`), đồng thời kiểm chứng `ce_dice` và `ohem_ce_dice` trên kiến trúc mạnh nhất `segformer_b1`.
+* **Thiết kế:**
+  * `R18a` (`E7-segformer_b1-cs-768x384-s42`): `cityscapes_1024x512`, `crop=[384, 768]`, `bs=8×1`, `ce` (2:1, FOV 56.25%, mật độ 1.00×).
+  * `R18b` (`E7-segformer_b1-cs-resize768x384-s42`): `cityscapes_768x384` (lấy mẫu thẳng từ gốc `2048×1024` bằng `INTER_AREA`/`INTER_NEAREST`, tránh nội suy kép), `base_hw=crop=[384, 768]`, `bs=8×1`, `ce` (2:1, FOV 100%, mật độ 0.75×). Đánh giá kép: chuẩn (`cs_val`, `cs_val_tune`, `bdd_val`) và cùng mật độ `0.75×` (`cs_val_s075`, `cs_val_tune_s075`, `bdd_val_s075`; `bdd100k_768x432` từ gốc `1280×720`, pad replicate `+16px` dưới thành `448×768`, crop logits về `432×768` rồi nội suy bilinear về GT gốc `576×1024`).
+  * `R18c` (`E7-segformer_b1-cs-full1024x512-s42`): `cityscapes_1024x512`, `base_hw=crop=[512, 1024]`, `bs=4×2` (effective batch = `8`, số phần tử BN stride 4 = `131,072` như E1; tổng pixel/iter = `2×` E1).
+  * `R19-base` (`E7-segformer_b1-cs-ce_dice-s42`): `512×512`, `bs=8×1`, `ce_dice` (khép kín ma trận `b0/b1 × ce/ce_dice`).
+  * `R19a` / `R19b`: `segformer_b1` + hình học thắng của R18 (mặc định YAML là `full1024x512`; đổi 3 dòng nếu R18a/R18b thắng) + `ce_dice` / `ohem_ce_dice` (`ohem_weight=1.0, dice_weight=1.0, smooth=1.0, thresh=0.7, min_kept_ratio=0.0625`).
+* **Lưu ý phương pháp:**
+  * Giữ nguyên `aug.preset: light` (`D5`, scale `0.5–2.0`) ở cả R18a/b/c để không trộn biến augmentation; khi `crop_hw == base_hw` (R18b/R18c), tỷ lệ ignore pad ở `scale=0.5` là `75%` (so với `50%` ở E1).
+  * Với `bs=4, accum=2` trên `ce_dice`/`ohem_ce_dice`, thành phần Dice được tính theo micro-batch 4 ảnh thay vì 8 ảnh (khác biệt nhẹ ở lớp hiếm).

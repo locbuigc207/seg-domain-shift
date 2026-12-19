@@ -63,9 +63,9 @@ def load_config(path):
             raise ValueError("D14: UDA không được dùng nhãn BDD để monitor")
     loss_cfg = cfg["loss"]
     loss_name = loss_cfg.get("name", "ce")
-    if loss_name not in {"ce", "ce_dice", "ohem_ce"}:
+    if loss_name not in {"ce", "ce_dice", "ohem_ce", "ohem_ce_dice"}:
         raise ValueError(f"loss.name không hợp lệ: {loss_name}")
-    if loss_name == "ohem_ce":
+    if loss_name in {"ohem_ce", "ohem_ce_dice"}:
         th = float(loss_cfg.get("thresh", 0.7))
         if not (0.0 < th < 1.0):
             raise ValueError(f"loss.thresh phải thuộc (0, 1), nhận: {th}")
@@ -87,9 +87,10 @@ def parse_crop_hw(crop_val):
 def make_dataset(split, data_root, cfg, augment):
     cls = BDD100KDataset if split.startswith("bdd") else CityscapesDataset
     d, seed = cfg["data"], cfg["seed"]
+    extra_kw = {"cs_dir": d["cs_dir"]} if (not split.startswith("bdd") and d.get("cs_dir")) else {}
     return cls(proc_dir=data_root, split=split, splits_dir=ROOT / "data" / "splits", augment=augment,
                target_hw=tuple(d["base_hw"]), seed=seed, crop_hw=parse_crop_hw(d["crop"]),
-               aug_preset=cfg["aug"]["preset"])
+               aug_preset=cfg["aug"]["preset"], **extra_kw)
 
 
 class UnlabeledBDDDataset(Dataset):
@@ -169,11 +170,7 @@ def compute_loss(model, img, lbl, ignore=255, loss_cfg=None):
     if n_valid == 0:
         return logits_f.sum() * 0.0
 
-    if name == "ce_dice":
-        ce_w = float(cfg_l.get("ce_weight", 1.0))
-        dice_w = float(cfg_l.get("dice_weight", 1.0))
-        smooth = float(cfg_l.get("smooth", 1.0))
-        loss_ce = F.cross_entropy(logits_f, lbl, ignore_index=ignore, reduction="mean")
+    def _dice_term(smooth_val):
         probs = F.softmax(logits_f, dim=1)
         lbl_safe = lbl.masked_fill(~valid, 0)
         oh = F.one_hot(lbl_safe, num_classes=logits_f.shape[1]).permute(0, 3, 1, 2).float()
@@ -184,11 +181,10 @@ def compute_loss(model, img, lbl, ignore=255, loss_cfg=None):
         inter = (probs * oh).sum(dim=dims)
         denom = (probs + oh).sum(dim=dims)
         present = oh.sum(dim=dims) > 0
-        dice = (2.0 * inter[present] + smooth) / (denom[present] + smooth)
-        loss_dice = 1.0 - dice.mean()
-        return ce_w * loss_ce + dice_w * loss_dice
+        dice = (2.0 * inter[present] + smooth_val) / (denom[present] + smooth_val)
+        return 1.0 - dice.mean()
 
-    if name == "ohem_ce":
+    def _ohem_term():
         thresh = float(cfg_l.get("thresh", 0.7))
         min_kept_ratio = float(cfg_l.get("min_kept_ratio", 0.0625))
         min_kept_abs = int(cfg_l.get("min_kept_abs", 0))
@@ -204,6 +200,22 @@ def compute_loss(model, img, lbl, ignore=255, loss_cfg=None):
             return hard.mean()
         topk_vals, _ = torch.topk(vl, k=min_kept)
         return topk_vals.mean()
+
+    if name == "ce_dice":
+        ce_w = float(cfg_l.get("ce_weight", 1.0))
+        dice_w = float(cfg_l.get("dice_weight", 1.0))
+        smooth = float(cfg_l.get("smooth", 1.0))
+        loss_ce = F.cross_entropy(logits_f, lbl, ignore_index=ignore, reduction="mean")
+        return ce_w * loss_ce + dice_w * _dice_term(smooth)
+
+    if name == "ohem_ce":
+        return _ohem_term()
+
+    if name == "ohem_ce_dice":
+        ohem_w = float(cfg_l.get("ohem_weight", 1.0))
+        dice_w = float(cfg_l.get("dice_weight", 1.0))
+        smooth = float(cfg_l.get("smooth", 1.0))
+        return ohem_w * _ohem_term() + dice_w * _dice_term(smooth)
 
     raise ValueError(f"loss.name không hỗ trợ: {name}")
 

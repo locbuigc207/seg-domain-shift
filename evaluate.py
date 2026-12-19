@@ -1,4 +1,4 @@
-﻿import argparse
+import argparse
 import datetime
 import importlib
 import inspect
@@ -27,6 +27,14 @@ EVAL_SET_SPECS = {
     "bdd_val_tune": ("bdd100k_1024x576", "train"),
     "bdd_val": ("bdd100k_1024x576", "val"),
     "acdc_val": ("acdc_1024x540", "val"),
+    "cs_val_tune_s075": ("cityscapes_768x384", "train"),
+    "cs_val_s075": ("cityscapes_768x384", "val"),
+    "bdd_val_s075": ("bdd100k_768x432", "val"),
+}
+EVAL_GT_OVERRIDE = {
+    "cs_val_tune_s075": ("cityscapes_1024x512", "cs_val_tune"),
+    "cs_val_s075": ("cityscapes_1024x512", "cs_val"),
+    "bdd_val_s075": ("bdd100k_1024x576", "bdd_val"),
 }
 
 
@@ -57,15 +65,15 @@ def load_eval_items(eval_set, proc_dir, split_file=None):
     if eval_set not in EVAL_SET_SPECS:
         raise ValueError(f"eval_set không hợp lệ: {eval_set}")
     ds_folder, sub_split = EVAL_SET_SPECS[eval_set]
-    sfile = Path(split_file) if split_file else Path("data/splits") / f"{eval_set}.txt"
+    gt_folder, split_name = EVAL_GT_OVERRIDE.get(eval_set, (ds_folder, eval_set))
+    sfile = Path(split_file) if split_file else Path("data/splits") / f"{split_name}.txt"
     if not sfile.exists():
         raise FileNotFoundError(f"Không tìm thấy danh sách split: {sfile}")
     stems = [line.strip() for line in sfile.read_text(encoding="utf-8-sig").splitlines() if line.strip()]
-    base_dir = Path(proc_dir) / ds_folder / sub_split
-    img_dir = base_dir / "img"
-    lbl_dir = base_dir / "lbl"
+    img_dir = Path(proc_dir) / ds_folder / sub_split / "img"
+    lbl_dir = Path(proc_dir) / gt_folder / sub_split / "lbl"
     if not img_dir.exists() or not lbl_dir.exists():
-        raise FileNotFoundError(f"Thiếu thư mục dữ liệu đã tiền xử lý: {base_dir}")
+        raise FileNotFoundError(f"Thiếu thư mục dữ liệu đã tiền xử lý: {img_dir} hoặc {lbl_dir}")
     items = []
     for stem in stems:
         items.append((stem, find_file_with_stem(img_dir, stem), find_file_with_stem(lbl_dir, stem, exts=(".png",))))
@@ -188,6 +196,9 @@ def run_evaluation(args):
     names = []
     per_img_conf = []
     per_img_band = []
+    first_in_hw = None
+    first_pad_hw = None
+    first_gt_hw = None
 
     with torch.no_grad():
         for stem, img_path, lbl_path in items:
@@ -205,15 +216,27 @@ def run_evaluation(args):
             validate_label(lbl)
 
             x = preprocess_image_rgb(rgb).unsqueeze(0)
+            in_h, in_w = x.shape[-2:]
+            gt_h, gt_w = lbl.shape[:2]
+            pad_h = (32 - in_h % 32) % 32
+            pad_w = (32 - in_w % 32) % 32
+            if first_in_hw is None:
+                first_in_hw = [int(in_h), int(in_w)]
+                first_pad_hw = [int(pad_h), int(pad_w)]
+                first_gt_hw = [int(gt_h), int(gt_w)]
+            if pad_h or pad_w:
+                x = torch.nn.functional.pad(x, (0, pad_w, 0, pad_h), mode="replicate")
             if ort_session is not None:
                 logits_np = ort_session.run(None, {ort_input_name: x.numpy()})[0]
                 logits = torch.from_numpy(logits_np)
-                if logits.shape[-2:] != x.shape[-2:]:
-                    logits = torch.nn.functional.interpolate(
-                        logits, size=x.shape[-2:], mode="bilinear", align_corners=False
-                    )
             else:
                 logits = forward_logits(model, x.to(device)).cpu()
+            if pad_h or pad_w:
+                logits = logits[:, :, :in_h, :in_w]
+            if logits.shape[-2:] != (gt_h, gt_w):
+                logits = torch.nn.functional.interpolate(
+                    logits, size=(gt_h, gt_w), mode="bilinear", align_corners=False
+                )
 
             pred = logits.argmax(dim=1).squeeze(0).long()
             target = torch.from_numpy(lbl.astype(np.int64))
@@ -253,6 +276,9 @@ def run_evaluation(args):
         "mean_acc": None if np.isnan(m_acc) else float(m_acc),
         "iou_per_class": iou_list,
         "n_classes_present": int(n_present),
+        "eval_input_hw": first_in_hw,
+        "eval_pad_hw": first_pad_hw,
+        "eval_gt_hw": first_gt_hw,
         "corruption": corruption,
         "severity": severity,
         "ckpt_path": str(args.ckpt) if args.ckpt else "",
@@ -297,7 +323,7 @@ def build_parser():
     p.add_argument(
         "--eval_set",
         required=True,
-        choices=["cs_val_tune", "cs_val", "bdd_val_tune", "bdd_val", "acdc_val"],
+        choices=list(EVAL_SET_SPECS),
         help="Tập đánh giá",
     )
     p.add_argument("--corruption", default="none", help="Họ nhiễu nhân tạo (mục 6.7)")

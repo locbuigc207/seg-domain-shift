@@ -1,4 +1,4 @@
-﻿"""PyTorch Dataset cho Cityscapes đã tiền xử lý 1024x512 (W2-05)."""
+"""PyTorch Dataset cho Cityscapes đã tiền xử lý 1024x512 (W2-05)."""
 import random
 from pathlib import Path
 
@@ -30,6 +30,7 @@ class CityscapesDataset(Dataset):
         seed: int = 42,
         crop_hw: tuple[int, int] = (512, 512),
         aug_preset: str = "light",
+        cs_dir: str = "cityscapes_1024x512",
     ) -> None:
         if split not in CS_SPLIT_SUBDIR:
             raise ValueError(f"Split Cityscapes không hợp lệ: {split}. Hỗ trợ: {list(CS_SPLIT_SUBDIR)}")
@@ -44,7 +45,7 @@ class CityscapesDataset(Dataset):
         self.rng = random.Random(seed)
 
         sub = CS_SPLIT_SUBDIR[split]
-        base = self.proc_dir / "cityscapes_1024x512" / sub
+        base = self.proc_dir / cs_dir / sub
         self.img_dir = base / "img"
         self.lbl_dir = base / "lbl"
         if not self.img_dir.is_dir() or not self.lbl_dir.is_dir():

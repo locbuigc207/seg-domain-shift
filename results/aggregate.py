@@ -1,4 +1,4 @@
-﻿import argparse
+import argparse
 import csv
 import json
 from pathlib import Path
@@ -54,7 +54,7 @@ def parse_run_id(run_id):
 
 
 def load_bdd_attributes(meta_dir, eval_set):
-    csv_name = "bdd_attr_val.csv" if eval_set == "bdd_val" else "bdd_attr_train.csv"
+    csv_name = "bdd_attr_val.csv" if eval_set in ("bdd_val", "bdd_val_s075") else "bdd_attr_train.csv"
     csv_path = Path(meta_dir) / csv_name
     if not csv_path.exists():
         return {}
@@ -141,7 +141,7 @@ def aggregate_results(raw_dir="results/raw", meta_dir="data/meta", out_csv="resu
                 rows.append(make_row(base_info, "boundary_band", "band_4px", conf_band, n_boot=n_boot, seed=seed))
 
             # 3. Nhóm điều kiện weather / timeofday / combo trên BDD (mục 5.4, D13)
-            if base_info["eval_set"] in ("bdd_val", "bdd_val_tune"):
+            if base_info["eval_set"] in ("bdd_val", "bdd_val_tune", "bdd_val_s075"):
                 attrs = load_bdd_attributes(meta_dir, base_info["eval_set"])
                 if attrs:
                     weathers = [attrs.get(n, {}).get("weather", "undefined") for n in names]
