@@ -29,6 +29,12 @@ E3-segformer_b1-bdd-orc-s42,cs_val,0.520014,0.359336,-0.160678,0.910074,0.687281
 E4-deeplabv3p_r50-cs2bdd-cbst-s42,bdd_val,0.425583,0.339564,-0.086019,0.789743,0.641517
 E4-deeplabv3p_r50-cs2bdd-cbst-s42,cs_val,0.696476,0.511505,-0.184971,0.947154,0.762801
 E4-deeplabv3p_r50-cs2bdd-cbst-s42,cs_val_tune,0.688807,0.497180,-0.191627,0.947878,0.761322
+E4-deeplabv3p_r50-cs2bdd-cbst_fda-s42,bdd_val,0.502496,0.379234,-0.123262,0.893448,0.695307
+E4-deeplabv3p_r50-cs2bdd-cbst_fda-s42,cs_val,0.703197,0.520115,-0.183082,0.947222,0.762179
+E4-deeplabv3p_r50-cs2bdd-cbst_fda-s42,cs_val_tune,0.689192,0.502874,-0.186318,0.947984,0.760271
+E4-deeplabv3p_r50-cs2bdd-cbst_saug-s42,bdd_val,0.496509,0.368998,-0.127511,0.885030,0.680982
+E4-deeplabv3p_r50-cs2bdd-cbst_saug-s42,cs_val,0.704334,0.511764,-0.192570,0.946802,0.757568
+E4-deeplabv3p_r50-cs2bdd-cbst_saug-s42,cs_val_tune,0.678535,0.490074,-0.188461,0.946543,0.755100
 E4-deeplabv3p_r50-cs2bdd-ctrl-s42,bdd_val,0.409554,0.318969,-0.090585,0.834513,0.657239
 E4-deeplabv3p_r50-cs2bdd-ctrl-s42,cs_val,0.711305,0.529459,-0.181846,0.949355,0.774730
 E4-deeplabv3p_r50-cs2bdd-ctrl-s42,cs_val_tune,0.698471,0.508322,-0.190149,0.949250,0.771499
@@ -38,6 +44,12 @@ E4-deeplabv3p_r50-cs2bdd-p1-s42,cs_val_tune,0.671295,0.488327,-0.182968,0.945771
 E4-segformer_b1-cs2bdd-cbst-s42,bdd_val,0.499535,0.374139,-0.125396,0.901584,0.704323
 E4-segformer_b1-cs2bdd-cbst-s42,cs_val,0.703382,0.521641,-0.181741,0.949576,0.774304
 E4-segformer_b1-cs2bdd-cbst-s42,cs_val_tune,0.690757,0.510354,-0.180403,0.949395,0.769844
+E4-segformer_b1-cs2bdd-cbst_fda-s42,bdd_val,0.520232,0.385802,-0.134430,0.905016,0.709639
+E4-segformer_b1-cs2bdd-cbst_fda-s42,cs_val,0.703203,0.518098,-0.185105,0.948271,0.768770
+E4-segformer_b1-cs2bdd-cbst_fda-s42,cs_val_tune,0.684490,0.503658,-0.180832,0.947794,0.764283
+E4-segformer_b1-cs2bdd-cbst_saug-s42,bdd_val,0.514969,0.381144,-0.133825,0.903841,0.700686
+E4-segformer_b1-cs2bdd-cbst_saug-s42,cs_val,0.704830,0.515508,-0.189322,0.948217,0.768252
+E4-segformer_b1-cs2bdd-cbst_saug-s42,cs_val_tune,0.684435,0.500568,-0.183867,0.948353,0.765138
 E4-segformer_b1-cs2bdd-ctrl-s42,bdd_val,0.446828,0.348778,-0.098050,0.878991,0.693695
 E4-segformer_b1-cs2bdd-ctrl-s42,cs_val,0.697566,0.518563,-0.179003,0.949400,0.778356
 E4-segformer_b1-cs2bdd-ctrl-s42,cs_val_tune,0.696519,0.511104,-0.185415,0.949308,0.773412

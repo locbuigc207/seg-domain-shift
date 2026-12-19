@@ -16,3 +16,6 @@ datasets/
 leftImg8bit/
 gtFine/
 bdd100k/
+
+# overlays n?ng (ch? gi? trên máy/Drive)
+results/eda/overlays/

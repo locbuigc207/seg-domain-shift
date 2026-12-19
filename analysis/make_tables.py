@@ -204,11 +204,24 @@ def main(n_boot: int = 1000, seed: int = 0):
                 row[f"gap_closed_{method}_pct"] = ""
         t4_rows.append(row)
     t4_cols = [
-        "model", "e1_cs_val", "e1_bdd_val", "e3_bdd_val", "oracle_gap_e3_minus_e1",
-        "e3_cs_val", "drop_cs_to_bdd", "drop_bdd_to_cs",
-        "e4_ctrl_bdd_val", "gap_closed_ctrl_pct",
-        "e4_cbst_bdd_val", "gap_closed_cbst_pct",
-        "e4_p1_bdd_val", "gap_closed_p1_pct",
+        "model",
+        "e1_cs_val",
+        "e1_bdd_val",
+        "e3_bdd_val",
+        "oracle_gap_e3_minus_e1",
+        "e3_cs_val",
+        "drop_cs_to_bdd",
+        "drop_bdd_to_cs",
+        "e4_ctrl_bdd_val",
+        "gap_closed_ctrl_pct",
+        "e4_cbst_bdd_val",
+        "gap_closed_cbst_pct",
+        "e4_cbst_fda_bdd_val",
+        "gap_closed_cbst_fda_pct",
+        "e4_cbst_saug_bdd_val",
+        "gap_closed_cbst_saug_pct",
+        "e4_p1_bdd_val",
+        "gap_closed_p1_pct",
     ]
     save_csv(out_dir / "T4_gap_closed_d16.csv", t4_cols, t4_rows)
     write_md_table(

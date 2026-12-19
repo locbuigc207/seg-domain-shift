@@ -227,6 +227,82 @@ E4-deeplabv3p_r50-cs2bdd-cbst-s42,cs_val,15,bus,890986,0.735670
 E4-deeplabv3p_r50-cs2bdd-cbst-s42,cs_val,16,train,257957,0.630772
 E4-deeplabv3p_r50-cs2bdd-cbst-s42,cs_val,17,motorcycle,182430,0.489173
 E4-deeplabv3p_r50-cs2bdd-cbst-s42,cs_val,18,bicycle,1627069,0.684960
+E4-deeplabv3p_r50-cs2bdd-cbst_fda-s42,bdd_val,0,road,126731636,0.919467
+E4-deeplabv3p_r50-cs2bdd-cbst_fda-s42,bdd_val,1,sidewalk,12066830,0.580144
+E4-deeplabv3p_r50-cs2bdd-cbst_fda-s42,bdd_val,2,building,87760892,0.793292
+E4-deeplabv3p_r50-cs2bdd-cbst_fda-s42,bdd_val,3,wall,2099756,0.170184
+E4-deeplabv3p_r50-cs2bdd-cbst_fda-s42,bdd_val,4,fence,4748025,0.375327
+E4-deeplabv3p_r50-cs2bdd-cbst_fda-s42,bdd_val,5,pole,5711464,0.390338
+E4-deeplabv3p_r50-cs2bdd-cbst_fda-s42,bdd_val,6,traffic light,798925,0.446080
+E4-deeplabv3p_r50-cs2bdd-cbst_fda-s42,bdd_val,7,traffic sign,1359309,0.432217
+E4-deeplabv3p_r50-cs2bdd-cbst_fda-s42,bdd_val,8,vegetation,91042339,0.809019
+E4-deeplabv3p_r50-cs2bdd-cbst_fda-s42,bdd_val,9,terrain,5370298,0.406208
+E4-deeplabv3p_r50-cs2bdd-cbst_fda-s42,bdd_val,10,sky,105891476,0.895664
+E4-deeplabv3p_r50-cs2bdd-cbst_fda-s42,bdd_val,11,person,1458709,0.646657
+E4-deeplabv3p_r50-cs2bdd-cbst_fda-s42,bdd_val,12,rider,58358,0.465222
+E4-deeplabv3p_r50-cs2bdd-cbst_fda-s42,bdd_val,13,car,53349593,0.853668
+E4-deeplabv3p_r50-cs2bdd-cbst_fda-s42,bdd_val,14,truck,5986104,0.238867
+E4-deeplabv3p_r50-cs2bdd-cbst_fda-s42,bdd_val,15,bus,3708499,0.332870
+E4-deeplabv3p_r50-cs2bdd-cbst_fda-s42,bdd_val,16,train,69616,0.000000
+E4-deeplabv3p_r50-cs2bdd-cbst_fda-s42,bdd_val,17,motorcycle,139560,0.478940
+E4-deeplabv3p_r50-cs2bdd-cbst_fda-s42,bdd_val,18,bicycle,93171,0.313269
+E4-deeplabv3p_r50-cs2bdd-cbst_fda-s42,cs_val,0,road,86348254,0.978020
+E4-deeplabv3p_r50-cs2bdd-cbst_fda-s42,cs_val,1,sidewalk,12402955,0.819770
+E4-deeplabv3p_r50-cs2bdd-cbst_fda-s42,cs_val,2,building,50243822,0.902110
+E4-deeplabv3p_r50-cs2bdd-cbst_fda-s42,cs_val,3,wall,1681293,0.506417
+E4-deeplabv3p_r50-cs2bdd-cbst_fda-s42,cs_val,4,fence,1882263,0.515534
+E4-deeplabv3p_r50-cs2bdd-cbst_fda-s42,cs_val,5,pole,3392321,0.496138
+E4-deeplabv3p_r50-cs2bdd-cbst_fda-s42,cs_val,6,traffic light,452023,0.547398
+E4-deeplabv3p_r50-cs2bdd-cbst_fda-s42,cs_val,7,traffic sign,1524443,0.678135
+E4-deeplabv3p_r50-cs2bdd-cbst_fda-s42,cs_val,8,vegetation,39700936,0.900502
+E4-deeplabv3p_r50-cs2bdd-cbst_fda-s42,cs_val,9,terrain,1908152,0.600991
+E4-deeplabv3p_r50-cs2bdd-cbst_fda-s42,cs_val,10,sky,7675860,0.930632
+E4-deeplabv3p_r50-cs2bdd-cbst_fda-s42,cs_val,11,person,2979586,0.715382
+E4-deeplabv3p_r50-cs2bdd-cbst_fda-s42,cs_val,12,rider,493992,0.516099
+E4-deeplabv3p_r50-cs2bdd-cbst_fda-s42,cs_val,13,car,14943194,0.923985
+E4-deeplabv3p_r50-cs2bdd-cbst_fda-s42,cs_val,14,truck,690382,0.689336
+E4-deeplabv3p_r50-cs2bdd-cbst_fda-s42,cs_val,15,bus,890986,0.755115
+E4-deeplabv3p_r50-cs2bdd-cbst_fda-s42,cs_val,16,train,257957,0.675222
+E4-deeplabv3p_r50-cs2bdd-cbst_fda-s42,cs_val,17,motorcycle,182430,0.517833
+E4-deeplabv3p_r50-cs2bdd-cbst_fda-s42,cs_val,18,bicycle,1627069,0.692133
+E4-deeplabv3p_r50-cs2bdd-cbst_saug-s42,bdd_val,0,road,126731636,0.909341
+E4-deeplabv3p_r50-cs2bdd-cbst_saug-s42,bdd_val,1,sidewalk,12066830,0.567981
+E4-deeplabv3p_r50-cs2bdd-cbst_saug-s42,bdd_val,2,building,87760892,0.775798
+E4-deeplabv3p_r50-cs2bdd-cbst_saug-s42,bdd_val,3,wall,2099756,0.068256
+E4-deeplabv3p_r50-cs2bdd-cbst_saug-s42,bdd_val,4,fence,4748025,0.328504
+E4-deeplabv3p_r50-cs2bdd-cbst_saug-s42,bdd_val,5,pole,5711464,0.384128
+E4-deeplabv3p_r50-cs2bdd-cbst_saug-s42,bdd_val,6,traffic light,798925,0.429175
+E4-deeplabv3p_r50-cs2bdd-cbst_saug-s42,bdd_val,7,traffic sign,1359309,0.407046
+E4-deeplabv3p_r50-cs2bdd-cbst_saug-s42,bdd_val,8,vegetation,91042339,0.828232
+E4-deeplabv3p_r50-cs2bdd-cbst_saug-s42,bdd_val,9,terrain,5370298,0.418496
+E4-deeplabv3p_r50-cs2bdd-cbst_saug-s42,bdd_val,10,sky,105891476,0.895269
+E4-deeplabv3p_r50-cs2bdd-cbst_saug-s42,bdd_val,11,person,1458709,0.610622
+E4-deeplabv3p_r50-cs2bdd-cbst_saug-s42,bdd_val,12,rider,58358,0.443947
+E4-deeplabv3p_r50-cs2bdd-cbst_saug-s42,bdd_val,13,car,53349593,0.843334
+E4-deeplabv3p_r50-cs2bdd-cbst_saug-s42,bdd_val,14,truck,5986104,0.275852
+E4-deeplabv3p_r50-cs2bdd-cbst_saug-s42,bdd_val,15,bus,3708499,0.385450
+E4-deeplabv3p_r50-cs2bdd-cbst_saug-s42,bdd_val,16,train,69616,0.000000
+E4-deeplabv3p_r50-cs2bdd-cbst_saug-s42,bdd_val,17,motorcycle,139560,0.495567
+E4-deeplabv3p_r50-cs2bdd-cbst_saug-s42,bdd_val,18,bicycle,93171,0.366676
+E4-deeplabv3p_r50-cs2bdd-cbst_saug-s42,cs_val,0,road,86348254,0.977350
+E4-deeplabv3p_r50-cs2bdd-cbst_saug-s42,cs_val,1,sidewalk,12402955,0.812814
+E4-deeplabv3p_r50-cs2bdd-cbst_saug-s42,cs_val,2,building,50243822,0.900205
+E4-deeplabv3p_r50-cs2bdd-cbst_saug-s42,cs_val,3,wall,1681293,0.549012
+E4-deeplabv3p_r50-cs2bdd-cbst_saug-s42,cs_val,4,fence,1882263,0.519295
+E4-deeplabv3p_r50-cs2bdd-cbst_saug-s42,cs_val,5,pole,3392321,0.489078
+E4-deeplabv3p_r50-cs2bdd-cbst_saug-s42,cs_val,6,traffic light,452023,0.531574
+E4-deeplabv3p_r50-cs2bdd-cbst_saug-s42,cs_val,7,traffic sign,1524443,0.667550
+E4-deeplabv3p_r50-cs2bdd-cbst_saug-s42,cs_val,8,vegetation,39700936,0.898302
+E4-deeplabv3p_r50-cs2bdd-cbst_saug-s42,cs_val,9,terrain,1908152,0.603282
+E4-deeplabv3p_r50-cs2bdd-cbst_saug-s42,cs_val,10,sky,7675860,0.934236
+E4-deeplabv3p_r50-cs2bdd-cbst_saug-s42,cs_val,11,person,2979586,0.716971
+E4-deeplabv3p_r50-cs2bdd-cbst_saug-s42,cs_val,12,rider,493992,0.490572
+E4-deeplabv3p_r50-cs2bdd-cbst_saug-s42,cs_val,13,car,14943194,0.923191
+E4-deeplabv3p_r50-cs2bdd-cbst_saug-s42,cs_val,14,truck,690382,0.720485
+E4-deeplabv3p_r50-cs2bdd-cbst_saug-s42,cs_val,15,bus,890986,0.777230
+E4-deeplabv3p_r50-cs2bdd-cbst_saug-s42,cs_val,16,train,257957,0.705517
+E4-deeplabv3p_r50-cs2bdd-cbst_saug-s42,cs_val,17,motorcycle,182430,0.500407
+E4-deeplabv3p_r50-cs2bdd-cbst_saug-s42,cs_val,18,bicycle,1627069,0.665265
 E4-deeplabv3p_r50-cs2bdd-ctrl-s42,bdd_val,0,road,126731636,0.911961
 E4-deeplabv3p_r50-cs2bdd-ctrl-s42,bdd_val,1,sidewalk,12066830,0.535902
 E4-deeplabv3p_r50-cs2bdd-ctrl-s42,bdd_val,2,building,87760892,0.605942
@@ -341,6 +417,82 @@ E4-segformer_b1-cs2bdd-cbst-s42,cs_val,15,bus,890986,0.719432
 E4-segformer_b1-cs2bdd-cbst-s42,cs_val,16,train,257957,0.455665
 E4-segformer_b1-cs2bdd-cbst-s42,cs_val,17,motorcycle,182430,0.562517
 E4-segformer_b1-cs2bdd-cbst-s42,cs_val,18,bicycle,1627069,0.695078
+E4-segformer_b1-cs2bdd-cbst_fda-s42,bdd_val,0,road,126731636,0.922597
+E4-segformer_b1-cs2bdd-cbst_fda-s42,bdd_val,1,sidewalk,12066830,0.559004
+E4-segformer_b1-cs2bdd-cbst_fda-s42,bdd_val,2,building,87760892,0.818272
+E4-segformer_b1-cs2bdd-cbst_fda-s42,bdd_val,3,wall,2099756,0.266152
+E4-segformer_b1-cs2bdd-cbst_fda-s42,bdd_val,4,fence,4748025,0.364731
+E4-segformer_b1-cs2bdd-cbst_fda-s42,bdd_val,5,pole,5711464,0.419429
+E4-segformer_b1-cs2bdd-cbst_fda-s42,bdd_val,6,traffic light,798925,0.437841
+E4-segformer_b1-cs2bdd-cbst_fda-s42,bdd_val,7,traffic sign,1359309,0.415494
+E4-segformer_b1-cs2bdd-cbst_fda-s42,bdd_val,8,vegetation,91042339,0.816490
+E4-segformer_b1-cs2bdd-cbst_fda-s42,bdd_val,9,terrain,5370298,0.419996
+E4-segformer_b1-cs2bdd-cbst_fda-s42,bdd_val,10,sky,105891476,0.918916
+E4-segformer_b1-cs2bdd-cbst_fda-s42,bdd_val,11,person,1458709,0.626369
+E4-segformer_b1-cs2bdd-cbst_fda-s42,bdd_val,12,rider,58358,0.366200
+E4-segformer_b1-cs2bdd-cbst_fda-s42,bdd_val,13,car,53349593,0.857703
+E4-segformer_b1-cs2bdd-cbst_fda-s42,bdd_val,14,truck,5986104,0.356402
+E4-segformer_b1-cs2bdd-cbst_fda-s42,bdd_val,15,bus,3708499,0.601561
+E4-segformer_b1-cs2bdd-cbst_fda-s42,bdd_val,16,train,69616,0.000000
+E4-segformer_b1-cs2bdd-cbst_fda-s42,bdd_val,17,motorcycle,139560,0.334941
+E4-segformer_b1-cs2bdd-cbst_fda-s42,bdd_val,18,bicycle,93171,0.382303
+E4-segformer_b1-cs2bdd-cbst_fda-s42,cs_val,0,road,86348254,0.975335
+E4-segformer_b1-cs2bdd-cbst_fda-s42,cs_val,1,sidewalk,12402955,0.805176
+E4-segformer_b1-cs2bdd-cbst_fda-s42,cs_val,2,building,50243822,0.903093
+E4-segformer_b1-cs2bdd-cbst_fda-s42,cs_val,3,wall,1681293,0.559699
+E4-segformer_b1-cs2bdd-cbst_fda-s42,cs_val,4,fence,1882263,0.529946
+E4-segformer_b1-cs2bdd-cbst_fda-s42,cs_val,5,pole,3392321,0.505271
+E4-segformer_b1-cs2bdd-cbst_fda-s42,cs_val,6,traffic light,452023,0.572849
+E4-segformer_b1-cs2bdd-cbst_fda-s42,cs_val,7,traffic sign,1524443,0.685871
+E4-segformer_b1-cs2bdd-cbst_fda-s42,cs_val,8,vegetation,39700936,0.910642
+E4-segformer_b1-cs2bdd-cbst_fda-s42,cs_val,9,terrain,1908152,0.626929
+E4-segformer_b1-cs2bdd-cbst_fda-s42,cs_val,10,sky,7675860,0.931889
+E4-segformer_b1-cs2bdd-cbst_fda-s42,cs_val,11,person,2979586,0.726707
+E4-segformer_b1-cs2bdd-cbst_fda-s42,cs_val,12,rider,493992,0.484100
+E4-segformer_b1-cs2bdd-cbst_fda-s42,cs_val,13,car,14943194,0.925109
+E4-segformer_b1-cs2bdd-cbst_fda-s42,cs_val,14,truck,690382,0.752932
+E4-segformer_b1-cs2bdd-cbst_fda-s42,cs_val,15,bus,890986,0.727294
+E4-segformer_b1-cs2bdd-cbst_fda-s42,cs_val,16,train,257957,0.484107
+E4-segformer_b1-cs2bdd-cbst_fda-s42,cs_val,17,motorcycle,182430,0.559721
+E4-segformer_b1-cs2bdd-cbst_fda-s42,cs_val,18,bicycle,1627069,0.694180
+E4-segformer_b1-cs2bdd-cbst_saug-s42,bdd_val,0,road,126731636,0.921434
+E4-segformer_b1-cs2bdd-cbst_saug-s42,bdd_val,1,sidewalk,12066830,0.565520
+E4-segformer_b1-cs2bdd-cbst_saug-s42,bdd_val,2,building,87760892,0.800450
+E4-segformer_b1-cs2bdd-cbst_saug-s42,bdd_val,3,wall,2099756,0.230363
+E4-segformer_b1-cs2bdd-cbst_saug-s42,bdd_val,4,fence,4748025,0.371877
+E4-segformer_b1-cs2bdd-cbst_saug-s42,bdd_val,5,pole,5711464,0.415883
+E4-segformer_b1-cs2bdd-cbst_saug-s42,bdd_val,6,traffic light,798925,0.431840
+E4-segformer_b1-cs2bdd-cbst_saug-s42,bdd_val,7,traffic sign,1359309,0.406890
+E4-segformer_b1-cs2bdd-cbst_saug-s42,bdd_val,8,vegetation,91042339,0.839327
+E4-segformer_b1-cs2bdd-cbst_saug-s42,bdd_val,9,terrain,5370298,0.402302
+E4-segformer_b1-cs2bdd-cbst_saug-s42,bdd_val,10,sky,105891476,0.923709
+E4-segformer_b1-cs2bdd-cbst_saug-s42,bdd_val,11,person,1458709,0.624929
+E4-segformer_b1-cs2bdd-cbst_saug-s42,bdd_val,12,rider,58358,0.286772
+E4-segformer_b1-cs2bdd-cbst_saug-s42,bdd_val,13,car,53349593,0.850235
+E4-segformer_b1-cs2bdd-cbst_saug-s42,bdd_val,14,truck,5986104,0.345162
+E4-segformer_b1-cs2bdd-cbst_saug-s42,bdd_val,15,bus,3708499,0.466877
+E4-segformer_b1-cs2bdd-cbst_saug-s42,bdd_val,16,train,69616,0.000000
+E4-segformer_b1-cs2bdd-cbst_saug-s42,bdd_val,17,motorcycle,139560,0.473640
+E4-segformer_b1-cs2bdd-cbst_saug-s42,bdd_val,18,bicycle,93171,0.427202
+E4-segformer_b1-cs2bdd-cbst_saug-s42,cs_val,0,road,86348254,0.975411
+E4-segformer_b1-cs2bdd-cbst_saug-s42,cs_val,1,sidewalk,12402955,0.805957
+E4-segformer_b1-cs2bdd-cbst_saug-s42,cs_val,2,building,50243822,0.905261
+E4-segformer_b1-cs2bdd-cbst_saug-s42,cs_val,3,wall,1681293,0.562239
+E4-segformer_b1-cs2bdd-cbst_saug-s42,cs_val,4,fence,1882263,0.511910
+E4-segformer_b1-cs2bdd-cbst_saug-s42,cs_val,5,pole,3392321,0.499843
+E4-segformer_b1-cs2bdd-cbst_saug-s42,cs_val,6,traffic light,452023,0.567453
+E4-segformer_b1-cs2bdd-cbst_saug-s42,cs_val,7,traffic sign,1524443,0.682149
+E4-segformer_b1-cs2bdd-cbst_saug-s42,cs_val,8,vegetation,39700936,0.909349
+E4-segformer_b1-cs2bdd-cbst_saug-s42,cs_val,9,terrain,1908152,0.620532
+E4-segformer_b1-cs2bdd-cbst_saug-s42,cs_val,10,sky,7675860,0.938748
+E4-segformer_b1-cs2bdd-cbst_saug-s42,cs_val,11,person,2979586,0.723549
+E4-segformer_b1-cs2bdd-cbst_saug-s42,cs_val,12,rider,493992,0.471649
+E4-segformer_b1-cs2bdd-cbst_saug-s42,cs_val,13,car,14943194,0.923751
+E4-segformer_b1-cs2bdd-cbst_saug-s42,cs_val,14,truck,690382,0.765540
+E4-segformer_b1-cs2bdd-cbst_saug-s42,cs_val,15,bus,890986,0.736253
+E4-segformer_b1-cs2bdd-cbst_saug-s42,cs_val,16,train,257957,0.557460
+E4-segformer_b1-cs2bdd-cbst_saug-s42,cs_val,17,motorcycle,182430,0.544811
+E4-segformer_b1-cs2bdd-cbst_saug-s42,cs_val,18,bicycle,1627069,0.689906
 E4-segformer_b1-cs2bdd-ctrl-s42,bdd_val,0,road,126731636,0.892569
 E4-segformer_b1-cs2bdd-ctrl-s42,bdd_val,1,sidewalk,12066830,0.493564
 E4-segformer_b1-cs2bdd-ctrl-s42,bdd_val,2,building,87760892,0.755325

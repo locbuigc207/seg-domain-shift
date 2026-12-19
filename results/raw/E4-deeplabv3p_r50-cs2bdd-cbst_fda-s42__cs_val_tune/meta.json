@@ -1,0 +1,24 @@
+{
+  "run_id": "E4-deeplabv3p_r50-cs2bdd-cbst_fda-s42",
+  "eval_set": "cs_val_tune",
+  "ckpt_path": "/kaggle/working/runs/E4-deeplabv3p_r50-cs2bdd-cbst_fda-s42/last.pt",
+  "onnx_path": "",
+  "proc_dir": "/kaggle/input/datasets/locbuilol/seg-domain-shift-data/data_proc",
+  "git_commit": "9dba6b77b3365eb17b2fee6105c91e8088aeec87",
+  "git_commit_short": "9dba6b7",
+  "gpu": "Tesla T4",
+  "versions": {
+    "python": "3.13.16",
+    "torch": "2.11.0+cu130",
+    "numpy": "2.1.3",
+    "opencv": "4.14.0",
+    "torchvision": "0.26.0+cu130",
+    "segmentation_models_pytorch": "0.6.0",
+    "transformers": "5.20.2",
+    "albumentations": "2.0.8",
+    "onnx": "1.23.2",
+    "onnxruntime": "not_installed"
+  },
+  "timestamp": "2026-12-18T20:35:22.050829+00:00",
+  "elapsed_sec": 166.732
+}

@@ -14,11 +14,27 @@ E4 p1 vs E1 (deeplabv3p_r50),E4-deeplabv3p_r50-cs2bdd-p1-s42,E1-deeplabv3p_r50-c
 E4 p1 vs ctrl (deeplabv3p_r50),E4-deeplabv3p_r50-cs2bdd-p1-s42,E4-deeplabv3p_r50-cs2bdd-ctrl-s42,bdd_val,conf,998,0.515770,0.409554,+0.106216,+0.091914,+0.117873,0.000710,True,có ý nghĩa
 E4 p1 vs cbst (deeplabv3p_r50),E4-deeplabv3p_r50-cs2bdd-p1-s42,E4-deeplabv3p_r50-cs2bdd-cbst-s42,bdd_val,conf,998,0.515770,0.425583,+0.090187,+0.075324,+0.104636,0.000710,True,có ý nghĩa
 E4 cbst vs ctrl (deeplabv3p_r50),E4-deeplabv3p_r50-cs2bdd-cbst-s42,E4-deeplabv3p_r50-cs2bdd-ctrl-s42,bdd_val,conf,998,0.425583,0.409554,+0.016029,+0.005787,+0.024536,0.000710,True,có ý nghĩa
+E4 cbst_fda vs cbst (deeplabv3p_r50),E4-deeplabv3p_r50-cs2bdd-cbst_fda-s42,E4-deeplabv3p_r50-cs2bdd-cbst-s42,bdd_val,conf,998,0.502496,0.425583,+0.076913,+0.064784,+0.088487,0.000710,True,có ý nghĩa
+E4 cbst_saug vs cbst (deeplabv3p_r50),E4-deeplabv3p_r50-cs2bdd-cbst_saug-s42,E4-deeplabv3p_r50-cs2bdd-cbst-s42,bdd_val,conf,998,0.496509,0.425583,+0.070926,+0.058813,+0.081870,0.000710,True,có ý nghĩa
+E4 p1 vs cbst_fda (deeplabv3p_r50),E4-deeplabv3p_r50-cs2bdd-p1-s42,E4-deeplabv3p_r50-cs2bdd-cbst_fda-s42,bdd_val,conf,998,0.515770,0.502496,+0.013274,+0.004326,+0.022104,0.000710,True,có ý nghĩa
+E4 p1 vs cbst_saug (deeplabv3p_r50),E4-deeplabv3p_r50-cs2bdd-p1-s42,E4-deeplabv3p_r50-cs2bdd-cbst_saug-s42,bdd_val,conf,998,0.515770,0.496509,+0.019261,+0.011484,+0.026968,0.000710,True,có ý nghĩa
+E4 cbst_fda vs cbst_saug (deeplabv3p_r50),E4-deeplabv3p_r50-cs2bdd-cbst_fda-s42,E4-deeplabv3p_r50-cs2bdd-cbst_saug-s42,bdd_val,conf,998,0.502496,0.496509,+0.005987,-0.003399,+0.014769,0.000710,True,chưa phân biệt được
+E4 cbst vs E1 cs_val (deeplabv3p_r50),E4-deeplabv3p_r50-cs2bdd-cbst-s42,E1-deeplabv3p_r50-cs-src-s42,cs_val,conf,500,0.696476,0.707579,-0.011104,-0.017913,-0.003835,0.007876,True,có ý nghĩa
+E4 cbst_fda vs E1 cs_val (deeplabv3p_r50),E4-deeplabv3p_r50-cs2bdd-cbst_fda-s42,E1-deeplabv3p_r50-cs-src-s42,cs_val,conf,500,0.703197,0.707579,-0.004382,-0.013253,+0.004219,0.007876,False,chưa phân biệt được
+E4 cbst_saug vs E1 cs_val (deeplabv3p_r50),E4-deeplabv3p_r50-cs2bdd-cbst_saug-s42,E1-deeplabv3p_r50-cs-src-s42,cs_val,conf,500,0.704334,0.707579,-0.003246,-0.013877,+0.008639,0.007876,False,chưa phân biệt được
 E4 ctrl vs E1 (deeplabv3p_r50),E4-deeplabv3p_r50-cs2bdd-ctrl-s42,E1-deeplabv3p_r50-cs-src-s42,bdd_val,conf,998,0.409554,0.409472,+0.000083,-0.004650,+0.004869,0.000710,False,chưa phân biệt được
 E4 p1 vs E1 (segformer_b1),E4-segformer_b1-cs2bdd-p1-s42,E1-segformer_b1-cs-src-s42,bdd_val,conf,998,0.517433,0.450342,+0.067091,+0.055620,+0.077578,0.000710,True,có ý nghĩa
 E4 p1 vs ctrl (segformer_b1),E4-segformer_b1-cs2bdd-p1-s42,E4-segformer_b1-cs2bdd-ctrl-s42,bdd_val,conf,998,0.517433,0.446828,+0.070605,+0.058312,+0.081613,0.000710,True,có ý nghĩa
 E4 p1 vs cbst (segformer_b1),E4-segformer_b1-cs2bdd-p1-s42,E4-segformer_b1-cs2bdd-cbst-s42,bdd_val,conf,998,0.517433,0.499535,+0.017898,+0.006544,+0.027778,0.000710,True,có ý nghĩa
 E4 cbst vs ctrl (segformer_b1),E4-segformer_b1-cs2bdd-cbst-s42,E4-segformer_b1-cs2bdd-ctrl-s42,bdd_val,conf,998,0.499535,0.446828,+0.052707,+0.041984,+0.064213,0.000710,True,có ý nghĩa
+E4 cbst_fda vs cbst (segformer_b1),E4-segformer_b1-cs2bdd-cbst_fda-s42,E4-segformer_b1-cs2bdd-cbst-s42,bdd_val,conf,998,0.520232,0.499535,+0.020697,+0.010678,+0.030512,0.000710,True,có ý nghĩa
+E4 cbst_saug vs cbst (segformer_b1),E4-segformer_b1-cs2bdd-cbst_saug-s42,E4-segformer_b1-cs2bdd-cbst-s42,bdd_val,conf,998,0.514969,0.499535,+0.015434,+0.004853,+0.024674,0.000710,True,có ý nghĩa
+E4 p1 vs cbst_fda (segformer_b1),E4-segformer_b1-cs2bdd-p1-s42,E4-segformer_b1-cs2bdd-cbst_fda-s42,bdd_val,conf,998,0.517433,0.520232,-0.002799,-0.010892,+0.004300,0.000710,True,chưa phân biệt được
+E4 p1 vs cbst_saug (segformer_b1),E4-segformer_b1-cs2bdd-p1-s42,E4-segformer_b1-cs2bdd-cbst_saug-s42,bdd_val,conf,998,0.517433,0.514969,+0.002464,-0.002983,+0.007996,0.000710,True,chưa phân biệt được
+E4 cbst_fda vs cbst_saug (segformer_b1),E4-segformer_b1-cs2bdd-cbst_fda-s42,E4-segformer_b1-cs2bdd-cbst_saug-s42,bdd_val,conf,998,0.520232,0.514969,+0.005263,-0.004691,+0.015788,0.000710,True,chưa phân biệt được
+E4 cbst vs E1 cs_val (segformer_b1),E4-segformer_b1-cs2bdd-cbst-s42,E1-segformer_b1-cs-src-s42,cs_val,conf,500,0.703382,0.704716,-0.001334,-0.008976,+0.006018,0.007876,False,chưa phân biệt được
+E4 cbst_fda vs E1 cs_val (segformer_b1),E4-segformer_b1-cs2bdd-cbst_fda-s42,E1-segformer_b1-cs-src-s42,cs_val,conf,500,0.703203,0.704716,-0.001514,-0.011168,+0.008021,0.007876,False,chưa phân biệt được
+E4 cbst_saug vs E1 cs_val (segformer_b1),E4-segformer_b1-cs2bdd-cbst_saug-s42,E1-segformer_b1-cs-src-s42,cs_val,conf,500,0.704830,0.704716,+0.000114,-0.009518,+0.006878,0.007876,False,chưa phân biệt được
 E4 ctrl vs E1 (segformer_b1),E4-segformer_b1-cs2bdd-ctrl-s42,E1-segformer_b1-cs-src-s42,bdd_val,conf,998,0.446828,0.450342,-0.003514,-0.008051,+0.000831,0.000710,True,chưa phân biệt được
 E4 p1 SegB1 vs DLv3+,E4-segformer_b1-cs2bdd-p1-s42,E4-deeplabv3p_r50-cs2bdd-p1-s42,bdd_val,conf,998,0.517433,0.515770,+0.001663,-0.012290,+0.017002,0.000710,True,chưa phân biệt được
 Dải biên 4px E4 p1 SegB1 vs DLv3+,E4-segformer_b1-cs2bdd-p1-s42,E4-deeplabv3p_r50-cs2bdd-p1-s42,bdd_val,conf_band,998,0.382426,0.379279,+0.003148,-0.003773,+0.009100,0.000710,True,chưa phân biệt được
@@ -26,3 +42,9 @@ E4 p1 vs E3 Oracle (deeplabv3p_r50),E4-deeplabv3p_r50-cs2bdd-p1-s42,E3-deeplabv3
 E4 p1 vs E3 Oracle (segformer_b1),E4-segformer_b1-cs2bdd-p1-s42,E3-segformer_b1-bdd-orc-s42,bdd_val,conf,998,0.517433,0.570211,-0.052778,-0.072370,-0.032649,0.000710,True,có ý nghĩa
 E4 p1 vs E1 cs_val (deeplabv3p_r50),E4-deeplabv3p_r50-cs2bdd-p1-s42,E1-deeplabv3p_r50-cs-src-s42,cs_val,conf,500,0.700203,0.707579,-0.007376,-0.016920,+0.002163,0.007876,False,chưa phân biệt được
 E4 p1 vs E1 cs_val (segformer_b1),E4-segformer_b1-cs2bdd-p1-s42,E1-segformer_b1-cs-src-s42,cs_val,conf,500,0.706427,0.704716,+0.001711,-0.008437,+0.009124,0.007876,False,chưa phân biệt được
+E4 cbst SegB1 vs DLv3+,E4-segformer_b1-cs2bdd-cbst-s42,E4-deeplabv3p_r50-cs2bdd-cbst-s42,bdd_val,conf,998,0.499535,0.425583,+0.073952,+0.059944,+0.087861,0.000710,True,có ý nghĩa
+Dải biên 4px E4 cbst SegB1 vs DLv3+,E4-segformer_b1-cs2bdd-cbst-s42,E4-deeplabv3p_r50-cs2bdd-cbst-s42,bdd_val,conf_band,998,0.374139,0.339564,+0.034575,+0.028041,+0.041515,0.000710,True,có ý nghĩa
+E4 cbst_fda SegB1 vs DLv3+,E4-segformer_b1-cs2bdd-cbst_fda-s42,E4-deeplabv3p_r50-cs2bdd-cbst_fda-s42,bdd_val,conf,998,0.520232,0.502496,+0.017735,+0.004722,+0.032199,0.000710,True,có ý nghĩa
+Dải biên 4px E4 cbst_fda SegB1 vs DLv3+,E4-segformer_b1-cs2bdd-cbst_fda-s42,E4-deeplabv3p_r50-cs2bdd-cbst_fda-s42,bdd_val,conf_band,998,0.385802,0.379234,+0.006568,-0.000546,+0.012951,0.000710,True,chưa phân biệt được
+E4 cbst_saug SegB1 vs DLv3+,E4-segformer_b1-cs2bdd-cbst_saug-s42,E4-deeplabv3p_r50-cs2bdd-cbst_saug-s42,bdd_val,conf,998,0.514969,0.496509,+0.018460,+0.006495,+0.031203,0.000710,True,có ý nghĩa
+Dải biên 4px E4 cbst_saug SegB1 vs DLv3+,E4-segformer_b1-cs2bdd-cbst_saug-s42,E4-deeplabv3p_r50-cs2bdd-cbst_saug-s42,bdd_val,conf_band,998,0.381144,0.368998,+0.012146,+0.005530,+0.018590,0.000710,True,có ý nghĩa

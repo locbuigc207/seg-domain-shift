@@ -1,0 +1,24 @@
+{
+  "run_id": "E1-unet_r34-cs-src-s42",
+  "eval_set": "cs_val_tune",
+  "ckpt_path": "/kaggle/working/ckpt_b1/E1-unet_r34-cs-src-s42/last.pt",
+  "onnx_path": "",
+  "proc_dir": "/kaggle/working/data_proc_link",
+  "git_commit": "efaa74f5913b9e69f5e70b750d65fb69ebf0a3ec",
+  "git_commit_short": "efaa74f",
+  "gpu": "Tesla T4",
+  "versions": {
+    "python": "3.13.16",
+    "torch": "2.11.0+cu130",
+    "numpy": "2.1.3",
+    "opencv": "4.14.0",
+    "torchvision": "0.26.0+cu130",
+    "segmentation_models_pytorch": "0.6.0",
+    "transformers": "5.20.2",
+    "albumentations": "2.0.8",
+    "onnx": "1.23.2",
+    "onnxruntime": "not_installed"
+  },
+  "timestamp": "2026-12-17T06:18:19.351580+00:00",
+  "elapsed_sec": 165.208
+}
