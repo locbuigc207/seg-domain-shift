@@ -5,6 +5,7 @@ Chạy: python train.py --config configs/exp/<run_id>.yaml --data_root <data_pro
 import argparse
 import csv
 import json
+import math
 import os
 import random
 import subprocess
@@ -60,16 +61,34 @@ def load_config(path):
             raise ValueError("D14: UDA chỉ được phép dùng target_split='bdd_train_unlab'")
         if d.get("monitor") in {"bdd_val", "bdd_val_tune"}:
             raise ValueError("D14: UDA không được dùng nhãn BDD để monitor")
-    if cfg["loss"]["name"] != "ce":
-        raise NotImplementedError("Dice/OHEM chỉ ở E7")
+    loss_cfg = cfg["loss"]
+    loss_name = loss_cfg.get("name", "ce")
+    if loss_name not in {"ce", "ce_dice", "ohem_ce"}:
+        raise ValueError(f"loss.name không hợp lệ: {loss_name}")
+    if loss_name == "ohem_ce":
+        th = float(loss_cfg.get("thresh", 0.7))
+        if not (0.0 < th < 1.0):
+            raise ValueError(f"loss.thresh phải thuộc (0, 1), nhận: {th}")
+        ratio = float(loss_cfg.get("min_kept_ratio", 0.0625))
+        if not (0.0 < ratio <= 1.0):
+            raise ValueError(f"loss.min_kept_ratio phải thuộc (0, 1], nhận: {ratio}")
     return cfg
+
+
+def parse_crop_hw(crop_val):
+    if isinstance(crop_val, (list, tuple)):
+        if len(crop_val) != 2:
+            raise ValueError(f"data.crop dạng [H, W] phải có 2 phần tử, nhận: {crop_val}")
+        return (int(crop_val[0]), int(crop_val[1]))
+    s = int(crop_val)
+    return (s, s)
 
 
 def make_dataset(split, data_root, cfg, augment):
     cls = BDD100KDataset if split.startswith("bdd") else CityscapesDataset
     d, seed = cfg["data"], cfg["seed"]
     return cls(proc_dir=data_root, split=split, splits_dir=ROOT / "data" / "splits", augment=augment,
-               target_hw=tuple(d["base_hw"]), seed=seed, crop_hw=(d["crop"], d["crop"]),
+               target_hw=tuple(d["base_hw"]), seed=seed, crop_hw=parse_crop_hw(d["crop"]),
                aug_preset=cfg["aug"]["preset"])
 
 
@@ -135,11 +154,58 @@ def worker_init(_):
     np.random.seed(s)
 
 
-def compute_loss(model, img, lbl, ignore=255):
-    """CE (D6). Lấy tổng / số pixel hợp lệ để batch toàn 255 không sinh NaN. Session 6 mở rộng tại đây."""
+def compute_loss(model, img, lbl, ignore=255, loss_cfg=None):
     logits = forward_logits(model, img)
-    total = F.cross_entropy(logits, lbl, ignore_index=ignore, reduction="sum")
-    return total / (lbl != ignore).sum().clamp(min=1)
+    logits_f = logits.float()
+    cfg_l = loss_cfg or {"name": "ce"}
+    name = cfg_l.get("name", "ce")
+    valid = lbl != ignore
+
+    if name == "ce":
+        total = F.cross_entropy(logits_f, lbl, ignore_index=ignore, reduction="sum")
+        return total / valid.sum().clamp(min=1)
+
+    n_valid = int(valid.sum().item())
+    if n_valid == 0:
+        return logits_f.sum() * 0.0
+
+    if name == "ce_dice":
+        ce_w = float(cfg_l.get("ce_weight", 1.0))
+        dice_w = float(cfg_l.get("dice_weight", 1.0))
+        smooth = float(cfg_l.get("smooth", 1.0))
+        loss_ce = F.cross_entropy(logits_f, lbl, ignore_index=ignore, reduction="mean")
+        probs = F.softmax(logits_f, dim=1)
+        lbl_safe = lbl.masked_fill(~valid, 0)
+        oh = F.one_hot(lbl_safe, num_classes=logits_f.shape[1]).permute(0, 3, 1, 2).float()
+        vm = valid.unsqueeze(1).float()
+        probs = probs * vm
+        oh = oh * vm
+        dims = (0, 2, 3)
+        inter = (probs * oh).sum(dim=dims)
+        denom = (probs + oh).sum(dim=dims)
+        present = oh.sum(dim=dims) > 0
+        dice = (2.0 * inter[present] + smooth) / (denom[present] + smooth)
+        loss_dice = 1.0 - dice.mean()
+        return ce_w * loss_ce + dice_w * loss_dice
+
+    if name == "ohem_ce":
+        thresh = float(cfg_l.get("thresh", 0.7))
+        min_kept_ratio = float(cfg_l.get("min_kept_ratio", 0.0625))
+        min_kept_abs = int(cfg_l.get("min_kept_abs", 0))
+        per_px = F.cross_entropy(logits_f, lbl, ignore_index=ignore, reduction="none")
+        vl = per_px[valid]
+        min_kept = max(1, int(n_valid * min_kept_ratio))
+        if min_kept_abs > 0:
+            min_kept = max(min_kept, min_kept_abs)
+        min_kept = min(min_kept, n_valid)
+        t_loss = -math.log(thresh)
+        hard = vl[vl > t_loss]
+        if hard.numel() >= min_kept:
+            return hard.mean()
+        topk_vals, _ = torch.topk(vl, k=min_kept)
+        return topk_vals.mean()
+
+    raise ValueError(f"loss.name không hỗ trợ: {name}")
 
 
 @torch.no_grad()
@@ -323,7 +389,7 @@ def train(config_path, data_root, ckpt_root, num_workers=2, stop_at=None, device
         tgt_bs = int(adapt.get("tgt_batch_size", t["batch_size"]))
         tgt_ds = UnlabeledBDDDataset(data_root, split=adapt["target_split"],
                                      splits_dir=ROOT / "data" / "splits",
-                                     crop_hw=(d["crop"], d["crop"]), seed=seed + 7919)
+                                     crop_hw=parse_crop_hw(d["crop"]), seed=seed + 7919)
         tgt_loader = DataLoader(tgt_ds, batch_size=tgt_bs, num_workers=num_workers,
                                 sampler=ResumableSampler(len(tgt_ds), seed + 7919, start * tgt_bs * t["accum"]),
                                 pin_memory=cuda, worker_init_fn=worker_init,
@@ -363,7 +429,7 @@ def train(config_path, data_root, ckpt_root, num_workers=2, stop_at=None, device
                         s_01 = apply_strong_aug_torch(s_01, saug_cfg)
                     img = (s_01 - mean_t) / std_t
             with torch.autocast(device.type, dtype=torch.float16, enabled=amp):
-                loss_s = compute_loss(model, img, lbl, ignore_idx) / t["accum"]
+                loss_s = compute_loss(model, img, lbl, ignore_idx, loss_cfg=cfg["loss"]) / t["accum"]
             scaler.scale(loss_s).backward()
             step_loss += loss_s.item()
             if is_uda:
@@ -379,7 +445,7 @@ def train(config_path, data_root, ckpt_root, num_workers=2, stop_at=None, device
                         t_s_01 = apply_strong_aug_torch((img_t.float() * std_t + mean_t).clamp(0.0, 1.0), saug_cfg)
                         img_t_s = (t_s_01 - mean_t) / std_t
                     with torch.autocast(device.type, dtype=torch.float16, enabled=amp):
-                        loss_t = compute_loss(model, img_t_s, pseudo, ignore_idx)
+                        loss_t = compute_loss(model, img_t_s, pseudo, ignore_idx, loss_cfg=cfg["loss"])
                         scaled_t = (lambda_tgt * loss_t) / t["accum"]
                     scaler.scale(scaled_t).backward()
                     step_tgt += loss_t.item() / t["accum"]
