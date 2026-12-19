@@ -1,0 +1,257 @@
+{
+  "gpu": "Tesla T4",
+  "torch": "2.11.0+cu130",
+  "hw": [
+    512,
+    1024
+  ],
+  "warmup": 30,
+  "iters": 200,
+  "rows": [
+    {
+      "model": "deeplabv3p_mnv2",
+      "hw": [
+        512,
+        1024
+      ],
+      "params_m": 4.38,
+      "backend": "pt_fp32",
+      "mean_ms": 17.572,
+      "p50_ms": 17.59,
+      "p95_ms": 17.807,
+      "std_ms": 0.139,
+      "fps": 56.91,
+      "peak_vram_mb": 192.5
+    },
+    {
+      "model": "deeplabv3p_mnv2",
+      "hw": [
+        512,
+        1024
+      ],
+      "params_m": 4.38,
+      "backend": "pt_amp_fp16",
+      "mean_ms": 10.338,
+      "p50_ms": 10.258,
+      "p95_ms": 10.882,
+      "std_ms": 0.357,
+      "fps": 96.73,
+      "peak_vram_mb": 154.7
+    },
+    {
+      "model": "deeplabv3p_mnv2",
+      "hw": [
+        512,
+        1024
+      ],
+      "params_m": 4.38,
+      "backend": "onnx_rt",
+      "mean_ms": 24.551,
+      "p50_ms": 24.544,
+      "p95_ms": 25.252,
+      "std_ms": 0.45,
+      "fps": 40.73,
+      "ort_providers": [
+        "CUDAExecutionProvider",
+        "CPUExecutionProvider"
+      ],
+      "onnx_mb": 16.699
+    },
+    {
+      "model": "deeplabv3p_r50",
+      "hw": [
+        512,
+        1024
+      ],
+      "params_m": 26.68,
+      "backend": "pt_fp32",
+      "mean_ms": 60.629,
+      "p50_ms": 60.647,
+      "p95_ms": 61.788,
+      "std_ms": 0.688,
+      "fps": 16.49,
+      "peak_vram_mb": 362.3
+    },
+    {
+      "model": "deeplabv3p_r50",
+      "hw": [
+        512,
+        1024
+      ],
+      "params_m": 26.68,
+      "backend": "pt_amp_fp16",
+      "mean_ms": 20.181,
+      "p50_ms": 20.191,
+      "p95_ms": 20.422,
+      "std_ms": 0.13,
+      "fps": 49.55,
+      "peak_vram_mb": 328.7
+    },
+    {
+      "model": "deeplabv3p_r50",
+      "hw": [
+        512,
+        1024
+      ],
+      "params_m": 26.68,
+      "backend": "onnx_rt",
+      "mean_ms": 67.188,
+      "p50_ms": 67.076,
+      "p95_ms": 68.921,
+      "std_ms": 1.036,
+      "fps": 14.88,
+      "ort_providers": [
+        "CUDAExecutionProvider",
+        "CPUExecutionProvider"
+      ],
+      "onnx_mb": 101.714
+    },
+    {
+      "model": "segformer_b0",
+      "hw": [
+        512,
+        1024
+      ],
+      "params_m": 3.72,
+      "backend": "pt_fp32",
+      "mean_ms": 26.917,
+      "p50_ms": 26.837,
+      "p95_ms": 27.546,
+      "std_ms": 0.384,
+      "fps": 37.15,
+      "peak_vram_mb": 325.2
+    },
+    {
+      "model": "segformer_b0",
+      "hw": [
+        512,
+        1024
+      ],
+      "params_m": 3.72,
+      "backend": "pt_amp_fp16",
+      "mean_ms": 18.972,
+      "p50_ms": 18.874,
+      "p95_ms": 19.622,
+      "std_ms": 0.343,
+      "fps": 52.71,
+      "peak_vram_mb": 460.5
+    },
+    {
+      "model": "segformer_b0",
+      "hw": [
+        512,
+        1024
+      ],
+      "params_m": 3.72,
+      "backend": "onnx_rt",
+      "mean_ms": 33.989,
+      "p50_ms": 33.994,
+      "p95_ms": 35.032,
+      "std_ms": 0.578,
+      "fps": 29.42,
+      "ort_providers": [
+        "CUDAExecutionProvider",
+        "CPUExecutionProvider"
+      ],
+      "onnx_mb": 14.346
+    },
+    {
+      "model": "segformer_b1",
+      "hw": [
+        512,
+        1024
+      ],
+      "params_m": 13.68,
+      "backend": "pt_fp32",
+      "mean_ms": 43.891,
+      "p50_ms": 43.868,
+      "p95_ms": 44.873,
+      "std_ms": 0.591,
+      "fps": 22.78,
+      "peak_vram_mb": 370.8
+    },
+    {
+      "model": "segformer_b1",
+      "hw": [
+        512,
+        1024
+      ],
+      "params_m": 13.68,
+      "backend": "pt_amp_fp16",
+      "mean_ms": 25.6,
+      "p50_ms": 25.678,
+      "p95_ms": 25.832,
+      "std_ms": 0.214,
+      "fps": 39.06,
+      "peak_vram_mb": 526.2
+    },
+    {
+      "model": "segformer_b1",
+      "hw": [
+        512,
+        1024
+      ],
+      "params_m": 13.68,
+      "backend": "onnx_rt",
+      "mean_ms": 50.744,
+      "p50_ms": 50.606,
+      "p95_ms": 52.266,
+      "std_ms": 0.775,
+      "fps": 19.71,
+      "ort_providers": [
+        "CUDAExecutionProvider",
+        "CPUExecutionProvider"
+      ],
+      "onnx_mb": 52.352
+    },
+    {
+      "model": "unet_r34",
+      "hw": [
+        512,
+        1024
+      ],
+      "params_m": 24.44,
+      "backend": "pt_fp32",
+      "mean_ms": 80.299,
+      "p50_ms": 80.38,
+      "p95_ms": 81.676,
+      "std_ms": 0.906,
+      "fps": 12.45,
+      "peak_vram_mb": 300.0
+    },
+    {
+      "model": "unet_r34",
+      "hw": [
+        512,
+        1024
+      ],
+      "params_m": 24.44,
+      "backend": "pt_amp_fp16",
+      "mean_ms": 22.806,
+      "p50_ms": 22.875,
+      "p95_ms": 23.237,
+      "std_ms": 0.239,
+      "fps": 43.85,
+      "peak_vram_mb": 351.7
+    },
+    {
+      "model": "unet_r34",
+      "hw": [
+        512,
+        1024
+      ],
+      "params_m": 24.44,
+      "backend": "onnx_rt",
+      "mean_ms": 80.971,
+      "p50_ms": 80.87,
+      "p95_ms": 82.175,
+      "std_ms": 0.824,
+      "fps": 12.35,
+      "ort_providers": [
+        "CUDAExecutionProvider",
+        "CPUExecutionProvider"
+      ],
+      "onnx_mb": 93.224
+    }
+  ]
+}

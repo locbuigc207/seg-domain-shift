@@ -1,0 +1,24 @@
+{
+  "run_id": "E7-segformer_b0-cs-ohem_ce-s42",
+  "eval_set": "bdd_val",
+  "ckpt_path": "/kaggle/working/runs/E7-segformer_b0-cs-ohem_ce-s42/last.pt",
+  "onnx_path": "",
+  "proc_dir": "/kaggle/input/datasets/locbuilol/seg-domain-shift-data/data_proc",
+  "git_commit": "9c2ebadc5442b47caa7ff363efcb0db5132522fa",
+  "git_commit_short": "9c2ebad",
+  "gpu": "Tesla T4",
+  "versions": {
+    "python": "3.13.16",
+    "torch": "2.11.0+cu130",
+    "numpy": "2.1.3",
+    "opencv": "4.14.0",
+    "torchvision": "0.26.0+cu130",
+    "segmentation_models_pytorch": "0.6.0",
+    "transformers": "5.20.2",
+    "albumentations": "2.0.8",
+    "onnx": "1.23.2",
+    "onnxruntime": "1.32.0"
+  },
+  "timestamp": "2026-12-19T06:39:41.958062+00:00",
+  "elapsed_sec": 491.874
+}

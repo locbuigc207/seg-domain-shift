@@ -1,0 +1,24 @@
+{
+  "run_id": "E1-deeplabv3p_r50-cs-src-s42",
+  "eval_set": "cs_val_tune",
+  "ckpt_path": "/kaggle/input/datasets/locbuilol/e1-ckpts-d15/e1_b1_ckpts/E1-deeplabv3p_r50-cs-src-s42/last.pt",
+  "onnx_path": "/kaggle/working/e6_onnx/deeplabv3p_r50_512x1024.onnx",
+  "proc_dir": "/kaggle/input/datasets/locbuilol/seg-domain-shift-data/data_proc",
+  "git_commit": "9c2ebadc5442b47caa7ff363efcb0db5132522fa",
+  "git_commit_short": "9c2ebad",
+  "gpu": "Tesla T4",
+  "versions": {
+    "python": "3.13.16",
+    "torch": "2.11.0+cu130",
+    "numpy": "2.1.3",
+    "opencv": "4.14.0",
+    "torchvision": "0.26.0+cu130",
+    "segmentation_models_pytorch": "0.6.0",
+    "transformers": "5.20.2",
+    "albumentations": "2.0.8",
+    "onnx": "1.23.2",
+    "onnxruntime": "1.32.0"
+  },
+  "timestamp": "2026-12-19T04:46:20.298868+00:00",
+  "elapsed_sec": 151.789
+}

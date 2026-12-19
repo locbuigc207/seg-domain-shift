@@ -1,0 +1,26 @@
+{
+  "python": "3.13.16",
+  "torch": "2.11.0+cu130",
+  "transformers": "5.20.2",
+  "smp": "0.6.0",
+  "opencv": "4.14.0",
+  "cuda_count": 2,
+  "gpu_names": [
+    "Tesla T4",
+    "Tesla T4"
+  ],
+  "repo_head": "9c2ebad feat(E6,E7): add ce_dice, ohem_ce, rect crop, ONNX export and latency benchmark",
+  "ort": {
+    "onnx": "1.23.2",
+    "onnxruntime": "1.32.0",
+    "available_providers": [
+      "TensorrtExecutionProvider",
+      "CUDAExecutionProvider",
+      "CPUExecutionProvider"
+    ],
+    "probe_active_providers": [
+      "CUDAExecutionProvider",
+      "CPUExecutionProvider"
+    ]
+  }
+}
