@@ -1,0 +1,11 @@
+rank,gt_class,pred_class,pixels,pct_of_gt_class
+1,sky,building,5661149,5.35
+2,vegetation,building,5325579,5.85
+3,sky,vegetation,5015168,4.74
+4,building,vegetation,2919160,3.33
+5,sidewalk,road,2877169,23.84
+6,truck,car,2424508,40.50
+7,road,sidewalk,2422045,1.91
+8,road,car,2107205,1.66
+9,pole,building,1839570,32.21
+10,car,road,1603014,3.00

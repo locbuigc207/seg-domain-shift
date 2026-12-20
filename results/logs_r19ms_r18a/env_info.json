@@ -1,0 +1,19 @@
+{
+  "python": "3.13.16",
+  "torch": "2.11.0+cu130",
+  "torchvision": "0.26.0+cu130",
+  "cuda_available": true,
+  "n_gpus": 2,
+  "gpu_names": [
+    "Tesla T4",
+    "Tesla T4"
+  ],
+  "numpy": "2.1.3",
+  "opencv": "4.14.0.94",
+  "segmentation_models_pytorch": "0.6.0",
+  "transformers": "5.20.2",
+  "albumentations": "2.0.8",
+  "git_commit": "8ee1257a52b26d514894fb0f934d09e725e4238b",
+  "git_commit_short": "8ee1257",
+  "time_utc": "2026-12-20T03:54:57.345641+00:00"
+}

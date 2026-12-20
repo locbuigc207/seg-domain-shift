@@ -1,0 +1,17 @@
+{
+  "E7-segformer_b1-cs-full1024x512-ohem_ce_dice-s43__cs_val_tune": "ok (180.4s)",
+  "E7-segformer_b1-cs-full1024x512-ohem_ce_dice-s43__cs_val": "ok (162.1s)",
+  "E7-segformer_b1-cs-full1024x512-ohem_ce_dice-s43__bdd_val": "ok (383.4s)",
+  "E7-segformer_b1-cs-full1024x512-ce_dice-s43__cs_val_tune": "ok (206.2s)",
+  "E7-segformer_b1-cs-full1024x512-ce_dice-s43__cs_val": "ok (185.6s)",
+  "E7-segformer_b1-cs-full1024x512-ce_dice-s43__bdd_val": "ok (348.2s)",
+  "E7-segformer_b1-cs-full1024x512-ohem_ce_dice-s44__cs_val_tune": "ok (195.6s)",
+  "E7-segformer_b1-cs-full1024x512-ohem_ce_dice-s44__cs_val": "ok (164.4s)",
+  "E7-segformer_b1-cs-full1024x512-ohem_ce_dice-s44__bdd_val": "ok (346.0s)",
+  "E7-segformer_b1-cs-full1024x512-ce_dice-s44__cs_val_tune": "ok (180.4s)",
+  "E7-segformer_b1-cs-full1024x512-ce_dice-s44__cs_val": "ok (160.9s)",
+  "E7-segformer_b1-cs-full1024x512-ce_dice-s44__bdd_val": "ok (473.9s)",
+  "E7-segformer_b1-cs-768x384-s42__cs_val_tune": "ok (181.7s)",
+  "E7-segformer_b1-cs-768x384-s42__cs_val": "ok (165.6s)",
+  "E7-segformer_b1-cs-768x384-s42__bdd_val": "ok (314.7s)"
+}

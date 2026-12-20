@@ -41,15 +41,25 @@ MASTER_COLUMNS = [
 ]
 
 
+import sys as _sys
+try:
+    if hasattr(_sys.stdout, 'reconfigure'):
+        _sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+except Exception:
+    pass
+
+
 def parse_run_id(run_id):
     parts = run_id.split("-")
     exp = parts[0] if len(parts) >= 1 else ""
     model = parts[1] if len(parts) >= 2 else ""
     train_set = parts[2] if len(parts) >= 3 else ""
-    method = parts[3] if len(parts) >= 4 else ""
     seed = ""
-    if len(parts) >= 5 and parts[4].startswith("s") and parts[4][1:].isdigit():
-        seed = int(parts[4][1:])
+    if len(parts) >= 5 and parts[-1].startswith("s") and parts[-1][1:].isdigit():
+        seed = int(parts[-1][1:])
+        method = "-".join(parts[3:-1])
+    else:
+        method = "-".join(parts[3:]) if len(parts) >= 4 else ""
     return exp, model, train_set, method, seed
 
 

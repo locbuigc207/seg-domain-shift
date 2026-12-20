@@ -1,0 +1,1 @@
+[OK] E7-segformer_b1-cs-768x384-s42 | bdd_val | n=998 | mIoU=0.4610 | pAcc=0.8767 -> /kaggle/working/out_r19ms_r18a/raw/E7-segformer_b1-cs-768x384-s42__bdd_val

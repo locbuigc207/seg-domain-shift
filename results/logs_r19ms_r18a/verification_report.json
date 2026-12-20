@@ -1,0 +1,9 @@
+{
+  "train_ok": 5,
+  "train_total": 5,
+  "eval_ok": 15,
+  "eval_total": 15,
+  "all_passed": true,
+  "wall_clock_hours": 7.74,
+  "issues": []
+}

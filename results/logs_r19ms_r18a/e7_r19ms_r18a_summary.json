@@ -1,0 +1,221 @@
+{
+  "quick_summary": {
+    "E7-segformer_b1-cs-full1024x512-ohem_ce_dice-s43": {
+      "cs_val_tune": {
+        "miou": 0.705946,
+        "pixel_acc": 0.950489,
+        "n_images": 561
+      },
+      "cs_val": {
+        "miou": 0.7183,
+        "pixel_acc": 0.950887,
+        "n_images": 500
+      },
+      "bdd_val": {
+        "miou": 0.471906,
+        "pixel_acc": 0.88305,
+        "n_images": 998
+      }
+    },
+    "E7-segformer_b1-cs-full1024x512-ce_dice-s43": {
+      "cs_val_tune": {
+        "miou": 0.70301,
+        "pixel_acc": 0.950107,
+        "n_images": 561
+      },
+      "cs_val": {
+        "miou": 0.719236,
+        "pixel_acc": 0.950017,
+        "n_images": 500
+      },
+      "bdd_val": {
+        "miou": 0.461759,
+        "pixel_acc": 0.87371,
+        "n_images": 998
+      }
+    },
+    "E7-segformer_b1-cs-full1024x512-ohem_ce_dice-s44": {
+      "cs_val_tune": {
+        "miou": 0.706484,
+        "pixel_acc": 0.94994,
+        "n_images": 561
+      },
+      "cs_val": {
+        "miou": 0.723522,
+        "pixel_acc": 0.950676,
+        "n_images": 500
+      },
+      "bdd_val": {
+        "miou": 0.476234,
+        "pixel_acc": 0.880606,
+        "n_images": 998
+      }
+    },
+    "E7-segformer_b1-cs-full1024x512-ce_dice-s44": {
+      "cs_val_tune": {
+        "miou": 0.700316,
+        "pixel_acc": 0.949666,
+        "n_images": 561
+      },
+      "cs_val": {
+        "miou": 0.713217,
+        "pixel_acc": 0.949806,
+        "n_images": 500
+      },
+      "bdd_val": {
+        "miou": 0.479726,
+        "pixel_acc": 0.87376,
+        "n_images": 998
+      }
+    },
+    "E7-segformer_b1-cs-768x384-s42": {
+      "cs_val_tune": {
+        "miou": 0.702249,
+        "pixel_acc": 0.950132,
+        "n_images": 561
+      },
+      "cs_val": {
+        "miou": 0.702307,
+        "pixel_acc": 0.950031,
+        "n_images": 500
+      },
+      "bdd_val": {
+        "miou": 0.461029,
+        "pixel_acc": 0.876673,
+        "n_images": 998
+      }
+    }
+  },
+  "monitor": {
+    "E7-segformer_b1-cs-full1024x512-ohem_ce_dice-s43": [
+      {
+        "iter": "4000",
+        "miou": "0.67626",
+        "pixel_acc": "0.94305",
+        "n_classes": "19"
+      },
+      {
+        "iter": "8000",
+        "miou": "0.68954",
+        "pixel_acc": "0.94678",
+        "n_classes": "19"
+      },
+      {
+        "iter": "12000",
+        "miou": "0.69494",
+        "pixel_acc": "0.94904",
+        "n_classes": "19"
+      },
+      {
+        "iter": "16000",
+        "miou": "0.70596",
+        "pixel_acc": "0.95049",
+        "n_classes": "19"
+      }
+    ],
+    "E7-segformer_b1-cs-full1024x512-ce_dice-s43": [
+      {
+        "iter": "4000",
+        "miou": "0.67021",
+        "pixel_acc": "0.94286",
+        "n_classes": "19"
+      },
+      {
+        "iter": "8000",
+        "miou": "0.69496",
+        "pixel_acc": "0.9468",
+        "n_classes": "19"
+      },
+      {
+        "iter": "12000",
+        "miou": "0.70723",
+        "pixel_acc": "0.94866",
+        "n_classes": "19"
+      },
+      {
+        "iter": "16000",
+        "miou": "0.70302",
+        "pixel_acc": "0.95011",
+        "n_classes": "19"
+      }
+    ],
+    "E7-segformer_b1-cs-full1024x512-ohem_ce_dice-s44": [
+      {
+        "iter": "4000",
+        "miou": "0.66814",
+        "pixel_acc": "0.94302",
+        "n_classes": "19"
+      },
+      {
+        "iter": "8000",
+        "miou": "0.69909",
+        "pixel_acc": "0.94757",
+        "n_classes": "19"
+      },
+      {
+        "iter": "12000",
+        "miou": "0.7041",
+        "pixel_acc": "0.94922",
+        "n_classes": "19"
+      },
+      {
+        "iter": "16000",
+        "miou": "0.70646",
+        "pixel_acc": "0.94994",
+        "n_classes": "19"
+      }
+    ],
+    "E7-segformer_b1-cs-full1024x512-ce_dice-s44": [
+      {
+        "iter": "4000",
+        "miou": "0.66932",
+        "pixel_acc": "0.94155",
+        "n_classes": "19"
+      },
+      {
+        "iter": "8000",
+        "miou": "0.68604",
+        "pixel_acc": "0.94717",
+        "n_classes": "19"
+      },
+      {
+        "iter": "12000",
+        "miou": "0.69708",
+        "pixel_acc": "0.94852",
+        "n_classes": "19"
+      },
+      {
+        "iter": "16000",
+        "miou": "0.70033",
+        "pixel_acc": "0.94967",
+        "n_classes": "19"
+      }
+    ],
+    "E7-segformer_b1-cs-768x384-s42": [
+      {
+        "iter": "4000",
+        "miou": "0.63135",
+        "pixel_acc": "0.93966",
+        "n_classes": "19"
+      },
+      {
+        "iter": "8000",
+        "miou": "0.68256",
+        "pixel_acc": "0.94662",
+        "n_classes": "19"
+      },
+      {
+        "iter": "12000",
+        "miou": "0.68691",
+        "pixel_acc": "0.94829",
+        "n_classes": "19"
+      },
+      {
+        "iter": "16000",
+        "miou": "0.70218",
+        "pixel_acc": "0.95013",
+        "n_classes": "19"
+      }
+    ]
+  }
+}

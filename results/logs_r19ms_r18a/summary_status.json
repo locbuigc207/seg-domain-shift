@@ -1,0 +1,7 @@
+{
+  "E7-segformer_b1-cs-full1024x512-ohem_ce_dice-s43": "ok (2.91h)",
+  "E7-segformer_b1-cs-full1024x512-ce_dice-s43": "ok (2.80h)",
+  "E7-segformer_b1-cs-full1024x512-ohem_ce_dice-s44": "ok (2.84h)",
+  "E7-segformer_b1-cs-full1024x512-ce_dice-s44": "ok (2.76h)",
+  "E7-segformer_b1-cs-768x384-s42": "ok (1.11h)"
+}

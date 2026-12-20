@@ -1,0 +1,16 @@
+model,hw,params_m,backend,mean_ms,p50_ms,p95_ms,std_ms,fps,peak_vram_mb,onnx_mb,ort_providers,gpu,torch,warmup,iters
+deeplabv3p_mnv2,512x1024,4.38,pt_fp32,17.572,17.59,17.807,0.139,56.91,192.5,,,Tesla T4,2.11.0+cu130,30,200
+deeplabv3p_mnv2,512x1024,4.38,pt_amp_fp16,10.338,10.258,10.882,0.357,96.73,154.7,,,Tesla T4,2.11.0+cu130,30,200
+deeplabv3p_mnv2,512x1024,4.38,onnx_rt,24.551,24.544,25.252,0.45,40.73,,16.699,CUDAExecutionProvider;CPUExecutionProvider,Tesla T4,2.11.0+cu130,30,200
+deeplabv3p_r50,512x1024,26.68,pt_fp32,60.629,60.647,61.788,0.688,16.49,362.3,,,Tesla T4,2.11.0+cu130,30,200
+deeplabv3p_r50,512x1024,26.68,pt_amp_fp16,20.181,20.191,20.422,0.13,49.55,328.7,,,Tesla T4,2.11.0+cu130,30,200
+deeplabv3p_r50,512x1024,26.68,onnx_rt,67.188,67.076,68.921,1.036,14.88,,101.714,CUDAExecutionProvider;CPUExecutionProvider,Tesla T4,2.11.0+cu130,30,200
+segformer_b0,512x1024,3.72,pt_fp32,26.917,26.837,27.546,0.384,37.15,325.2,,,Tesla T4,2.11.0+cu130,30,200
+segformer_b0,512x1024,3.72,pt_amp_fp16,18.972,18.874,19.622,0.343,52.71,460.5,,,Tesla T4,2.11.0+cu130,30,200
+segformer_b0,512x1024,3.72,onnx_rt,33.989,33.994,35.032,0.578,29.42,,14.346,CUDAExecutionProvider;CPUExecutionProvider,Tesla T4,2.11.0+cu130,30,200
+segformer_b1,512x1024,13.68,pt_fp32,43.891,43.868,44.873,0.591,22.78,370.8,,,Tesla T4,2.11.0+cu130,30,200
+segformer_b1,512x1024,13.68,pt_amp_fp16,25.6,25.678,25.832,0.214,39.06,526.2,,,Tesla T4,2.11.0+cu130,30,200
+segformer_b1,512x1024,13.68,onnx_rt,50.744,50.606,52.266,0.775,19.71,,52.352,CUDAExecutionProvider;CPUExecutionProvider,Tesla T4,2.11.0+cu130,30,200
+unet_r34,512x1024,24.44,pt_fp32,80.299,80.38,81.676,0.906,12.45,300.0,,,Tesla T4,2.11.0+cu130,30,200
+unet_r34,512x1024,24.44,pt_amp_fp16,22.806,22.875,23.237,0.239,43.85,351.7,,,Tesla T4,2.11.0+cu130,30,200
+unet_r34,512x1024,24.44,onnx_rt,80.971,80.87,82.175,0.824,12.35,,93.224,CUDAExecutionProvider;CPUExecutionProvider,Tesla T4,2.11.0+cu130,30,200

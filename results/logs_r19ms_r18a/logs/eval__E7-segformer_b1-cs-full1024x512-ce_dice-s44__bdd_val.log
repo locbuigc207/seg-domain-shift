@@ -1,0 +1,1 @@
+[OK] E7-segformer_b1-cs-full1024x512-ce_dice-s44 | bdd_val | n=998 | mIoU=0.4797 | pAcc=0.8738 -> /kaggle/working/out_r19ms_r18a/raw/E7-segformer_b1-cs-full1024x512-ce_dice-s44__bdd_val
