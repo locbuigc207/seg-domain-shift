@@ -1,0 +1,51 @@
+{
+  "run_id": "E2-unet_r34-cs-src-s42",
+  "model": "unet_r34",
+  "iters": 16000,
+  "eval_set": "cs_val",
+  "n_images": 500,
+  "miou": 0.013125401057008877,
+  "pixel_acc": 0.22376505966004104,
+  "mean_acc": 0.05405545412757734,
+  "iou_per_class": [
+    0.0003077061121968519,
+    0.0,
+    0.22044127404406605,
+    0.0,
+    9.550378778633892e-06,
+    0.0,
+    0.0,
+    2.8734356102262962e-05,
+    0.028595355192024885,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "n_classes_present": 19,
+  "eval_input_hw": [
+    512,
+    1024
+  ],
+  "eval_pad_hw": [
+    0,
+    0
+  ],
+  "eval_gt_hw": [
+    512,
+    1024
+  ],
+  "corruption": "gaussian_noise",
+  "severity": 5,
+  "ckpt_path": "/content/work/ckpts/E1-unet_r34-cs-src-s42/last.pt",
+  "onnx_path": "",
+  "git_commit": "34f4565",
+  "gpu": "Tesla T4",
+  "date": "2026-12-20"
+}

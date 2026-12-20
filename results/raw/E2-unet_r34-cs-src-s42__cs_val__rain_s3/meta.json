@@ -1,0 +1,24 @@
+{
+  "run_id": "E2-unet_r34-cs-src-s42",
+  "eval_set": "cs_val",
+  "ckpt_path": "/content/work/ckpts/E1-unet_r34-cs-src-s42/last.pt",
+  "onnx_path": "",
+  "proc_dir": "/content/work/data_proc_extract/data_proc",
+  "git_commit": "34f456544ec253f28822fec19f1047eb56b0b4e6",
+  "git_commit_short": "34f4565",
+  "gpu": "Tesla T4",
+  "versions": {
+    "python": "3.13.18",
+    "torch": "2.14.1+cu130",
+    "numpy": "2.4.6",
+    "opencv": "4.14.0",
+    "torchvision": "0.29.1+cu130",
+    "segmentation_models_pytorch": "0.6.0",
+    "transformers": "5.24.1",
+    "albumentations": "2.0.8",
+    "onnx": "not_installed",
+    "onnxruntime": "not_installed"
+  },
+  "timestamp": "2026-12-20T18:51:48.000840+00:00",
+  "elapsed_sec": 158.457
+}

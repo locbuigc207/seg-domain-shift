@@ -119,9 +119,9 @@ def plot_h7_pareto():
     ax.set_ylim(ymin - 2.2, ymax + 2.2)
     ax.axvline(30.0, color="#333333", linestyle="--", linewidth=1.0, zorder=0)
     ax.text(31.2, ymin - 1.6, "30 FPS", fontsize=8.0, color="#333333", va="bottom")
-    ax.set_xlabel("T?c ?? suy lu?n (FPS) tr?n Tesla T4, 512?1024")
-    ax.set_ylabel("mIoU zero-shot tr?n bdd_val (%)")
-    ax.set_title("H7. ??nh ??i mIoU (bdd_val) v? FPS tr?n 3 backend")
+    ax.set_xlabel("Tốc độ suy luận (FPS) trên Tesla T4, 512×1024")
+    ax.set_ylabel("mIoU zero-shot trên bdd_val (%)")
+    ax.set_title("H7. Đánh đổi mIoU (bdd_val) và FPS trên 3 backend")
     ax.grid(True, linestyle=":", linewidth=0.6, color="#cccccc")
     ax.legend(frameon=True, fontsize=8.2, loc="lower right")
     fig.tight_layout()
@@ -166,9 +166,9 @@ def plot_h9_confusion():
             if val >= 0.05:
                 ax.text(j, i, f"{val*100:.0f}", ha="center", va="center",
                         fontsize=6.2, color="white" if val >= 0.55 else "black")
-    ax.set_xlabel("L?p d? ?o?n (Predicted)")
-    ax.set_ylabel("L?p th?c t? (Ground Truth)")
-    ax.set_title(f"H9. Ma tr?n nh?m l?n chu?n h?a theo h?ng (%)\n({target.parent.name})")
+    ax.set_xlabel("Lớp dự đoán (Predicted)")
+    ax.set_ylabel("Lớp thực tế (Ground Truth)")
+    ax.set_title(f"H9. Ma trận nhầm lẫn chuẩn hóa theo hàng (%)\n({target.parent.name})")
     fig.colorbar(im, ax=ax, fraction=0.042, pad=0.03)
     fig.tight_layout()
     for ext in ("pdf", "png"):

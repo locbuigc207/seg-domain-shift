@@ -1,0 +1,54 @@
+{
+  "metric_used": "gt_present",
+  "checks": [
+    {
+      "stem": "a1b929da-adb10837",
+      "run_id": "E1-segformer_b1-cs-src-s42",
+      "expected": 0.0531,
+      "got_gt_present": 0.0531,
+      "got_union_present": 0.0338
+    },
+    {
+      "stem": "a1b929da-adb10837",
+      "run_id": "E1-deeplabv3p_r50-cs-src-s42",
+      "expected": 0.0,
+      "got_gt_present": 0.0,
+      "got_union_present": 0.0
+    },
+    {
+      "stem": "a1b929da-adb10837",
+      "run_id": "E3-segformer_b1-bdd-orc-s42",
+      "expected": 0.3991,
+      "got_gt_present": 0.3991,
+      "got_union_present": 0.254
+    },
+    {
+      "stem": "7ed0f644-ac730001",
+      "run_id": "E1-segformer_b1-cs-src-s42",
+      "expected": 0.1076,
+      "got_gt_present": 0.1076,
+      "got_union_present": 0.0598
+    },
+    {
+      "stem": "7ed0f644-ac730001",
+      "run_id": "E3-segformer_b1-bdd-orc-s42",
+      "expected": 0.4702,
+      "got_gt_present": 0.4702,
+      "got_union_present": 0.2938
+    },
+    {
+      "stem": "9b8d202f-673dec2f",
+      "run_id": "E1-segformer_b1-cs-src-s42",
+      "expected": 0.3241,
+      "got_gt_present": 0.3241,
+      "got_union_present": 0.2778
+    },
+    {
+      "stem": "9b8d202f-673dec2f",
+      "run_id": "E3-segformer_b1-bdd-orc-s42",
+      "expected": 0.8186,
+      "got_gt_present": 0.8186,
+      "got_union_present": 0.7017
+    }
+  ]
+}

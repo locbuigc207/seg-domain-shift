@@ -285,24 +285,30 @@
 * **Per-class (`R19a` vs `E1`, `bdd_val`):** tăng mạnh nhất ở `mbike (+0.088)`, `person (+0.048)`, `truck (+0.040)`, `fence (+0.037)`, `pole (+0.033)`; giảm nhẹ ở `building (-0.012)`, `wall (-0.008)`, `car (-0.004)`; `train` giữ `0.000`.
 * **Lưu ý dữ liệu:** 5 run mới vẫn có `weather`/`timeofday`/`combo = unknown` (`n=998`, trùng dòng `all`) theo `bdd_attr_val.csv` hiện tại. Kết quả dựa trên single-seed (`s42`); cần xác nhận thêm multi-seed trước khi kết luận chênh lệch nhỏ giữa `R19a`, `R19b` và `R18c`.
 
-### D26 ? R19a/R19b multi-seed (`n=3`) & R18a `768?384` crop (2026-12-20)
-- **Ngu?n:** Phi?n Kaggle `8ee1257` (`2?T4`, `7.74h` wall-clock, `train=5/5`, `eval=15/15`, `all_passed=True`), bundle `r19ms_r18a_results_bundle.zip` (`SHA-256`: `f7124a913118377683fc839ec9a62a3e566103a49a3129e4eecb7dae53eb0297`).
-- **H?p nh?t:** V? `parse_run_id()` trong `results/aggregate.py` ?? h? tr? run ID 6 ph?n t? (`method = "-".join(parts[3:-1])`, `seed = parts[-1]`); `results/master.csv` t?ng t? `387 ? 432` d?ng (`126 ? 141` l??t eval, `37 ? 42` run duy nh?t). Log l?u t?i `results/logs_r19ms_r18a/`; `pytest -q`: `55 passed`.
-- **T?ng h?p `SegFormer-B1` (`full1024?512`, `n=3`, `s42?s44`):**
-  - `R19a (ce_dice)`: `cs_val_tune = 0.7032?0.0030`, `cs_val = 0.7160?0.0030`, `bdd_val = 0.4698?0.0091` (`s42=0.4679, s43=0.4618, s44=0.4797`).
-  - `R19b (ohem_ce_dice)`: `cs_val_tune = 0.7081?0.0033`, `cs_val = 0.7174?0.0065`, `bdd_val = 0.4720?0.0042` (`s42=0.4678, s43=0.4719, s44=0.4762`).
-- **Paired bootstrap (`B=1000`, `seed=0`, b?ng `results/tables/T10_d26_r19ms_r18a_bootstrap.{csv,md}`; Oracle `E3=0.5702`, `E1=0.4503`, `gap=0.1199`):**
-  - `R19a(mean3) vs E1` tr?n `bdd_val`: `+0.0195 [+0.0106, +0.0265]`, `p<0.001` (`16.2%` gap); `cs_val`: `+0.0112`, `p=0.014`.
-  - `R19b(mean3) vs E1` tr?n `bdd_val`: `+0.0216 [+0.0124, +0.0288]`, `p<0.001` (`18.0%` gap); `cs_val`: `+0.0127`, `p=0.006`.
+### D26 — R19a/R19b multi-seed (`n=3`) & R18a `768×384` crop (2026-12-20)
+- **Nguồn:** Phiên Kaggle `8ee1257` (`2×T4`, `7.74h` wall-clock, `train=5/5`, `eval=15/15`, `all_passed=True`), bundle `r19ms_r18a_results_bundle.zip` (`SHA-256`: `f7124a913118377683fc839ec9a62a3e566103a49a3129e4eecb7dae53eb0297`).
+- **Hợp nhất:** Vá `parse_run_id()` trong `results/aggregate.py` để hỗ trợ run ID 6 phần tử (`method = "-".join(parts[3:-1])`, `seed = parts[-1]`); `results/master.csv` tăng từ `387 → 432` dòng (`126 → 141` lượt eval, `37 → 42` run duy nhất). Log lưu tại `results/logs_r19ms_r18a/`; `pytest -q`: `55 passed`.
+- **Tổng hợp `SegFormer-B1` (`full1024×512`, `n=3`, `s42–s44`):**
+  - `R19a (ce_dice)`: `cs_val_tune = 0.7032±0.0030`, `cs_val = 0.7160±0.0030`, `bdd_val = 0.4698±0.0091` (`s42=0.4679, s43=0.4618, s44=0.4797`).
+  - `R19b (ohem_ce_dice)`: `cs_val_tune = 0.7081±0.0033`, `cs_val = 0.7174±0.0065`, `bdd_val = 0.4720±0.0042` (`s42=0.4678, s43=0.4719, s44=0.4762`).
+- **Paired bootstrap (`B=1000`, `seed=0`, bảng `results/tables/T10_d26_r19ms_r18a_bootstrap.{csv,md}`; Oracle `E3=0.5702`, `E1=0.4503`, `gap=0.1199`):**
+  - `R19a(mean3) vs E1` trên `bdd_val`: `+0.0195 [+0.0106, +0.0265]`, `p<0.001` (`16.2%` gap); `cs_val`: `+0.0112`, `p=0.014`.
+  - `R19b(mean3) vs E1` trên `bdd_val`: `+0.0216 [+0.0124, +0.0288]`, `p<0.001` (`18.0%` gap); `cs_val`: `+0.0127`, `p=0.006`.
   - `R19b(mean3) vs R18c`: `bdd_val = +0.0087 [+0.0019, +0.0150]`, `p=0.016`; `R19a(mean3) vs R18c`: `bdd_val = +0.0065 [-0.0011, +0.0134]`, `p=0.100`.
-  - `R19b(mean3) vs R19a(mean3)`: `bdd_val = +0.0022 [-0.0016, +0.0061]`, `p=0.284` (kh?ng ? ngh?a; `s42: -0.0002`, `s43: +0.0101`, `s44: -0.0035`), nh?ng `R19b` c? SD tr?n `bdd_val` th?p h?n m?t n?a (`0.0042` vs `0.0091`) v? th?ng `3/3` seed tr?n `cs_val_tune`.
-  - Ma tr?n h?nh h?c `2?2` (`s42`, CE): `R18a (crop 768?384)` vs `R18b (resize 768?384)` = **`+0.0289 [+0.0200, +0.0357]`, `p<0.001`** (`bdd_val`); `R18a vs E1` = `+0.0107 [+0.0029, +0.0174]`, `p=0.006` (`8.9%` gap, ~`82%` l?i ?ch `R18c` ? `1.125?` pixel / `1.11h`); `R18c vs R18a` = `+0.0023 [-0.0041, +0.0091]`, `p=0.438`; `R18b vs E1` = `-0.0182 [-0.0263, -0.0093]`, `p<0.001`.
-- **Gi?i h?n di?n gi?i:** Bootstrap gh?p c?p theo ?nh tr?n trung b?nh 3 seed kh?ng g?p ph??ng sai hu?n luy?n gi?a c?c seed; `R18a/R18b/R18c` l? `n=1` (`s42`). Ch?t d?ng hu?n luy?n GPU; ph?n c?n l?i l? `freeze-v1` + g?i n?p.
+  - `R19b(mean3) vs R19a(mean3)`: `bdd_val = +0.0022 [-0.0016, +0.0061]`, `p=0.284` (không ý nghĩa; `s42: -0.0002`, `s43: +0.0101`, `s44: -0.0035`), nhưng `R19b` có SD trên `bdd_val` thấp hơn một nửa (`0.0042` vs `0.0091`) và thắng `3/3` seed trên `cs_val_tune`.
+  - Ma trận hình học `2×2` (`s42`, CE): `R18a (crop 768×384)` vs `R18b (resize 768×384)` = **`+0.0289 [+0.0200, +0.0357]`, `p<0.001`** (`bdd_val`); `R18a vs E1` = `+0.0107 [+0.0029, +0.0174]`, `p=0.006` (`8.9%` gap, ~`82%` lợi ích `R18c` ở `1.125×` pixel / `1.11h`); `R18c vs R18a` = `+0.0023 [-0.0041, +0.0091]`, `p=0.438`; `R18b vs E1` = `-0.0182 [-0.0263, -0.0093]`, `p<0.001`.
+- **Giới hạn diễn giải:** Bootstrap ghép cặp theo ảnh trên trung bình 3 seed không gộp phương sai huấn luyện giữa các seed; `R18a/R18b/R18c` là `n=1` (`s42`). Chốt dừng huấn luyện GPU; phần còn lại là `freeze-v1` + gói nộp.
 
-### D27 ? ??ng b?ng s? li?u `freeze-v1` (E6 parity, H7 Pareto, H9 confusion, T12) (2026-12-20)
-- **T?i l?p b?ng & h?nh m?i:**
-  - `results/tables/T9_e6_parity_check.csv`: ONNX vs PyTorch tr?n `cs_val_tune` ??t `|? mIoU| < 1e-6` tr?n c? `5/5` ki?n tr?c (`max_abs_diff` t? `7.15e-6` ? `segformer_b0` ??n `1.39e-4` ? `deeplabv3p_mnv2`).
-  - `results/figures/fig7_pareto_miou_fps.{pdf,png}` (`H7`, `results/raw/latency.csv`, `Tesla T4`, `512?1024`): `segformer_b0` c?n b?ng t?t nh?t (`42.47%` `bdd_val`, `37.15 FPS` FP32 / `29.42 FPS` ORT); `segformer_b1` ??t `45.03%` v? `39.06 FPS` ? AMP FP16.
-  - `results/figures/fig9_confusion_bdd_val.{pdf,png}` & `results/tables/T11_top10_confusions_bdd_val.csv` (`H9`, `E1-segformer_b1-cs-src-s42__bdd_val`, `508,444,560` pixel h?p l?): top-10 c?p nh?m chi?m `32.19M` px (`~52.2%` l?i); l?p an to?n/nh? m?t n?ng nh?t: `truck?car` (`40.50%`), `pole?building` (`32.21%`), `sidewalk?road` (`23.84%`, `2.88M` px).
-  - `results/tables/T12_e7_r18_r19_summary.{csv,md}`: gom to?n b? run `E7` (`R18/R19`) ??i chi?u `E1/E3` (gi? nguy?n `T1_main_results.*` c?a `D12`).
-- **M?i tr??ng & v? sinh repo:** T?ch `requirements.txt` t?i gi?n (UTF-8 kh?ng BOM) v? gi? snapshot ??y ?? ? `requirements-env-lock.txt`; th?m guard UTF-8 stdout cho `results/aggregate.py`; ch?t `git tag freeze-v1` (m?i s? li?u trong b?o c?o/slide/video ch? l?y t? tag n?y tr? ?i).
+### D27 — Đóng băng số liệu `freeze-v1` (E6 parity, H7 Pareto, H9 confusion, T12) (2026-12-20)
+- **Tái lập bảng & hình mới:**
+  - `results/tables/T9_e6_parity_check.csv`: ONNX vs PyTorch trên `cs_val_tune` đạt `|Δ mIoU| < 1e-6` trên cả `5/5` kiến trúc (`max_abs_diff` từ `7.15e-6` ở `segformer_b0` đến `1.39e-4` ở `deeplabv3p_mnv2`).
+  - `results/figures/fig7_pareto_miou_fps.{pdf,png}` (`H7`, `results/raw/latency.csv`, `Tesla T4`, `512×1024`): `segformer_b0` cân bằng tốt nhất (`42.47%` `bdd_val`, `37.15 FPS` FP32 / `29.42 FPS` ORT); `segformer_b1` đạt `45.03%` và `39.06 FPS` ở AMP FP16.
+  - `results/figures/fig9_confusion_bdd_val.{pdf,png}` & `results/tables/T11_top10_confusions_bdd_val.csv` (`H9`, `E1-segformer_b1-cs-src-s42__bdd_val`, `508,444,560` pixel hợp lệ): top-10 cặp nhầm chiếm `32.19M` px (`~52.2%` lỗi); lớp an toàn/nhỏ mất nặng nhất: `truck→car` (`40.50%`), `pole→building` (`32.21%`), `sidewalk→road` (`23.84%`, `2.88M` px).
+  - `results/tables/T12_e7_r18_r19_summary.{csv,md}`: gom toàn bộ run `E7` (`R18/R19`) đối chiếu `E1/E3` (giữ nguyên `T1_main_results.*` của `D12`).
+- **Môi trường & vệ sinh repo:** Tách `requirements.txt` tối giản (UTF-8 không BOM) và giữ snapshot đầy đủ ở `requirements-env-lock.txt`; thêm guard UTF-8 stdout cho `results/aggregate.py`; chốt `git tag freeze-v1` (mọi số liệu trong báo cáo/slide/video chỉ lấy từ tag này trở đi).
+
+### D28 — Bổ sung Colab `E2-unet_r34` & ảnh định tính `H3/H5/H8/fig8` + biên dịch báo cáo (2026-12-21)
+- **Nguồn:** Phiên Colab (`1×T4`, `torch 2.14.1+cu130`, `segmentation_models_pytorch 0.6.0`), bundle `colab_fig8_e2_unet_bundle.zip` (`65` tệp, `16.43 MB`); giữ nguyên `git tag freeze-v1` ở `34f4565`.
+- **E2 đủ 3 mô hình (`54/54` `summary.json`, `cs_val`, `500` ảnh):** Kiểm chứng sạch `E1-unet_r34-cs-src-s42` đạt `0.6875` (`diff = -0.0000` so với Kaggle). Tổng hợp `results/tables/T8_e2_3models_summary.{csv,md}` và `results/figures/fig6_e2_corruptions_3models.{pdf,png}`: `segformer_b1` đạt `mPC = 0.4419` (`rPC = 62.71%`), `deeplabv3p_r50` đạt `0.3886` (`54.92%`), `unet_r34` đạt `0.3806` (`55.36%`; dẫn đầu `defocus_blur` TB `0.4440`, `motion_blur` TB `0.4926`, `gaussian_noise s1 = 0.3377`, yếu nhất ở `fog` TB `0.4294`).
+- **Ảnh định tính (`H3/H5/H8/fig8`):** Xuất `fig_h3_failure_cases.{pdf,png}`, `fig_h5_oracle_gain.{pdf,png}`, `fig_h8_adaptation_compare.{pdf,png}` và `fig8_qualitative_overlays.{pdf,png}`; `results/tables/qualitative_verification.json` khớp `7/7` điểm mIoU (`L1 = 0.0000`) theo quy ước `gt_present`.
+- **Báo cáo & sửa mã hóa UTF-8:** Vá `analysis/make_h7_h9_extra.py` (xuất lại `fig7`, `fig9`), khôi phục UTF-8 `D26/D27`, tách sạch baseline `B0`/`B1` trong `T12_e7_r18_r19_summary.md`, biên dịch `report/main.pdf` (`14` trang, `latexmk` exit `0`).
