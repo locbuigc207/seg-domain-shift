@@ -261,3 +261,26 @@
 * **Lưu ý phương pháp:**
   * Giữ nguyên `aug.preset: light` (`D5`, scale `0.5–2.0`) ở cả R18a/b/c để không trộn biến augmentation; khi `crop_hw == base_hw` (R18b/R18c), tỷ lệ ignore pad ở `scale=0.5` là `75%` (so với `50%` ở E1).
   * Với `bs=4, accum=2` trên `ce_dice`/`ohem_ce_dice`, thành phần Dice được tính theo micro-batch 4 ảnh thay vì 8 ảnh (khác biệt nhẹ ở lớp hiếm).
+### D25 - Kết quả R18b/R18c/R19 trên SegFormer-B1 và kiểm định paired bootstrap (20/12/2026)
+* **Thực thi & tái lập:** 5/5 train + 18/18 eval hoàn tất sạch trên Kaggle `2× Tesla T4` (`6.74h`, `git_commit=cf2aaa3`, `git_dirty=False`, `torch=2.11.0+cu130`, `smp=0.6.0`, `transformers=5.20.2`, `numpy=2.1.3`). Bundle `r18_r19_results_bundle.zip` (`4.77 MB`, `104` tệp, `CRC=OK`, SHA-256 `f76bae5ff02b216fdc9a624768ee64ba4b031faa931a43d80456f43fb850faac`) lưu tại `results/raw/E7-segformer_b1-*` (`4.59 MB`) và `results/logs_r18_r19/`. `R18a` (`384×768` crop) chưa chạy trong đợt này.
+* **Xác nhận checkpoint `last.pt`:** Theo `monitor.csv`, cả 5/5 run đều đạt đỉnh tại `iter=16000` (vẫn tăng đều qua chặng `12k→16k`), không overfit: `R19-base=0.70103`, `R18c=0.70355`, `R19a=0.70624`, `R19b=0.71181`, `R18b=0.67154` (trên `s075`).
+* **Tổng hợp `results/master.csv` (`--n_boot 1000 --seed 0`, chuẩn D13):** `333 -> 387` dòng (`+54` dòng mới, `0` dòng cũ thay đổi). Tốc độ & VRAM từ `log.csv`:
+
+| Run | Cấu hình | `mean s/iter` (`est`) | Peak VRAM | `cs_val_tune` | `cs_val` | `bdd_val` (`band_4px`) | Gap closed (`vs E1→E3`) |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| `E1` *(mốc)* | `512×512`, `ce` | — | — | `0.6976` | `0.7047` | `0.4503` (`0.3478`) | `0.00%` |
+| `R18b` (`1.0×`) | `384×768`, `ce`, `8×1` | `0.2914` (`1.30h`) | `3822 MB` | `0.6828` | `0.6941` | `0.4322` (`0.3383`) | `-15.17%` |
+| `R18b` (`s075`) | *(eval cùng mật độ `0.75×`)* | — | — | `0.6717` | `0.6812` | `0.4468` (`0.3335`) | `-2.97%` |
+| `R19-base` | `512×512`, `ce_dice`, `8×1` | `0.3569` (`1.59h`) | `3402 MB` | `0.7011` | `0.6964` | `0.4582` (`0.3553`) | `+6.54%` |
+| `R18c` | `512×1024`, `ce`, `4×2` | `0.5288` (`2.35h`) | `3402 MB` | `0.7036` | `0.7100` | `0.4633` (`0.3567`) | `+10.81%` |
+| `R19a` | `512×1024`, `ce_dice`, `4×2` | `0.6478` (`2.88h`) | `3402 MB` | `0.7063` | **`0.7154`** | **`0.4679`** (`0.3614`) | **`+14.67%`** |
+| `R19b` | `512×1024`, `ohem_ce_dice`, `4×2` | `0.6600` (`2.93h`) | `3402 MB` | **`0.7119`** | `0.7105` | `0.4678` (`0.3613`) | **`+14.53%`** |
+
+* **Kiểm định paired bootstrap (`B=1000, seed=0`, D13; mẫu số `E3-E1 = 0.570211 - 0.450342 = 0.119869`):**
+  * **Tổ hợp thắng vs `E1`:** `R19a` đạt `bdd_val +0.0176 [+0.0080, +0.0257]`\*, `cs_val +0.0107 [+0.0005, +0.0200]`\*, `cs_val_tune +0.0087 [-0.0003, +0.0183]`; `R19b` đạt `bdd_val +0.0174 [+0.0079, +0.0259]`\*, `cs_val_tune +0.0143 [+0.0087, +0.0195]`\*, `cs_val +0.0058 [-0.0009, +0.0122]`. Cả hai đều vượt `E1` có ý nghĩa trên `band_4px` ở cả 3 tập (`+0.0125` đến `+0.0163`).
+  * **`R19b` vs `R19a`:** chưa phân biệt được thống kê trên mọi thước đo (`bdd_val -0.0002 [-0.0053, +0.0052]`, `band_4px -0.0001 [-0.0035, +0.0036]`, `cs_val_tune +0.0056 [-0.0016, +0.0138]`, `cs_val -0.0049 [-0.0132, +0.0051]`).
+  * **Đóng góp hình học full-frame `1024×512`:** `R18c vs E1` đạt `bdd_val +0.0130 [+0.0049, +0.0210]`\* (`+10.81%`). `R19a vs R19-base` (cùng `ce_dice`) đạt `cs_val +0.0190 [+0.0080, +0.0294]`\* và `bdd_val +0.0098 [+0.0019, +0.0170]`\*. `R18c vs R18b` vượt trội ở mọi phép so (`+0.0208` `cs_val_tune`, `+0.0159` `cs_val`, `+0.0311` `bdd_val` `1.0×`, và `+0.0165 [+0.0085, +0.0249]`\* so với `bdd_val_s075`).
+  * **Đóng góp riêng của loss:** `R19-base vs E1` (`512×512`) chưa vượt 95% (`bdd_val +0.0078 [-0.0007, +0.0151]`, `cs_val -0.0083 [-0.0199, +0.0027]`). Trên `1024×512`, `R19a vs R18c` dương nhẹ nhưng CI cắt 0 (`bdd_val +0.0046 [-0.0038, +0.0119]`), còn `R19b vs R18c` có ý nghĩa ở `cs_val_tune +0.0083 [+0.0007, +0.0145]`\* và `bdd_val band_4px +0.0046 [+0.0009, +0.0081]`\*.
+  * **Đánh đổi scale ở `R18b` (`0.75×` vs `1.0×`):** lệch scale `1.0×` rớt `-0.0182 [-0.0263, -0.0093]`\* so với `E1` trên `bdd_val`, trong khi eval khớp `s075` xóa gần hết độ tụt (`-0.0036 [-0.0125, +0.0046]`). Chuyển `1.0× → 0.75×` kéo `bdd_val` ALL tăng `+0.0146 [+0.0079, +0.0199]`\* (`rider +0.079`, `bus +0.049`, `truck +0.046`, `wall +0.042`, `mbike +0.039`) nhưng làm `band_4px` giảm `-0.0048 [-0.0080, -0.0018]`\*; trên `cs_val`, cả ALL (`-0.0129 [-0.0209, -0.0050]`\*) lẫn `band_4px` (`-0.0397 [-0.0435, -0.0359]`\*) đều giảm do các lớp mảnh (`pole`, `tsign`, `person`, `tlight`, `rider`) mất chi tiết ở `0.75×`.
+* **Per-class (`R19a` vs `E1`, `bdd_val`):** tăng mạnh nhất ở `mbike (+0.088)`, `person (+0.048)`, `truck (+0.040)`, `fence (+0.037)`, `pole (+0.033)`; giảm nhẹ ở `building (-0.012)`, `wall (-0.008)`, `car (-0.004)`; `train` giữ `0.000`.
+* **Lưu ý dữ liệu:** 5 run mới vẫn có `weather`/`timeofday`/`combo = unknown` (`n=998`, trùng dòng `all`) theo `bdd_attr_val.csv` hiện tại. Kết quả dựa trên single-seed (`s42`); cần xác nhận thêm multi-seed trước khi kết luận chênh lệch nhỏ giữa `R19a`, `R19b` và `R18c`.

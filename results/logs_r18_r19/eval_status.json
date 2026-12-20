@@ -1,0 +1,20 @@
+{
+  "E7-segformer_b1-cs-full1024x512-ce_dice-s42__cs_val_tune": 0,
+  "E7-segformer_b1-cs-full1024x512-ce_dice-s42__cs_val": 0,
+  "E7-segformer_b1-cs-full1024x512-ohem_ce_dice-s42__cs_val_tune": 0,
+  "E7-segformer_b1-cs-full1024x512-ce_dice-s42__bdd_val": 0,
+  "E7-segformer_b1-cs-full1024x512-ohem_ce_dice-s42__cs_val": 0,
+  "E7-segformer_b1-cs-full1024x512-ohem_ce_dice-s42__bdd_val": 0,
+  "E7-segformer_b1-cs-ce_dice-s42__cs_val_tune": 0,
+  "E7-segformer_b1-cs-ce_dice-s42__cs_val": 0,
+  "E7-segformer_b1-cs-ce_dice-s42__bdd_val": 0,
+  "E7-segformer_b1-cs-full1024x512-s42__cs_val_tune": 0,
+  "E7-segformer_b1-cs-full1024x512-s42__cs_val": 0,
+  "E7-segformer_b1-cs-full1024x512-s42__bdd_val": 0,
+  "E7-segformer_b1-cs-resize768x384-s42__cs_val": 0,
+  "E7-segformer_b1-cs-resize768x384-s42__cs_val_tune": 0,
+  "E7-segformer_b1-cs-resize768x384-s42__cs_val_tune_s075": 0,
+  "E7-segformer_b1-cs-resize768x384-s42__bdd_val": 0,
+  "E7-segformer_b1-cs-resize768x384-s42__cs_val_s075": 0,
+  "E7-segformer_b1-cs-resize768x384-s42__bdd_val_s075": 0
+}

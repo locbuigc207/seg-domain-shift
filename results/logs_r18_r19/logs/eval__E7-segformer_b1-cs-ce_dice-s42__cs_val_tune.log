@@ -1,0 +1,1 @@
+[OK] E7-segformer_b1-cs-ce_dice-s42 | cs_val_tune | n=561 | mIoU=0.7011 | pAcc=0.9475 -> /kaggle/working/out_r18_r19/raw/E7-segformer_b1-cs-ce_dice-s42/cs_val_tune

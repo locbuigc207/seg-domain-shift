@@ -1,0 +1,74 @@
+{
+  "E7-segformer_b1-cs-full1024x512-ce_dice-s42__cs_val_tune": {
+    "miou": 0.7062854032080602,
+    "pixel_acc": 0.9495861855565478
+  },
+  "E7-segformer_b1-cs-full1024x512-ce_dice-s42__cs_val": {
+    "miou": 0.7154074170948218,
+    "pixel_acc": 0.9499832033541058
+  },
+  "E7-segformer_b1-cs-full1024x512-ohem_ce_dice-s42__cs_val_tune": {
+    "miou": 0.7118963781316451,
+    "pixel_acc": 0.9503739963818638
+  },
+  "E7-segformer_b1-cs-full1024x512-ce_dice-s42__bdd_val": {
+    "miou": 0.46793030685200077,
+    "pixel_acc": 0.8782936196622892
+  },
+  "E7-segformer_b1-cs-full1024x512-ohem_ce_dice-s42__cs_val": {
+    "miou": 0.7105196264228903,
+    "pixel_acc": 0.9505251875150053
+  },
+  "E7-segformer_b1-cs-full1024x512-ohem_ce_dice-s42__bdd_val": {
+    "miou": 0.4677561438950312,
+    "pixel_acc": 0.8768215574968489
+  },
+  "E7-segformer_b1-cs-ce_dice-s42__cs_val_tune": {
+    "miou": 0.7010907371985776,
+    "pixel_acc": 0.9475048852019731
+  },
+  "E7-segformer_b1-cs-ce_dice-s42__cs_val": {
+    "miou": 0.6963926707180746,
+    "pixel_acc": 0.9471318515723787
+  },
+  "E7-segformer_b1-cs-ce_dice-s42__bdd_val": {
+    "miou": 0.4581795165270089,
+    "pixel_acc": 0.8734269396057655
+  },
+  "E7-segformer_b1-cs-full1024x512-s42__cs_val_tune": {
+    "miou": 0.7035674801403685,
+    "pixel_acc": 0.9509363479307612
+  },
+  "E7-segformer_b1-cs-full1024x512-s42__cs_val": {
+    "miou": 0.7100258715717731,
+    "pixel_acc": 0.9509892138849586
+  },
+  "E7-segformer_b1-cs-full1024x512-s42__bdd_val": {
+    "miou": 0.4632966689005337,
+    "pixel_acc": 0.8812146755980632
+  },
+  "E7-segformer_b1-cs-resize768x384-s42__cs_val": {
+    "miou": 0.6941306567278641,
+    "pixel_acc": 0.9480601398343124
+  },
+  "E7-segformer_b1-cs-resize768x384-s42__cs_val_tune": {
+    "miou": 0.6827645460772116,
+    "pixel_acc": 0.9485136962628321
+  },
+  "E7-segformer_b1-cs-resize768x384-s42__cs_val_tune_s075": {
+    "miou": 0.6717212132076581,
+    "pixel_acc": 0.9446519008865829
+  },
+  "E7-segformer_b1-cs-resize768x384-s42__bdd_val": {
+    "miou": 0.4321588823874642,
+    "pixel_acc": 0.874045018792216
+  },
+  "E7-segformer_b1-cs-resize768x384-s42__cs_val_s075": {
+    "miou": 0.6812445343563495,
+    "pixel_acc": 0.9441237511586267
+  },
+  "E7-segformer_b1-cs-resize768x384-s42__bdd_val_s075": {
+    "miou": 0.4467757537495182,
+    "pixel_acc": 0.884181653944729
+  }
+}

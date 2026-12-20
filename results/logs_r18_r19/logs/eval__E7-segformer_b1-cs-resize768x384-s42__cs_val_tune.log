@@ -1,0 +1,1 @@
+[OK] E7-segformer_b1-cs-resize768x384-s42 | cs_val_tune | n=561 | mIoU=0.6828 | pAcc=0.9485 -> /kaggle/working/out_r18_r19/raw/E7-segformer_b1-cs-resize768x384-s42/cs_val_tune

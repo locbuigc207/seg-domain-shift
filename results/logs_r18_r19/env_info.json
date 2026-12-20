@@ -1,0 +1,18 @@
+{
+  "platform": "kaggle",
+  "python": "3.13.16",
+  "torch": "2.11.0+cu130",
+  "transformers": "5.20.2",
+  "smp": "0.6.0",
+  "opencv": "4.14.0",
+  "cuda_count": 2,
+  "gpu_names": [
+    "Tesla T4",
+    "Tesla T4"
+  ],
+  "cpu_count": 4,
+  "repo_head": "cf2aaa3 chore: archive E7 segformer_b0 training csv logs under logs_e6_e7/runs",
+  "repo_sha": "cf2aaa365ef1b6cc81529e6fab20fc568abea116",
+  "ckpt_root": "/tmp/ckpts",
+  "data_root": "/tmp/data_proc"
+}

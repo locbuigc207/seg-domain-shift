@@ -1,0 +1,7 @@
+{
+  "E7-segformer_b1-cs-full1024x512-ce_dice-s42": 0,
+  "E7-segformer_b1-cs-full1024x512-ohem_ce_dice-s42": 0,
+  "E7-segformer_b1-cs-ce_dice-s42": 0,
+  "E7-segformer_b1-cs-full1024x512-s42": 0,
+  "E7-segformer_b1-cs-resize768x384-s42": 0
+}

@@ -1,0 +1,8 @@
+{
+  "train_ok": 5,
+  "train_total": 5,
+  "eval_ok": 18,
+  "eval_total": 18,
+  "all_passed": true,
+  "issues": []
+}
