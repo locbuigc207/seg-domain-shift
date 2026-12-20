@@ -1,0 +1,20 @@
+{
+  "run_id": "E7-segformer_b1-cs-ce_dice-s42",
+  "sessions": [
+    {
+      "start_iter": 0,
+      "git_commit": "cf2aaa3",
+      "git_dirty": false,
+      "libs": {
+        "torch": "2.11.0+cu130",
+        "torchvision": "0.26.0+cu130",
+        "segmentation-models-pytorch": "0.6.0",
+        "transformers": "5.20.2",
+        "numpy": "2.1.3"
+      },
+      "gpu": "Tesla T4",
+      "time_utc": "2026-12-19T19:43:56+00:00"
+    }
+  ],
+  "finished": true
+}
