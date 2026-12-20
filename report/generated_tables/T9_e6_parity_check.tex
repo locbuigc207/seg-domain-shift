@@ -1,0 +1,13 @@
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}llllllllll@{}}
+\toprule
+\textbf{model} & \textbf{run\_id} & \textbf{n\_images} & \textbf{pt\_miou} & \textbf{onnx\_miou} & \textbf{delta\_onnx\_minus\_pt} & \textbf{size\_mb} & \textbf{max\_abs\_diff} & \textbf{mean\_abs\_diff} & \textbf{argmax\_agree} \\
+\midrule
+deeplabv3p\_mnv2 & E1-deeplabv3p\_mnv2-cs-src-s42 & 561 & 0.649262 & 0.649262 & +0.000000 & 16.699 & 0.0001392364501953125 & 4.190576419205172e-06 & 1.0 \\
+deeplabv3p\_r50 & E1-deeplabv3p\_r50-cs-src-s42 & 561 & 0.691611 & 0.691611 & -0.000000 & 101.714 & 8.7738037109375e-05 & 2.0436889371922007e-06 & 1.0 \\
+segformer\_b0 & E1-segformer\_b0-cs-src-s42 & 561 & 0.643352 & 0.643352 & -0.000000 & 14.346 & 7.152557373046875e-06 & 9.094143820220779e-07 & 1.0 \\
+segformer\_b1 & E1-segformer\_b1-cs-src-s42 & 561 & 0.697602 & 0.697601 & -0.000000 & 52.352 & 1.71661376953125e-05 & 3.044429149667849e-06 & 1.0 \\
+unet\_r34 & E1-unet\_r34-cs-src-s42 & 561 & 0.665534 & 0.665534 & -0.000000 & 93.224 & 1.9311904907226562e-05 & 1.7949818129636697e-06 & 0.9999980926513672 \\
+\bottomrule
+\end{tabular}
+}

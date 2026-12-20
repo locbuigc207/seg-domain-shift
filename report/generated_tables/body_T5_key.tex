@@ -1,0 +1,30 @@
+\begin{table}[htbp]
+\centering
+\small
+\caption{Trích các kiểm định \emph{paired bootstrap} chính của E1/E3/E4 ($B=1000$, \texttt{seed=0}, đầy đủ 49 dòng tại \texttt{T5\_paired\_bootstrap\_d13.csv}).}
+\label{tab:t5-boot}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+\textbf{So sánh} & \textbf{Tập} & \textbf{Vùng} & \textbf{$\Delta$ (A-B)} & \textbf{95\% CI} & \textbf{$\sigma$\_b0} & \textbf{Kết luận D13} \\
+\midrule
+D15 chọn CNN đại diện & cs\_val\_tune & conf & +0.0261 & [+0.0054, +0.0458] & 0.0012 & có ý nghĩa \\
+E1 in-domain SegB1 vs DLv3+ & cs\_val & conf & -0.0029 & [-0.0131, +0.0062] & 0.0079 & chưa phân biệt được \\
+E1 zero-shot SegB1 vs DLv3+ & bdd\_val & conf & +0.0409 & [+0.0286, +0.0534] & 0.0007 & có ý nghĩa \\
+E1 zero-shot SegB1 vs UNet & bdd\_val & conf & +0.0331 & [+0.0210, +0.0437] & 0.0007 & có ý nghĩa \\
+E1 zero-shot UNet vs DLv3+ & bdd\_val & conf & +0.0078 & [-0.0015, +0.0183] & 0.0007 & chưa phân biệt được \\
+E3 Oracle SegB1 vs DLv3+ & bdd\_val & conf & +0.0167 & [+0.0048, +0.0268] & 0.0007 & có ý nghĩa \\
+E3 reverse BDD->CS SegB1 vs DLv3+ & cs\_val & conf & +0.0059 & [-0.0041, +0.0163] & 0.0079 & chưa phân biệt được \\
+Oracle gain DLv3+ & bdd\_val & conf & +0.1440 & [+0.1249, +0.1614] & 0.0007 & có ý nghĩa \\
+Oracle gain SegB1 & bdd\_val & conf & +0.1199 & [+0.0991, +0.1389] & 0.0007 & có ý nghĩa \\
+Dải biên 4px E1 SegB1 vs DLv3+ & bdd\_val & conf\_band & +0.0339 & [+0.0279, +0.0402] & 0.0007 & có ý nghĩa \\
+Dải biên 4px E3 SegB1 vs DLv3+ & bdd\_val & conf\_band & +0.0056 & [-0.0010, +0.0118] & 0.0007 & chưa phân biệt được \\
+E4 p1 vs E1 (deeplabv3p\_r50) & bdd\_val & conf & +0.1063 & [+0.0925, +0.1181] & 0.0007 & có ý nghĩa \\
+E4 p1 vs ctrl (deeplabv3p\_r50) & bdd\_val & conf & +0.1062 & [+0.0919, +0.1179] & 0.0007 & có ý nghĩa \\
+E4 p1 vs cbst (deeplabv3p\_r50) & bdd\_val & conf & +0.0902 & [+0.0753, +0.1046] & 0.0007 & có ý nghĩa \\
+E4 cbst vs ctrl (deeplabv3p\_r50) & bdd\_val & conf & +0.0160 & [+0.0058, +0.0245] & 0.0007 & có ý nghĩa \\
+E4 cbst\_fda vs cbst (deeplabv3p\_r50) & bdd\_val & conf & +0.0769 & [+0.0648, +0.0885] & 0.0007 & có ý nghĩa \\
+\bottomrule
+\end{tabular}
+}
+\end{table}

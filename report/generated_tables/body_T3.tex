@@ -1,0 +1,17 @@
+\begin{table}[htbp]
+\centering
+\small
+\caption{Đo lường độ nhiễu giữa các hạt giống (D13).}
+\label{tab:t3-noise}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+\textbf{model} & \textbf{eval\_set} & \textbf{n\_seeds} & \textbf{mean\_miou} & \textbf{std\_ddof1} & \textbf{spread} & \textbf{values} \\
+\midrule
+segformer\_b0 & cs\_val\_tune & 3 & 0.643957 & 0.001203 & 0.002166 & 0.643352;0.645343;0.643177 \\
+segformer\_b0 & cs\_val & 3 & 0.651274 & 0.007876 & 0.015369 & 0.659955;0.649282;0.644586 \\
+segformer\_b0 & bdd\_val & 3 & 0.423878 & 0.000710 & 0.001302 & 0.424693;0.423391;0.423550 \\
+\bottomrule
+\end{tabular}
+}
+\end{table}

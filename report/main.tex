@@ -1,0 +1,222 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T5]{fontenc}
+\usepackage[vietnamese]{babel}
+\usepackage[a4paper,margin=2.0cm]{geometry}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{amsmath,amssymb}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit,backgrounds}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=black]{hyperref}
+
+\captionsetup{font=small,labelfont=bf}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{0pt}
+
+\title{\textbf{Phân tích và giảm thiểu dịch chuyển miền trong phân đoạn ngữ nghĩa cảnh giao thông:\\Cityscapes $\rightarrow$ BDD100K}}
+\author{Bùi Gia Lộc \\ Kho mã: \texttt{seg-domain-shift} (\texttt{freeze-v1}, commit \texttt{34f4565}) \\ \small Kèm gói bổ sung Colab: \texttt{E2-unet\_r34} và định tính \texttt{H3/H5/H8}}
+\date{Tháng 12, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Báo cáo phân tích định lượng độ lớn, cơ chế lỗi và các biện pháp giảm thiểu dịch chuyển miền (\emph{domain shift}) cho bài toán phân đoạn ngữ nghĩa 19 lớp đô thị từ Cityscapes sang BDD100K. Nền số liệu đồng bộ từ mốc đóng băng \texttt{freeze-v1} (commit \texttt{34f4565}; 42 run, 141 lượt đánh giá, 432 dòng tại \texttt{results/master.csv}, 55/55 kiểm thử \texttt{pytest} đạt) trên \texttt{cityscapes\_1024x512} (6.950 tệp) và \texttt{bdd100k\_1024x576} (15.994 tệp), được bổ sung thêm 18 lượt đánh giá nhiễu nhân tạo \texttt{E2-unet\_r34} (\texttt{cs\_val}, kiểm chứng sạch $0.6875$) và 4 bảng ảnh định tính \texttt{H3/H5/H8/fig8} (khớp $7/7$ điểm kiểm định mIoU với sai số $L_1 = 0.0000$). Kết quả chính cho thấy dịch chuyển miền bất đối xứng mạnh ($\text{CS}\rightarrow\text{BDD}$ giảm $5.07$--$7.57\times$ chiều ngược lại); thích ứng miền E4 đóng $73.81\%$ khoảng cách trên \texttt{deeplabv3p\_r50} (\texttt{p1}) và $58.30\%$ trên \texttt{segformer\_b1} (\texttt{cbst\_fda}); trước nhiễu nhân tạo E2, \texttt{segformer\_b1} đạt \texttt{mPC} $=0.4419$ (\texttt{rPC} $=62.71\%$), vượt xa \texttt{deeplabv3p\_r50} ($0.3886$ / $54.92\%$) và \texttt{unet\_r34} ($0.3806$ / $55.36\%$); và nhánh tối ưu E7 (\texttt{R19b}, \texttt{ohem\_ce\_dice}, $n=3$) nâng \texttt{bdd\_val} zero-shot của \texttt{segformer\_b1} từ $0.4503$ lên $0.4720 \pm 0.0042$ ($\Delta = +0.0216$, $p < 0.001$).
+\end{abstract}
+
+\tableofcontents
+\clearpage
+
+\section{Đặt vấn đề và truy vết câu hỏi nghiên cứu}
+Các mô hình phân đoạn ngữ nghĩa huấn luyện trên Cityscapes~\cite{cordts2016cityscapes} suy giảm mạnh khi đánh giá \emph{zero-shot} trên BDD100K~\cite{yu2020bdd100k} do khác biệt góc camera, hạ tầng đường bộ, mật độ giao thông và điều kiện ánh sáng/thời tiết. Đề tài so sánh có kiểm soát các họ CNN và Transformer gồm DeepLabV3+~\cite{chen2018deeplabv3p} (ResNet-50~\cite{he2016resnet}, MobileNetV2~\cite{sandler2018mobilenetv2}), U-Net~\cite{ronneberger2015unet} (ResNet-34~\cite{he2016resnet}) và SegFormer-B0/B1~\cite{xie2021segformer}; kết hợp phân rã vùng biên~\cite{cheng2021boundary}, nhiễu nhân tạo~\cite{hendrycks2019corruptions}, thích ứng miền bằng FDA~\cite{yang2020fda} và CBST~\cite{zou2018cbst}, cùng thực nghiệm đa hạt giống với OHEM~\cite{shrivastava2016ohem} và Dice~\cite{milletari2016vnet} có kiểm định \emph{paired bootstrap}~\cite{efron1993bootstrap}.
+
+\begin{table}[htbp]
+\centering
+\caption{Bảng truy vết câu hỏi nghiên cứu (\texttt{RQ1}--\texttt{RQ6}).}
+\label{tab:rq-trace}
+\begin{tabularx}{\linewidth}{@{}l >{\raggedright\arraybackslash}X l l@{}}
+\toprule
+\textbf{Mã} & \textbf{Trọng tâm câu hỏi} & \textbf{Bảng} & \textbf{Hình} \\
+\midrule
+RQ1 & Độ lớn dịch chuyển miền hai chiều giữa các kiến trúc & Bảng~\ref{tab:t1-main}, \ref{tab:t4-gap} & Hình~\ref{fig:fig1} \\
+RQ2 & Phân rã lỗi theo lớp, vùng biên, điều kiện proxy và nhầm lẫn & Bảng~\ref{tab:t6-proxy}, \ref{tab:t11-conf} & Hình~\ref{fig:fig2}--\ref{fig:fig4}, \ref{fig:fig9}, \ref{fig:h3} \\
+RQ3 & Độ nhạy tốc độ học (LR sweep) và độ bền nhiễu E2 (3 mô hình) & Bảng~\ref{tab:t2-lr}, \ref{tab:t8-e2} & Hình~\ref{fig:fig5}--\ref{fig:fig6} \\
+RQ4 & Hiệu quả thích ứng miền E4 và đối chứng parity ONNX (E6) & Bảng~\ref{tab:t4-gap}, \ref{tab:t5-boot}, \ref{tab:t9-parity} & Hình~\ref{fig:fig1}, \ref{fig:fig8}, \ref{fig:h5}, \ref{fig:h8} \\
+RQ5 & Đánh đổi độ chính xác--tốc độ suy luận (mIoU vs.\ FPS Pareto) & Bảng~\ref{tab:t9-lat} & Hình~\ref{fig:fig7} \\
+RQ6 & Ảnh hưởng độ phân giải/crop và hàm mất mát đa hạt giống E7 & Bảng~\ref{tab:t10-e7boot}, \ref{tab:t12-e7clean} & D26, D27 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Kiến trúc thực nghiệm (Sơ đồ H1) và giao thức}
+Hình~\ref{fig:h1-pipeline} mô tả toàn bộ pipeline dữ liệu, huấn luyện, thích ứng miền và đánh giá tái lập được trong kho mã \texttt{seg-domain-shift}.
+
+\begin{figure}[htbp]
+\centering
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}[
+  node distance=7mm and 8mm,
+  box/.style={draw=black, fill=white, line width=0.6pt, rounded corners=2pt, align=center, font=\footnotesize, minimum height=12mm, inner sep=5pt},
+  arr/.style={-{Stealth[length=2.2mm,width=1.5mm]}, line width=0.65pt, draw=black}
+]
+  \node[box, text width=2.8cm] (data) {\textbf{Dữ liệu nguồn/đích}\\Cityscapes (6.950)\\BDD100K (15.994)};
+  \node[box, text width=2.7cm, right=of data] (prep) {\textbf{Tiền xử lý}\\1024$\times$512 / 1024$\times$576\\Chuẩn hóa nhãn 19 lớp};
+  \node[box, text width=3.0cm, right=of prep] (model) {\textbf{Kiến trúc (E1)}\\DeepLabV3+ (R50/MNV2)\\U-Net (R34), SegFormer};
+  \node[box, text width=3.1cm, right=of model] (adapt) {\textbf{Thích ứng \& E7}\\FDA / CBST (E4)\\Parity E6, R18a/R19ms};
+  \node[box, text width=3.1cm, below=of model] (eval) {\textbf{Đánh giá chuẩn}\\mIoU (\texttt{cs\_val}, \texttt{bdd\_val})\\Boundary IoU, Proxy};
+  \node[box, text width=3.1cm, below=of adapt] (diag) {\textbf{Chẩn đoán \& kiểm định}\\E2 (3 mô hình), Confusion\\H3/H5/H8, Pareto, Boot.};
+
+  \draw[arr] (data) -- (prep);
+  \draw[arr] (prep) -- (model);
+  \draw[arr] (model) -- (adapt);
+  \draw[arr] (model) -- (eval);
+  \draw[arr] (adapt) |- (eval);
+  \draw[arr] (eval) -- (diag);
+  \draw[arr] (adapt) -- (diag);
+
+  \begin{scope}[on background layer]
+    \node[draw=black, dashed, line width=0.5pt, inner sep=5pt, fit=(eval)(diag),
+          label={[font=\scriptsize]south:Khối đánh giá \texttt{freeze-v1} + bổ sung \texttt{E2-unet\_r34} \& \texttt{H3/H5/H8}}] {};
+  \end{scope}
+\end{tikzpicture}%
+}
+\caption{Sơ đồ khối tổng thể pipeline thực nghiệm (\textbf{H1}) của kho mã \texttt{seg-domain-shift}.}
+\label{fig:h1-pipeline}
+\end{figure}
+
+Tất cả kiểm định \emph{paired bootstrap} dùng $B=1000$ lần lấy mẫu lại có hoàn lại trên cùng tập ảnh với hạt giống cố định \texttt{seed=0}. Các tệp chi tiết vượt 40 dòng (\texttt{failure\_cases\_bdd\_val.csv} 998 dòng, \texttt{per\_class\_iou\_detail.csv} 570 dòng, \texttt{safety\_groups.csv} 150 dòng, \texttt{T6\_bdd\_conditions.csv} 122 dòng, \texttt{T7\_boundary\_band.csv} 57 dòng) được lưu trữ nguyên vẹn trong \texttt{results/tables/} thay vì in tràn vào thân báo cáo.
+
+\section{Kết quả chính (\texttt{E1}, \texttt{E3}, \texttt{E4} và \texttt{E2})}
+
+\input{generated_tables/body_T1.tex}
+\input{generated_tables/body_T4.tex}
+\input{generated_tables/body_T5_key.tex}
+
+\textbf{Dịch chuyển miền bất đối xứng (RQ1).} Trên \texttt{cs\_val}, \texttt{deeplabv3p\_r50} ($0.7076$) và \texttt{segformer\_b1} ($0.7047$) không khác biệt có ý nghĩa thống kê ($\Delta = -0.0029$, 95\% CI $[-0.0131, +0.0062]$). Tuy nhiên khi chuyển \emph{zero-shot} sang \texttt{bdd\_val}, \texttt{segformer\_b1} đạt $0.4503$, vượt có ý nghĩa cả \texttt{deeplabv3p\_r50} ($0.4095$, $\Delta = +0.0409$, $[+0.0286, +0.0534]$) lẫn \texttt{unet\_r34} ($0.4172$, $\Delta = +0.0331$, $[+0.0210, +0.0437]$). So sánh hai chiều (Bảng~\ref{tab:t4-gap}) cho thấy suy giảm $\text{CS}\rightarrow\text{BDD}$ mạnh gấp $7.57\times$ chiều $\text{BDD}\rightarrow\text{CS}$ ở \texttt{deeplabv3p\_r50} ($-0.2981$ vs.\ $-0.0394$) và $5.07\times$ ở \texttt{segformer\_b1} ($-0.2544$ vs.\ $-0.0502$).
+
+\textbf{Hiệu quả thích ứng miền E4 (RQ4).} Phương án đối chứng \texttt{ctrl} hầu như không đổi so với \texttt{E1} ($0.4096$ trên R50; $0.4468$ trên B1). Ngược lại, tự huấn luyện kèm biến đổi phổ/tăng cường đóng phần lớn khoảng cách Oracle: trên \texttt{deeplabv3p\_r50}, \texttt{p1} đạt $0.5158$ (đóng $73.81\%$ khoảng cách $0.1440$); trên \texttt{segformer\_b1}, \texttt{cbst\_fda} đạt $0.5202$ (đóng $58.30\%$ khoảng cách $0.1199$) và \texttt{p1} đạt $0.5174$ ($55.97\%$).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.90\linewidth]{../results/figures/fig1_domain_gap_main.pdf}
+\caption{Khoảng cách miền chính giữa \texttt{cs\_val} và \texttt{bdd\_val} (E1/E3/E4).}
+\label{fig:fig1}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.92\linewidth]{../results/figures/fig2_per_class_iou_bdd.pdf}
+\caption{Phân rã IoU theo từng lớp ngữ nghĩa trên \texttt{bdd\_val}.}
+\label{fig:fig2}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.90\linewidth]{../results/figures/fig3_boundary_vs_all_bdd.pdf}
+\caption{So sánh IoU vùng biên và IoU toàn vùng trên \texttt{bdd\_val}.}
+\label{fig:fig3}
+\end{figure}
+
+\input{generated_tables/body_T2.tex}
+\input{generated_tables/body_T3.tex}
+\input{generated_tables/body_T6_proxy.tex}
+\input{generated_tables/body_T8_e2_3models.tex}
+
+\textbf{Điều kiện proxy và nhiễu nhân tạo E2 trên 3 mô hình (RQ2, RQ3).} Trên \texttt{bdd\_val} (Bảng~\ref{tab:t6-proxy}), việc chuyển từ \texttt{day\_proxy} ($n=950$) sang \texttt{night\_proxy} ($n=48$) làm \texttt{E1-segformer\_b1} tụt $0.1492$ ($0.4626\rightarrow0.3134$), mạnh hơn mức giảm $0.0912$ của \texttt{E1-deeplabv3p\_r50} ($0.4181\rightarrow0.3269$). Trên đủ 54 lượt E2 (Bảng~\ref{tab:t8-e2}, Hình~\ref{fig:fig6}), \texttt{segformer\_b1} đạt \texttt{mPC} $=0.4419$ và \texttt{rPC} $=62.71\%$, vượt xa hai họ CNN, đặc biệt ở \texttt{fog} (TB $0.5674$; \texttt{s5}: $0.4290$ vs.\ $0.2124$ R50 / $0.1646$ UNet34) và \texttt{gaussian\_noise} (TB $0.2432$; \texttt{s1}: $0.5189$ vs.\ $0.2861$ R50 / $0.3377$ UNet34). Đáng chú ý, dù mốc sạch \texttt{unet\_r34} thấp hơn ($0.6875$ vs.\ $0.7076$), \texttt{unet\_r34} đạt \texttt{rPC} $=55.36\%$ nhỉnh hơn \texttt{deeplabv3p\_r50} ($54.92\%$, $+0.44$ đ\%), dẫn đầu trên \texttt{defocus\_blur} (TB $0.4440$, \texttt{s5}: $0.1727$) và ngang bằng \texttt{R50} trên \texttt{motion\_blur} ($0.4926$ vs.\ $0.4902$).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.90\linewidth]{../results/figures/fig4_bdd_proxy_conditions.pdf}
+\caption{Hiệu năng theo các nhóm điều kiện proxy trên BDD100K.}
+\label{fig:fig4}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.88\linewidth]{../results/figures/fig5_lr_sweep_w301.pdf}
+\caption{Kết quả khảo sát tốc độ học (LR sweep, W3-01).}
+\label{fig:fig5}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.96\linewidth]{../results/figures/fig6_e2_corruptions_3models.pdf}
+\caption{Độ bền vững trước 6 họ nhiễu nhân tạo E2 trên 3 mô hình (\texttt{cs\_val}, $n=500$).}
+\label{fig:fig6}
+\end{figure}
+
+\section{Triển khai E6, thực nghiệm E7, phân tích lỗi H9 và định tính}
+
+\input{generated_tables/body_T9_lat.tex}
+\input{generated_tables/body_T9_parity.tex}
+\input{generated_tables/body_T10_key.tex}
+\input{generated_tables/body_T12_clean.tex}
+\input{generated_tables/body_T11.tex}
+
+\textbf{Parity ONNX và đánh đổi mIoU--FPS (RQ5).} Cả 5/5 kiến trúc xuất ONNX khớp gần tuyệt đối với PyTorch trên \texttt{cs\_val\_tune} ($|\Delta\text{mIoU}| < 10^{-6}$, sai khác logit cực đại từ $7.15\times10^{-6}$ ở \texttt{segformer\_b0} đến $1.39\times10^{-4}$ ở \texttt{deeplabv3p\_mnv2}). Trên Tesla T4 ($512\times1024$, Hình~\ref{fig:fig7}), \texttt{segformer\_b0} là điểm cân bằng tốt nhất ($42.47\%$ \texttt{bdd\_val}, $37.15$~FPS FP32 và $29.42$~FPS ONNX Runtime), còn \texttt{segformer\_b1} đạt $45.03\%$ và vượt $30$~FPS khi bật AMP FP16 ($39.06$~FPS).
+
+\textbf{Độ phân giải và mất mát đa hạt giống E7 (RQ6).} Với ma trận hình học $2\times2$ trên \texttt{segformer\_b1} (\texttt{s42}), giữ nguyên mật độ điểm ảnh \texttt{R18a (crop 768$\times$384)} vượt áp đảo hạ độ phân giải \texttt{R18b (resize 768$\times$384)} ở cùng $294.912$ pixel ($\Delta = +0.0289$, $[+0.0200, +0.0357]$, $p < 0.001$) và thu khoảng $82\%$ lợi ích \texttt{bdd\_val} của \texttt{R18c (full 1024$\times$512)}. Khi mở rộng $n=3$ hạt giống, \texttt{R19b (ohem\_ce\_dice)} đạt $0.4720 \pm 0.0042$ ($\Delta = +0.0216$ so với E1, $p < 0.001$, đóng $18.0\%$ khoảng cách; $+0.0087$ so với \texttt{R18c}, $p = 0.016$). So với \texttt{R19a (ce\_dice)} ($0.4698 \pm 0.0091$), chênh lệch $+0.0022$ chưa có ý nghĩa thống kê ($p = 0.284$) nhưng độ lệch chuẩn giảm hơn một nửa.
+
+\textbf{Phân tích nhầm lẫn H9 và minh họa định tính (RQ2, RQ4).} Trên $508.444.560$ pixel hợp lệ của \texttt{E1-segformer\_b1-cs-src-s42} (\texttt{diag\_acc} $= 0.8788$), 10 cặp nhầm lớn nhất (Bảng~\ref{tab:t11-conf}) chiếm $32.19$ triệu pixel ($\approx 52.2\%$ lỗi ước tính), nổi bật là \texttt{truck $\rightarrow$ car} ($40.50\%$ lớp \texttt{truck}), \texttt{pole $\rightarrow$ building} ($32.21\%$ lớp \texttt{pole}) và \texttt{sidewalk $\rightarrow$ road} ($23.84\%$). Hình~\ref{fig:fig8} trực quan hóa trực tiếp các ca điển hình (đã kiểm chứng khớp tuyệt đối $7/7$ giá trị mIoU trong bảng \texttt{failure\_cases\_top15.md} và \texttt{oracle\_gain\_top15.md}): mô hình \texttt{E1} sụp đổ ở vùng bóng tối hoặc đổi góc chiếu (\texttt{a1b929da}, \texttt{7ed0f644}), trong khi \texttt{E4 (CBST+FDA)} khôi phục đáng kể cấu trúc đường/phương tiện và tiệm cận \texttt{E3 Oracle}. Các lưới đầy đủ \texttt{H3}, \texttt{H5}, \texttt{H8} được trình bày tại Phụ lục.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.88\linewidth]{../results/figures/fig7_pareto_miou_fps.pdf}
+\caption{Đường biên Pareto giữa mIoU (\texttt{bdd\_val}) và tốc độ suy luận FPS trên Tesla T4.}
+\label{fig:fig7}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.90\linewidth]{../results/figures/fig9_confusion_bdd_val.pdf}
+\caption{Ma trận nhầm lẫn chuẩn hóa theo hàng của \texttt{E1-segformer\_b1-cs-src-s42} trên \texttt{bdd\_val}.}
+\label{fig:fig9}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.98\linewidth]{../results/figures/fig8_qualitative_overlays.pdf}
+\caption{Tổng hợp định tính trên \texttt{bdd\_val}: ca lỗi nặng \texttt{E1}, dịch chuyển ban đêm và mức phục hồi của \texttt{E4 (CBST+FDA)} so với \texttt{E3 Oracle} (quy ước \texttt{gt\_present}).}
+\label{fig:fig8}
+\end{figure}
+
+\section{Hạn chế và kết luận}
+\textbf{Ba giới hạn diễn giải chính:} (1) Metadata gốc của \texttt{bdd\_val} khớp $0/998$ ảnh nên phân tầng thời gian dựa trên \texttt{timeofday\_proxy} (nhóm \texttt{night\_proxy} chỉ có $n=48$, cần đọc kèm khoảng tin cậy 95\%); (2) kiểm định \emph{paired bootstrap} theo ảnh trên trung bình 3 seed chỉ đo phương sai lấy mẫu ảnh ứng với 3 checkpoint đã huấn luyện, còn nhánh \texttt{R18a/R18b/R18c} và \texttt{E7-segformer\_b0} hiện ở $n=1$ seed (\texttt{s42}); (3) độ trễ suy luận E6 đo cố định trên Tesla T4 ở độ phân giải $512\times1024$.
+
+\textbf{Kết luận.} Chuyển đổi kiến trúc sang Transformer phân cấp (\texttt{segformer\_b1}) thu hẹp dịch chuyển miền cơ sở và giữ độ bền vượt trội trước nhiễu sương mù/Gaussian, nhưng chưa đủ thay thế thích ứng miền hoặc tối ưu huấn luyện. Giữ mật độ điểm ảnh khi crop kết hợp \texttt{ohem\_ce\_dice} (E7) mang lại cải thiện chắc chắn ở miền nguồn mà không cần dữ liệu đích, còn thích ứng miền không giám sát (E4) vẫn là đòn bẩy mạnh nhất khi có ảnh đích chưa gán nhãn.
+
+\bibliographystyle{plain}
+\bibliography{refs}
+
+\clearpage
+\appendix
+\section{Phân tích định tính chi tiết (H3, H5, H8)}
+Tất cả chỉ số mIoU in trên góc ảnh được kiểm chứng theo quy ước \texttt{gt\_present} (sai số $L_1 = 0.0000$ trên 7 điểm đối chiếu với \texttt{failure\_cases\_top15.md} và \texttt{oracle\_gain\_top15.md}).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.98\linewidth]{../results/figures/fig_h3_failure_cases.pdf}
+\caption{\textbf{H3.} Bốn ca lỗi nặng nhất của \texttt{E1} trên \texttt{bdd\_val} đối chiếu với \texttt{E3 SegFormer-B1 Oracle}.}
+\label{fig:h3}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.98\linewidth]{../results/figures/fig_h5_oracle_gain.pdf}
+\caption{\textbf{H5.} Bốn ca \texttt{E3 Oracle} cải thiện mạnh nhất trên \texttt{bdd\_val} kèm đối chiếu \texttt{E4 (CBST+FDA)}.}
+\label{fig:h5}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.98\linewidth]{../results/figures/fig_h8_adaptation_compare.pdf}
+\caption{\textbf{H8.} So sánh định tính thích ứng miền E4 giữa \texttt{deeplabv3p\_r50 (p1)} và \texttt{segformer\_b1 (cbst\_fda)}.}
+\label{fig:h8}
+\end{figure}
+
+\end{document}
