@@ -312,3 +312,9 @@
 - **E2 đủ 3 mô hình (`54/54` `summary.json`, `cs_val`, `500` ảnh):** Kiểm chứng sạch `E1-unet_r34-cs-src-s42` đạt `0.6875` (`diff = -0.0000` so với Kaggle). Tổng hợp `results/tables/T8_e2_3models_summary.{csv,md}` và `results/figures/fig6_e2_corruptions_3models.{pdf,png}`: `segformer_b1` đạt `mPC = 0.4419` (`rPC = 62.71%`), `deeplabv3p_r50` đạt `0.3886` (`54.92%`), `unet_r34` đạt `0.3806` (`55.36%`; dẫn đầu `defocus_blur` TB `0.4440`, `motion_blur` TB `0.4926`, `gaussian_noise s1 = 0.3377`, yếu nhất ở `fog` TB `0.4294`).
 - **Ảnh định tính (`H3/H5/H8/fig8`):** Xuất `fig_h3_failure_cases.{pdf,png}`, `fig_h5_oracle_gain.{pdf,png}`, `fig_h8_adaptation_compare.{pdf,png}` và `fig8_qualitative_overlays.{pdf,png}`; `results/tables/qualitative_verification.json` khớp `7/7` điểm mIoU (`L1 = 0.0000`) theo quy ước `gt_present`.
 - **Báo cáo & sửa mã hóa UTF-8:** Vá `analysis/make_h7_h9_extra.py` (xuất lại `fig7`, `fig9`), khôi phục UTF-8 `D26/D27`, tách sạch baseline `B0`/`B1` trong `T12_e7_r18_r19_summary.md`, biên dịch `report/main.pdf` (`14` trang, `latexmk` exit `0`).
+
+### freeze-v2 (2026-12-24) ? ??ng b? E2-unet_r34
+- Ch?y l?i `results/aggregate.py` ?? n?p ?? 18 l??t ??nh gi? th? `E2-unet_r34` (`6` lo?i nhi?u ? `s1/s3/s5`, ch?y tr?n Colab) v?o `results/master.csv` (`159` l??t ??nh gi? -> `468` d?ng; t?ng `108` d?ng E2, kh?p `36` d?ng/m? h?nh v?i `deeplabv3p_r50` v? `segformer_b1`).
+- C?p nh?t `configs/corruptions.yaml` th?m `unet_r34` k?m ch? th?ch m? r?ng sau ti?n ??ng k? D23.
+- Gi? nguy?n to?n b? s? li?u `E1/E3/E4/E6/E7` t? m?c `freeze-v1` (`34f4565`); `E2-unet_r34` kh?p `T8_e2_3models_summary.csv` (`mPC = 0.3806`, `rPC = 55.36%`, clean `0.6875`). B? ki?m th? ??t `55 passed`.
+
