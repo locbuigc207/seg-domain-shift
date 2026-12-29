@@ -57,28 +57,203 @@ Báo cáo nghiên cứu định lượng độ lớn, cơ chế lỗi và các g
 % \tableofcontents \clearpage
 
 \section{Giới thiệu}
-% [TODO B8.2, B8.13]: Bối cảnh xe tự hành; mục tiêu đề tài; mã đề 1.1 & 3.5;
-% giấy phép phi thương mại của Cityscapes và BDD100K; mIoU đo ở độ phân giải giảm nên không so trực tiếp với bài gốc;
-% điểm mới nằm ở thiết kế thí nghiệm có kiểm soát và phân tích; UDA không dùng nhãn đích; đóng góp chính.
 
-Các mô hình phân đoạn ngữ nghĩa huấn luyện trên Cityscapes~\cite{cordts2016cityscapes} suy giảm đáng kể khi đánh giá \emph{zero-shot} trên BDD100K~\cite{yu2020bdd100k}. Đề tài kết hợp hai hướng nội dung của môn học: mã đề \textbf{1.1} (so sánh DeepLabv3+~\cite{chen2018deeplabv3p}, U-Net~\cite{ronneberger2015unet}, SegFormer~\cite{xie2021segformer} về độ chính xác và tốc độ) và mã đề \textbf{3.5} (thích ứng miền không giám sát Cityscapes $\rightarrow$ BDD100K).
+\subsection{Bối cảnh và động lực nghiên cứu}
+Trong hệ thống cảm nhận của xe tự hành, phân đoạn ngữ nghĩa (\emph{semantic segmentation}) gán nhãn lớp đối tượng cho từng điểm ảnh nhằm cung cấp thông tin hình học về mặt đường, vỉa hè, phương tiện, người đi bộ và hệ thống biển báo. Tuy nhiên, một mô hình đạt độ chính xác cao trên bộ dữ liệu huấn luyện thường suy giảm đáng kể khi vận hành trong môi trường giao thông khác biệt về góc lắp đặt máy quay, kết cấu hạ tầng, mật độ phương tiện, ánh sáng và điều kiện thời tiết. Hiện tượng này được gọi là \emph{dịch chuyển miền} (\emph{domain shift}).
 
-\textit{[BỔ SUNG: viết đầy đủ 1,5--2 trang gồm Bối cảnh, Mục tiêu và RQ1--RQ6 (ánh xạ rõ RQ5 độ bền, RQ6 Pareto/ONNX), Đóng góp chính, Phạm vi và lưu ý giấy phép dữ liệu phi thương mại.]}
+Cityscapes~\cite{cordts2016cityscapes} là bộ dữ liệu chuẩn quy mô vừa gồm ảnh đường phố ban ngày tại châu Âu với độ phân giải cao và nhãn chi tiết, trong khi BDD100K~\cite{yu2020bdd100k} thu thập cảnh lái xe đa dạng hơn tại Hoa Kỳ qua nhiều thời điểm trong ngày và điều kiện thời tiết. Cặp chuyển miền Cityscapes $\rightarrow$ BDD100K vì vậy phản ánh sát thách thức triển khai thực tế của xe tự hành: mô hình phải duy trì độ tin cậy trên miền đích mà không thể gán nhãn thủ công đại trà cho mọi thành phố hay mọi điều kiện môi trường mới.
+
+\subsection{Phạm vi đề tài và tính tuân thủ}
+Đề tài kết hợp có kiểm soát hai nội dung trọng tâm của học phần: (i) nội dung mã đề \textbf{1.1} --- so sánh các họ kiến trúc DeepLabV3+~\cite{chen2018deeplabv3p}, U-Net~\cite{ronneberger2015unet} và SegFormer~\cite{xie2021segformer} về độ chính xác và tốc độ suy luận; và (ii) nội dung mã đề \textbf{3.5} --- thích ứng miền không giám sát (\emph{unsupervised domain adaptation}, UDA) từ Cityscapes sang BDD100K mà \textbf{không sử dụng nhãn của miền đích} trong quá trình huấn luyện hay chọn siêu tham số.
+
+Về phạm vi học thuật và dữ liệu, nhóm tuân thủ bốn nguyên tắc minh bạch sau:
+\begin{enumerate}
+  \item \textbf{Giấy phép phi thương mại:} cả Cityscapes và BDD100K chỉ được sử dụng cho mục đích nghiên cứu, học tập phi thương mại; kho mã không phân phối lại ảnh hay nhãn gốc của hai bộ dữ liệu.
+  \item \textbf{Không so sánh trực tiếp chỉ số với bài báo gốc:} để phù hợp giới hạn GPU, toàn bộ dữ liệu được giảm độ phân giải nền một lần trước khi huấn luyện và đánh giá ($1024 \times 512$ cho Cityscapes và $1024 \times 576$ cho BDD100K), đồng thời dùng một chu kỳ huấn luyện cố định. Do đó, mọi giá trị mIoU trong báo cáo chỉ dùng để so sánh \emph{nội bộ có kiểm soát} giữa các mô hình cùng giao thức, không đặt ngang với bảng xếp hạng chính thức trên độ phân giải gốc.
+  \item \textbf{Quy tắc không rò rỉ nhãn đích:} mọi phương pháp thích ứng miền chỉ đọc ảnh không nhãn từ tập huấn luyện BDD100K; nhãn miền đích chỉ dùng cho mô hình trần tham chiếu (\emph{Oracle}), đo kết quả kiểm thử cuối và chẩn đoán phân tích.
+  \item \textbf{Minh bạch lịch sử thực nghiệm:} các tham số khác với kế hoạch khởi điểm (ví dụ thời điểm chốt cấu hình thích ứng miền, sai khác của phép tạo nhiễu và giới hạn của siêu dữ liệu thời tiết trên BDD100K) được ghi nhận đầy đủ trong nhật ký quyết định và Mục~\ref{sec:method}.
+\end{enumerate}
+
+\subsection{Mục tiêu và sáu câu hỏi nghiên cứu}
+Mục tiêu tổng quát của đề tài là định lượng độ lớn dịch chuyển miền, xác định cơ chế lỗi theo lớp và vùng biên, đánh giá hiệu quả thích ứng miền không giám sát, đo độ bền trước nhiễu mô phỏng và khảo sát đánh đổi giữa độ chính xác với tốc độ suy luận. Nghiên cứu trả lời sáu câu hỏi nghiên cứu (RQ):
+\begin{itemize}
+  \item \textbf{RQ1 (Hiệu năng nội miền và tốc độ):} Dưới cùng giao thức huấn luyện trên Cityscapes, kiến trúc nào đạt cân bằng tốt nhất giữa mIoU và tốc độ suy luận?
+  \item \textbf{RQ2 (Độ lớn dịch chuyển miền):} Khi chuyển mô hình từ Cityscapes sang BDD100K (và xét chiều ngược lại từ mô hình tham chiếu huấn luyện trên BDD100K về Cityscapes), mức suy giảm là bao nhiêu và khác nhau thế nào giữa kiến trúc tích chập với Transformer?
+  \item \textbf{RQ3 (Điều kiện vận hành và lớp đối tượng):} Độ chính xác thay đổi ra sao theo điều kiện ngày/đêm (dùng chỉ báo độ sáng thay thế khi thiếu nhãn thời tiết gốc), vùng biên và nhóm lớp an toàn giao thông?
+  \item \textbf{RQ4 (Hiệu quả thích ứng miền không giám sát):} Các chiến lược thích ứng miền không dùng nhãn đích (thay đổi miền tần số kết hợp tăng cường mạnh, tự huấn luyện cân bằng lớp và tổ hợp của chúng) thu hẹp được bao nhiêu phần trăm khoảng cách tới trần Oracle?
+  \item \textbf{RQ5 (Độ bền trước nhiễu nhân tạo):} Kiến trúc Transformer phân cấp có giữ mIoU tốt hơn mạng tích chập trước các họ nhiễu mô phỏng quang học, cảm biến và thời tiết hay không?
+  \item \textbf{RQ6 (Biên Pareto và triển khai):} Biến thể nào nằm trên biên Pareto mIoU--FPS; việc xuất ONNX Runtime giữ được độ chính xác ở mức nào và cải thiện hay làm chậm suy luận so với PyTorch? Ngoài ra, báo cáo đánh giá mở rộng tác động của giữ mật độ điểm ảnh khi cắt ảnh và hàm mất mát biên/mẫu khó.
+\end{itemize}
+
+\subsection{Đóng góp chính}
+Thay vì đề xuất một kiến trúc mạng hoàn toàn mới, \textbf{điểm mới của đồ án nằm ở thiết kế thực nghiệm có kiểm soát, khả năng tái lập và chiều sâu phân tích định lượng}:
+\begin{itemize}
+  \item Thiết lập quy trình huấn luyện--đánh giá thống nhất cho năm mô hình thuộc hai họ (mạng tích chập và Transformer phân cấp), kiểm soát tách tập theo thành phố để tránh rò rỉ, kèm bộ kiểm thử tự động và quy ước tính mIoU cộng dồn ma trận nhầm lẫn trên toàn tập.
+  \item Đo lường dịch chuyển miền hai chiều bất đối xứng, tách bạch sai số nội miền, vùng biên $4\,\text{px}$, từng lớp ngữ nghĩa và các cặp nhầm lẫn lớn nhất bằng kiểm định bootstrap ghép cặp theo ảnh.
+  \item Thực hiện thí nghiệm bóc tách $2 \times 2$ và đối chứng ngân sách huấn luyện cho nhánh thích ứng miền không giám sát, ghi nhận cả kết quả tích cực lẫn các trường hợp kém hiệu quả hoặc bất đối xứng giữa hai kiến trúc.
+  \item Cung cấp khảo sát bổ sung đa hạt giống trên mô hình mạnh nhất về tác động của tỷ lệ khung hình, mật độ điểm ảnh và hàm mất mát biên/mẫu khó, đồng thời đối chiếu độ tương đồng số học giữa PyTorch và ONNX Runtime trên cùng phần cứng.
+\end{itemize}
 
 \section{Các nghiên cứu liên quan}
-% [TODO B4.6, B4.7]: 1,5--2 trang. Trích dẫn đầy đủ từ refs.bib, gồm cả 4 mục trước đây chưa trích:
-% loshchilov2019adamw, kamann2020benchmarking, sakaridis2021acdc, hoyer2022daformer.
-% Kèm bảng so sánh ưu--nhược điểm giữa các họ FCN/DeepLabv3+/U-Net/SegFormer, FDA, CBST và DAFormer.
+\label{sec:related}
 
-\textit{[BỔ SUNG (B4.6, B4.7): hoàn thiện ghi chú 5 bài báo gốc (DeepLabv3+, U-Net, SegFormer, FDA, CBST) rồi tổng hợp Mục 2 dài 1,5--2 trang kèm bảng ưu--nhược điểm.]}
+\subsection{Kiến trúc phân đoạn ngữ nghĩa cảnh đường phố}
+Các mạng phân đoạn ngữ nghĩa hiện đại chủ yếu phát triển theo hai hướng: mạng tích chập encoder--decoder và Transformer phân cấp. Ở nhánh tích chập, \textbf{U-Net}~\cite{ronneberger2015unet} đề xuất kiến trúc đối xứng gồm nhánh mã hóa giảm dần độ phân giải và nhánh giải mã khôi phục chi tiết không gian thông qua các kết nối tắt (\emph{skip connection}) nối trực tiếp đặc trưng độ phân giải cao. Cấu trúc này giữ biên đối tượng khá tốt và có thể ghép với nhiều mạng xương sống hiện đại như ResNet~\cite{he2016resnet}. Tuy nhiên, vùng tiếp nhận hiệu dụng của phép tích chập thuần túy phụ thuộc vào độ sâu mạng, dễ bị hạn chế khi bối cảnh đường phố đòi hỏi quan hệ tầm xa giữa mặt đường, bầu trời và dải phương tiện.
+
+Nhằm mở rộng vùng tiếp nhận mà vẫn giữ độ phân giải bản đồ đặc trưng, \textbf{DeepLabV3+}~\cite{chen2018deeplabv3p} kết hợp tích chập giãn (\emph{atrous convolution}) với mô-đun tháp gom cụm không gian ASPP đa tỉ lệ, đồng thời bổ sung nhánh giải mã nhẹ hợp nhất đặc trưng mức thấp để làm sắc nét biên. Phép tích chập tách biệt theo chiều sâu (\emph{depthwise separable convolution}) cùng các mạng xương sống nhẹ như MobileNetV2~\cite{sandler2018mobilenetv2} giúp giảm đáng kể số tham số và chi phí tính toán khi hướng tới ứng dụng thời gian thực.
+
+Ở nhánh Transformer, \textbf{SegFormer}~\cite{xie2021segformer} thiết kế bộ mã hóa phân cấp Mix Transformer (MiT) xuất đặc trưng ở bốn tỉ lệ ($1/4, 1/8, 1/16, 1/32$), loại bỏ mã hóa vị trí cố định để thích nghi linh hoạt khi độ phân giải ảnh kiểm thử khác lúc huấn luyện. Cơ chế tự chú ý hiệu quả (\emph{Efficient Self-Attention}) giảm chiều dài chuỗi khóa--giá trị trước khi tính tương quan nhằm hạ độ phức tạp bậc hai, trong khi khối Mix-FFN lồng phép tích chập chiều sâu $3 \times 3$ giúp truyền tải thông tin vị trí cục bộ. Toàn bộ đặc trưng bốn tầng được hợp nhất qua bộ giải mã thuần MLP đơn giản, tạo sự cân bằng hấp dẫn giữa khả năng nắm bắt ngữ cảnh toàn cục và tốc độ suy luận.
+
+\subsection{Bộ dữ liệu cảnh giao thông và dịch chuyển miền}
+Cityscapes~\cite{cordts2016cityscapes} cung cấp khung đánh giá chuẩn cho 19 lớp ngữ nghĩa đô thị trong điều kiện thời tiết thuận lợi tại Đức và Thụy Sĩ. Do tính đồng nhất cao về góc máy quay và điều kiện ánh sáng, mô hình huấn luyện riêng trên Cityscapes thường bộc lộ khoảng cách khái quát hóa lớn khi kiểm thử trên BDD100K~\cite{yu2020bdd100k} --- bộ dữ liệu bao quát nhiều thành phố, góc nhìn qua kính chắn gió, ban đêm và thời tiết đa dạng. Đối với kịch bản điều kiện bất lợi có ảnh đối ứng cùng tuyến đường, ACDC~\cite{sakaridis2021acdc} mở rộng đánh giá sang sương mù, đêm, mưa và tuyết; do giới hạn thời gian và tài nguyên, bộ dữ liệu này được đề xuất cho hướng phát triển tiếp theo của đề tài thay vì đưa vào thực nghiệm chính.
+
+\subsection{Thích ứng miền không giám sát (UDA)}
+Các phương pháp thích ứng miền không giám sát tìm cách giảm khoảng cách phân phối giữa miền nguồn có nhãn và miền đích không nhãn. Nhóm phương pháp miền tần số như \textbf{FDA} (\emph{Fourier Domain Adaptation})~\cite{yang2020fda} khai thác quan sát rằng thông tin phong cách và chiếu sáng tập trung nhiều ở biên độ tần số thấp của phổ Fourier, trong khi cấu trúc ngữ nghĩa gắn chặt với thành phần pha. Bằng cách hoán đổi một vùng vuông nhỏ ở tâm phổ biên độ từ ảnh đích sang ảnh nguồn mà không cần huấn luyện mạng đối kháng, FDA có chi phí tính toán thấp và ổn định, dù vẫn tiềm ẩn nguy cơ gây gợn sáng khi tỉ lệ thay thế lớn.
+
+Nhóm phương pháp tự huấn luyện (\emph{self-training}) như \textbf{CBST} (\emph{Class-Balanced Self-Training})~\cite{zou2018cbst} lặp lại việc sinh nhãn giả trên ảnh đích và tinh chỉnh mô hình, giải quyết hiện tượng thiên vị lớp phổ biến bằng cách chọn ngưỡng tin cậy riêng cho từng lớp theo phân vị. Phiên bản gốc của CBST còn kết hợp tiên nghiệm không gian (\emph{spatial prior}) và huấn luyện lặp nhiều vòng. Gần đây hơn, \textbf{DAFormer}~\cite{hoyer2022daformer} kết hợp kiến trúc Transformer phân cấp với cơ chế học theo ngữ cảnh, điều chuẩn khoảng cách đặc trưng theo ImageNet và lịch lấy mẫu lớp hiếm, đạt mức độ bền chuyển miền rất cao. Dù không triển khai toàn bộ DAFormer trong đồ án do ngân sách GPU, việc đối chiếu ý tưởng của DAFormer làm rõ vì sao các yếu tố nền tảng như kiến trúc Transformer, cân bằng mẫu khó và duy trì độ phân giải vẫn giữ vai trò then chốt ngay cả trước khi thêm ràng buộc UDA phức tạp.
+
+\subsection{Độ bền trước nhiễu, tối ưu hóa và đánh giá hiệu năng}
+Hendrycks và Dietterich~\cite{hendrycks2019corruptions} chuẩn hóa cách kiểm thử độ bền mạng thị giác qua nhiều họ nhiễu nhân tạo ở năm mức độ. Áp dụng ý tưởng này vào phân đoạn ngữ nghĩa, Kamann và Rother~\cite{kamann2020benchmarking} chỉ ra rằng kiến trúc, cơ chế hợp nhất đa tỉ lệ và tiền huấn luyện ảnh hưởng mạnh tới thứ hạng độ bền trước các biến dạng mờ, nhiễu và thời tiết so với thứ hạng trên ảnh sạch.
+
+Về tối ưu hóa và hàm mất mát, bộ tối ưu AdamW~\cite{loshchilov2019adamw} tách rời suy giảm trọng số khỏi bước cập nhật gradient thích nghi, giúp huấn luyện Transformer và mạng tích chập ổn định hơn dưới lịch suy giảm đa thức. Để xử lý mất cân bằng lớp và chi tiết khó, kết hợp mất mát Dice~\cite{milletari2016vnet} với khai thác mẫu khó trực tuyến OHEM~\cite{shrivastava2016ohem} thường được dùng nhằm tăng trọng số gradient cho lớp thiểu số và vùng biên. Cuối cùng, nhằm phản ánh sát chất lượng phân đoạn tại ranh giới đối tượng và độ bất định thống kê của chênh lệch mIoU nhỏ, đề tài kết hợp đánh giá dải biên tương tự tinh thần Boundary IoU~\cite{cheng2021boundary} với khoảng tin cậy bootstrap phi tham số~\cite{efron1993bootstrap}.
+
+\subsection{Tổng hợp ưu và nhược điểm các hướng tiếp cận}
+Bảng~\ref{tab:related-compare} tóm lược đặc trưng kỹ thuật, ưu điểm và hạn chế của các kiến trúc và phương pháp tiêu biểu được đối chiếu trong đề tài.
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\caption{So sánh ưu và nhược điểm của các kiến trúc phân đoạn và phương pháp thích ứng miền chính.}
+\label{tab:related-compare}
+\begin{tabularx}{\linewidth}{@{}l >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Phương pháp} & \textbf{Cơ chế cốt lõi} & \textbf{Ưu điểm chính} & \textbf{Hạn chế / cần kiểm chứng} \\
+\midrule
+U-Net~\cite{ronneberger2015unet} & Encoder--decoder đối xứng, kết nối tắt trực tiếp & Bảo toàn chi tiết biên tốt, cấu trúc gọn, dễ cài đặt & Vùng tiếp nhận toàn cục hạn chế; nhạy với thay đổi bối cảnh xa \\
+DeepLabV3+~\cite{chen2018deeplabv3p} & Tích chập giãn, ASPP đa tỉ lệ, giải mã nhẹ & Nắm bắt ngữ cảnh đa tỉ lệ tốt; linh hoạt với ResNet/MobileNetV2 & Tốn bộ nhớ/thời gian ở bản xương sống lớn; nhạy lệch phong cách ánh sáng \\
+SegFormer~\cite{xie2021segformer} & MiT phân cấp, tự chú ý rút gọn, Mix-FFN, đầu ra MLP & Không cần mã hóa vị trí cố định; ngữ cảnh toàn cục và tốc độ tốt & Bộ giải mã MLP ở $1/4$ độ phân giải có thể làm mềm biên mảnh \\
+FDA~\cite{yang2020fda} & Hoán đổi biên độ tần số thấp Fourier, giữ pha nguồn & Không cần mạng đối kháng, chi phí cực thấp, dễ tái lập & Có thể sinh tạo tác sáng; phụ thuộc tỉ lệ vùng tần số thay thế \\
+CBST~\cite{zou2018cbst} & Tự huấn luyện với ngưỡng tin cậy cân bằng theo lớp & Giảm thiên vị lớp chiếm diện tích lớn (đường, trời) & Nhạy nhiễu nhãn giả vòng đầu; bỏ tiên nghiệm không gian dễ giảm hiệu quả \\
+DAFormer~\cite{hoyer2022daformer} & Transformer phân cấp + EMA + lấy mẫu hiếm + điều chuẩn & Hiệu năng UDA rất cao trên nhiều cặp chuyển miền & Quy trình phức tạp, chi phí huấn luyện lớn; chỉ tham chiếu định tính \\
+\bottomrule
+\end{tabularx}
+\end{table}
 
 \section{Phương pháp}
-% [TODO B6.3, B6.4, B4.2]: Pipeline 8 bước (sơ đồ H1), lý thuyết 3 kiến trúc, FDA (beta=0.05, thay biên độ tần số thấp),
-% CBST (ngưỡng theo lớp, bỏ spatial prior, chỉ chạy 1 vòng self-training), EMA (0.999), augmentation mạnh, ablation 2x2 mở rộng.
-% Ghi trung thực thời điểm đặt tham số UDA (commit 62cd3ee, 17/12/2026) sau khi đã thấy kết quả E1 trên bdd_val (d0cad4f).
-% Công thức mIoU viết đúng theo giao thức lớp có GT > 0 (D12).
+\label{sec:method}
 
-\textit{[BỔ SUNG (B6.3, B6.4, B4.2): mô tả khớp mã nguồn \texttt{fda.py}, \texttt{pseudo\_label.py}, \texttt{configs/uda.yaml}, \texttt{robustness/corruptions.py}.]}
+\subsection{Quy trình thực nghiệm tổng thể}
+Hệ thống được tổ chức thành một quy trình tám bước khép kín, tách biệt rõ ràng giữa dữ liệu huấn luyện, tập theo dõi nội miền và tập kiểm thử cuối để ngăn ngừa rò rỉ thông tin (Hình~\ref{fig:pipeline}). Mọi kết quả đánh giá đều lưu ma trận nhầm lẫn từng ảnh ($N \times 19 \times 19$) cùng ma trận nhầm lẫn dải biên $4\,\text{px}$, cho phép tổng hợp bảng số, kiểm định thống kê và phân tích theo điều kiện ngoại tuyến mà không phải suy luận lại.
+
+\begin{figure}[htbp]
+\centering
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}[
+  node distance=0.45cm and 0.35cm,
+  box/.style={
+    draw=black,
+    line width=0.6pt,
+    rounded corners=1.5pt,
+    align=center,
+    text width=2.95cm,
+    minimum height=1.35cm,
+    font=\scriptsize,
+    fill=white
+  },
+  arr/.style={-{Latex[length=2mm,width=1.4mm]}, line width=0.6pt, draw=black}
+]
+  \node[box] (b1) {\textbf{1. Dữ liệu gốc}\\Cityscapes \& BDD100K\\(ngoài kho mã)};
+  \node[box, right=of b1] (b2) {\textbf{2. Tiền xử lý}\\Resize 1 lần, ánh xạ\\19 lớp \& loại ảnh lỗi};
+  \node[box, right=of b2] (b3) {\textbf{3. Tách tập chống rò rỉ}\\Theo thành phố (CS),\\khóa tập kiểm thử};
+  \node[box, right=of b3] (b4) {\textbf{4. Khảo sát \& thuộc tính}\\Phân bố lớp, chỉ báo\\độ sáng $L^*$ ($\tau_L=26$)};
+
+  \node[box, below=0.8cm of b4] (b5) {\textbf{5. Huấn luyện nền \& mở rộng}\\DeepLabV3+, U-Net,\\SegFormer; dò tốc độ học};
+  \node[box, left=of b5] (b6) {\textbf{6. Thích ứng miền (UDA)}\\FDA + tăng cường mạnh,\\CBST (1 vòng), đối chứng};
+  \node[box, left=of b6] (b7) {\textbf{7. Độ bền \& triển khai}\\6 họ nhiễu $\times$ 3 mức;\\PyTorch vs.\ ONNX RT};
+  \node[box, left=of b7] (b8) {\textbf{8. Tổng hợp \& kiểm định}\\Ma trận nhầm lẫn,\\Bootstrap ghép cặp, bảng};
+
+  \draw[arr] (b1) -- (b2);
+  \draw[arr] (b2) -- (b3);
+  \draw[arr] (b3) -- (b4);
+  \draw[arr] (b4) -- (b5);
+  \draw[arr] (b5) -- (b6);
+  \draw[arr] (b6) -- (b7);
+  \draw[arr] (b7) -- (b8);
+\end{tikzpicture}%
+}
+\caption{Sơ đồ tám bước của quy trình thực nghiệm khép kín từ dữ liệu thô tới bảng số liệu đã kiểm định thống kê.}
+\label{fig:pipeline}
+\end{figure}
+
+\subsection{Ba họ kiến trúc và cơ chế tính toán}
+Cả năm mô hình sử dụng trọng số bộ mã hóa khởi tạo từ ImageNet và đầu phân đoạn khởi tạo ngẫu nhiên để xuất bản đồ 19 lớp ngữ nghĩa:
+\begin{itemize}
+  \item \textbf{DeepLabV3+ (ResNet-50 và MobileNetV2):} Bộ mã hóa tích chập có bước xuất (\emph{output stride}) bằng $16$. Thay vì thu nhỏ thêm không gian, các tầng sâu áp dụng tích chập giãn với hệ số $r$ trên lưới điểm lấy mẫu cách quãng:
+  \begin{equation}
+    y[i] = \sum_{k} x[i + r \cdot k]\,w[k].
+  \end{equation}
+  Khối ASPP áp dụng song song phép tích chập $1 \times 1$, ba nhánh giãn ở các tỉ lệ khác nhau và nhánh gom cụm toàn cục, rồi nối kết với đặc trưng mức thấp độ phân giải $1/4$ trước khi nâng mẫu về kích thước đầu vào~\cite{chen2018deeplabv3p}.
+  \item \textbf{U-Net (ResNet-34):} Bộ mã hóa trích xuất kim tự tháp đặc trưng ở nhiều thang phân giải; bộ giải mã đối xứng tăng dần kích thước không gian và ghép kênh (\emph{concatenate}) trực tiếp với bản đồ đặc trưng tương ứng từ nhánh mã hóa qua kết nối tắt nhằm giữ vị trí biên sắc nét~\cite{ronneberger2015unet}.
+  \item \textbf{SegFormer (MiT-B0 và MiT-B1):} Bộ mã hóa phân cấp gồm bốn tầng với phép nhúng mảnh chồng lấp (\emph{overlapping patch embedding}). Trong mỗi tầng, cơ chế tự chú ý hiệu quả rút gọn chiều dài chuỗi khóa $K$ và giá trị $V$ từ $N = H_i W_i$ xuống $N / R^2$ bằng phép tích chập có bước $R$, đưa chi phí từ $O(N^2)$ về $O(N^2 / R^2)$:
+  \begin{equation}
+    \mathrm{Attention}(Q, K, V) = \mathrm{Softmax}\!\left(\frac{Q K^{\top}}{\sqrt{d_{\text{head}}}}\right) V.
+  \end{equation}
+  Khối Mix-FFN chèn một phép tích chập chiều sâu $3 \times 3$ giữa hai lớp tuyến tính (kèm kích hoạt GELU), cho phép học thông tin vị trí trực tiếp mà không phụ thuộc mã hóa vị trí nội suy~\cite{xie2021segformer}. Đầu ra của bốn tầng được chiếu về cùng số kênh, nâng mẫu lên $1/4$ độ phân giải, ghép kênh và dự đoán nhãn qua các lớp MLP.
+\end{itemize}
+
+\subsection{Tiền xử lý, ánh xạ nhãn và tăng cường dữ liệu}
+Mọi ảnh Cityscapes ($2048 \times 1024$) được thu nhỏ một lần về $1024 \times 512$ (tỉ lệ $0{,}5\times$), còn ảnh BDD100K ($1280 \times 720$) được thu nhỏ về $1024 \times 576$ (tỉ lệ $0{,}8\times$) để bảo toàn tỉ lệ khung $16{:}9$ và đảm bảo cả hai chiều chia hết cho $32$. Ảnh màu dùng phép nội suy vùng (\texttt{INTER\_AREA}), còn nhãn dùng láng giềng gần nhất (\texttt{INTER\_NEAREST}) nhằm không phát sinh giá trị lớp giả. Tập nhãn chuẩn hóa gồm $19$ lớp ($0$--$18$) và nhãn bỏ qua $255$; toàn bộ ảnh huấn luyện được chuẩn hóa theo trung bình và độ lệch chuẩn của ImageNet.
+
+Với mô hình nền, tăng cường mức nhẹ gồm: co giãn ngẫu nhiên trong đoạn $[0{,}5;\,2{,}0]$, cắt ngẫu nhiên $512 \times 512$ (đệm ảnh bằng $0$ sau chuẩn hóa và đệm nhãn bằng $255$), lật ngang xác suất $0{,}5$, và biến đổi màu nhẹ (độ sáng, tương phản, bão hòa $\pm 0{,}2$). Trong nhánh thích ứng miền kết hợp FDA, tập biến đổi mạnh tăng biên độ biến đổi màu lên $\pm 0{,}5$, gamma $[0{,}6;\,1{,}6]$ và bổ sung ngẫu nhiên làm mờ, nhiễu Gauss cùng hiệu ứng sương, mưa và thiếu sáng (mỗi hiệu ứng xác suất $0{,}2$). Riêng ở thí nghiệm mở rộng về hình học đầu vào trên SegFormer-B1, nhóm so sánh trực tiếp cắt giữ nguyên mật độ điểm ảnh ($768 \times 384$ và toàn khung $1024 \times 512$) với thu nhỏ toàn ảnh ($768 \times 384$, mật độ $0{,}75\times$) nhằm tách riêng vai trò của tỉ lệ khung, góc nhìn và mật độ điểm ảnh.
+
+\subsection{Hàm mất mát và tối ưu hóa}
+Toàn bộ mô hình nền được huấn luyện bằng cùng một nhánh tính mất mát \emph{Cross-Entropy} bỏ qua nhãn $255$, đặt trên bản đồ logit đã nâng mẫu song tuyến tính về đúng kích thước ảnh đầu vào (không dùng hàm tính mất mát mặc định khác nhau giữa các thư viện). Bộ tối ưu là AdamW~\cite{loshchilov2019adamw} (\emph{weight decay} $= 0{,}01$), kết hợp tăng tốc độ học tuyến tính trong giai đoạn khởi động rồi giảm theo lịch đa thức:
+\begin{equation}
+  \eta(t) = \eta_0 \left(1 - \frac{t - t_{\text{warm}}}{T - t_{\text{warm}}}\right)^{0{,}9}, \qquad t \ge t_{\text{warm}},
+\end{equation}
+cùng huấn luyện độ chính xác hỗn hợp FP16 và cắt chuẩn gradient ở mức $1{,}0$. Để ngăn thiên vị khi chọn mô hình, mọi thử nghiệm đều báo cáo trên \emph{điểm lưu cuối cùng} của lịch huấn luyện cố định thay vì chọn điểm cao nhất trên tập kiểm thử.
+
+Trong thí nghiệm mở rộng về hàm mất mát trên SegFormer-B1, mất mát được ghép giữa Cross-Entropy (hoặc biến thể khai thác mẫu khó trực tuyến OHEM~\cite{shrivastava2016ohem}, ngưỡng xác suất $0{,}7$, giữ tối thiểu $6{,}25\%$ điểm ảnh hợp lệ) với mất mát Dice mềm~\cite{milletari2016vnet} (hệ số làm mượt $1{,}0$, trọng số bằng nhau $1{,}0$ giữa hai thành phần) để tập trung gradient vào ranh giới mảnh và các lớp thiểu số.
+
+\subsection{Thích ứng miền không giám sát: FDA, CBST và thiết kế đối chứng}
+Hai chiến lược thích ứng miền được triển khai cho cặp mô hình đại diện (DeepLabV3+ ResNet-50 và SegFormer-B1), chỉ truy cập ảnh không nhãn từ tập huấn luyện BDD100K:
+
+\textbf{Chuyển đổi miền tần số (FDA)~\cite{yang2020fda}.} Với cặp ảnh nguồn $x_s$ và đích $x_t$ cùng kích thước sau khi cắt $512 \times 512$ chuẩn hóa về dải $[0, 1]$ (trước khi chuẩn hóa ImageNet), biến đổi Fourier hai chiều từng kênh màu cho biên độ dịch tâm $\mathcal{A}_s, \mathcal{A}_t$ và pha $\mathcal{P}_s$. Mặt nạ nhị phân $M_\beta$ bằng $1$ trong khối vuông trung tâm có nửa cạnh $b = \lfloor \beta \cdot \min(H, W) \rfloor$ (cạnh $2b$, giá trị $0$ bên ngoài). Biên độ sau hoán đổi được dịch ngược tâm và ghép với pha nguồn (giữ nguyên nhãn nguồn):
+\begin{equation}
+  x_{s \rightarrow t} = \mathrm{clip}_{[0,1]}\!\left(\operatorname{Re}\!\left[\mathcal{F}^{-1}\!\left(\bigl(M_\beta \odot \mathcal{A}_t + (1 - M_\beta) \odot \mathcal{A}_s\bigr)\,e^{j\mathcal{P}_s}\right)\right]\right).
+\end{equation}
+Trong cài đặt thực tế, FDA được áp dụng với xác suất $0{,}5$ và $\beta = 0{,}05$ (thay cho mức khởi điểm $0{,}01$ dự kiến ban đầu), kết hợp cùng tăng cường dữ liệu mạnh.
+
+\textbf{Tự huấn luyện cân bằng lớp (CBST)~\cite{zou2018cbst}.} Trong từng lô ảnh đích không nhãn (\texttt{tgt\_batch\_size} $= 8$), mô hình giáo viên cập nhật bằng trung bình trượt trọng số theo hàm mũ (\emph{EMA}, hệ số $\alpha_t = \min(1 - 1/(t+1),\, 0{,}999)$) sinh xác suất cực đại $p(u,v) = \max_c P(c \mid x_t)_{u,v}$ và nhãn dự đoán. Với mỗi lớp $c$ xuất hiện trong lô (giảm mẫu cách bước về tối đa $100.000$ điểm ảnh nếu vượt ngưỡng để tính phân vị), ngưỡng động $\tau_c$ được đặt theo phân vị $(1 - p_{\text{keep}})$ có giới hạn sàn và trần:
+\begin{equation}
+  \tau_c = \mathrm{clip}_{[\tau_{\min},\,\tau_{\max}]}\!\left(Q_{1 - p_{\text{keep}}}(P_c)\right),
+\end{equation}
+khởi tạo tại $0{,}60$ và làm mượt trung bình trượt hệ số $0{,}9$ từ lần xuất hiện thứ hai của lớp. Điểm ảnh có độ tin cậy $\ge \tau_c$ giữ nhãn giả $c$, ngược lại gán nhãn bỏ qua $255$. Hàm mất mát tinh chỉnh là $\mathcal{L} = \mathcal{L}_{\text{src}} + \lambda_{\text{tgt}}\mathcal{L}_{\text{tgt}}$ với $\lambda_{\text{tgt}} = 0{,}5$, tốc độ học bằng $0{,}2\times$ mức mô hình nền, $400$ vòng khởi động trên tổng ngân sách $8.000$ vòng lặp (theo dõi định kỳ trên \texttt{cs\_val\_tune} mỗi $2.000$ vòng).
+
+\textbf{Lưu ý trung thực về triển khai và giao thức:}
+\begin{itemize}
+  \item \emph{Thời điểm chốt siêu tham số:} cấu hình thực tế của nhánh thích ứng miền ($\beta = 0{,}05$; tỉ lệ giữ nhãn giả $0{,}5$; sàn ngưỡng $0{,}60$; trần $0{,}95$; $\lambda_{\text{tgt}} = 0{,}5$; tốc độ học $0{,}2\times$; khởi động $400$; EMA $0{,}999$) được ghi nhận vào kho mã ngày 17/12/2026 (\texttt{62cd3ee}) --- tức \emph{sau} khi nhóm đã quan sát kết quả zero-shot của các mô hình nền trên BDD100K (nền tảng \texttt{d0cad4f}), nhưng được cố định trước khi chạy và không tinh chỉnh lại theo kết quả thích ứng miền cuối cùng.
+  \item \emph{Rút gọn và mở rộng so với thiết kế gốc:} phiên bản tự huấn luyện trong đồ án \textbf{bỏ qua tiên nghiệm không gian} (\emph{spatial prior}) của bài báo CBST gốc và thực hiện \textbf{một giai đoạn tự huấn luyện trực tuyến với giáo viên EMA} (thay vì lặp nhiều vòng sinh nhãn giả ngoại tuyến trên toàn tập). Đồng thời, để tách riêng vai trò của từng thành phần, nhóm \emph{mở rộng ngoài kế hoạch ban đầu} thêm cơ chế EMA và ma trận bóc tách $2 \times 2$ (tách biệt biến thể chỉ thêm tăng cường mạnh, chỉ thêm FDA và kết hợp cả hai trên nền CBST), bên cạnh nhánh đối chứng ngân sách huấn luyện thêm $8.000$ vòng chỉ dùng dữ liệu nguồn.
+\end{itemize}
+
+\subsection{Đánh giá độ bền nhiễu nhân tạo}
+Để khảo sát độ bền trước nhiễu cảm biến và quang học trong điều kiện kiểm soát được nhãn thật, nhóm tự cài đặt tất định sáu họ nhiễu trên tập kiểm thử Cityscapes ở ba mức độ ($1, 3, 5$): nhiễu Gauss, mờ mất nét, mờ chuyển động, sương mù, mưa và thiếu sáng. Khác với kế hoạch phác thảo ban đầu (năm họ $\times$ năm mức), cấu hình này tách riêng mờ quang học và mờ chuyển động, đồng thời khởi tạo bộ sinh ngẫu nhiên từ mã băm \texttt{crc32} của bộ ba (tên ảnh, họ nhiễu, mức độ) để mọi mô hình đều được đánh giá trên đúng cùng tập ảnh nhiễu.
+
+Các chỉ số báo cáo gồm độ chính xác trung bình trên nhiễu ($\mathrm{mPC}$), độ bền tương đối ($\mathrm{rPC}$ tính theo $\mathrm{mPC}/\mathrm{mIoU}_{\text{sạch}} \times 100\%$) và \emph{sụt giảm tương đối} so với ảnh sạch. Do cách tạo nhiễu và danh mục phép biến đổi khác chuẩn ImageNet-C và Cityscapes-C~\cite{hendrycks2019corruptions,kamann2020benchmarking}, báo cáo \textbf{không sử dụng thuật ngữ mCE}. Hơn nữa, mọi mô hình thích ứng có dùng tăng cường thời tiết mạnh khi huấn luyện không được xem là độc lập với phép thử nhiễu này.
+
+\subsection{Chỉ số đánh giá và kiểm định thống kê}
+Đặt $M \in \mathbb{N}^{19 \times 19}$ là ma trận nhầm lẫn cộng dồn trên \emph{toàn bộ} tập đánh giá (hàng là nhãn thật, cột là nhãn dự đoán, đã loại điểm ảnh nhãn $255$). Với mỗi lớp $c$: $\mathrm{TP}_c = M_{c,c}$, $\mathrm{FP}_c = \sum_i M_{i,c} - M_{c,c}$ và $\mathrm{FN}_c = \sum_j M_{c,j} - M_{c,c}$. Gọi $\mathcal{C}_{+} = \{c \mid \sum_j M_{c,j} > 0\}$ là tập các lớp thực sự có mặt trong nhãn thật của tập con đang xét. Các chỉ số chính được tính như sau:
+\begin{align}
+  \mathrm{IoU}_c &= \frac{\mathrm{TP}_c}{\mathrm{TP}_c + \mathrm{FP}_c + \mathrm{FN}_c}, &
+  \mathrm{mIoU} &= \frac{1}{|\mathcal{C}_{+}|} \sum_{c \in \mathcal{C}_{+}} \mathrm{IoU}_c, \\
+  \mathrm{PixelAcc} &= \frac{\sum_c M_{c,c}}{\sum_{i,j} M_{i,j}}, &
+  \mathrm{MeanAcc} &= \frac{1}{|\mathcal{C}_{+}|} \sum_{c \in \mathcal{C}_{+}} \frac{\mathrm{TP}_c}{\mathrm{TP}_c + \mathrm{FN}_c}.
+\end{align}
+Việc cộng dồn ma trận nhầm lẫn trước khi chia và chỉ lấy trung bình trên $\mathcal{C}_{+}$ tránh hiện tượng sai lệch do lớp vắng mặt ở các nhóm ảnh nhỏ. Tỉ lệ thu hẹp khoảng cách tới trần Oracle (\emph{Gap closed}) trên cùng kiến trúc được xác định khi mẫu số dương và lớn hơn $0{,}01$:
+\begin{equation}
+  \mathrm{GapClosed}(\%) = \frac{\mathrm{mIoU}_{\text{DA}} - \mathrm{mIoU}_{\text{src}}}{\mathrm{mIoU}_{\text{oracle}} - \mathrm{mIoU}_{\text{src}}} \times 100.
+\end{equation}
+Phân tích vùng biên tính ma trận nhầm lẫn trên dải pixel cách ranh giới nhãn thật tối đa $4\,\text{px}$ (loại nhãn $255$), nhằm đo khả năng bám biên tương tự hướng tiếp cận của Boundary IoU~\cite{cheng2021boundary}. Cuối cùng, độ bất định và ý nghĩa thống kê giữa hai cấu hình trên cùng tập ảnh được ước lượng bằng \emph{bootstrap ghép cặp theo ảnh}~\cite{efron1993bootstrap} với $B = 1.000$ lần lấy mẫu có hoàn lại (hạt giống cố định $0$), lấy khoảng tin cậy $95\%$ theo phân vị $2{,}5\%$ và $97{,}5\%$; hai cấu hình được ghi nhận là \emph{chưa phân biệt được} nếu khoảng tin cậy của hiệu mIoU chứa $0$.
 
 \section{Thực nghiệm}
 % [TODO B7.7, B2.4, B5.2, B7.1, B8.15]:
