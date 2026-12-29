@@ -1,33 +1,31 @@
+% !TEX program = pdflatex
 % Khung báo cáo chuẩn 6 mục (B8.13, B8.1, B8.14, B8.20, B8.15, B8.6)
-% Khuyến nghị biên dịch bằng XeLaTeX để dùng đúng font Times New Roman của hệ thống.
-% Hỗ trợ fallback pdfLaTeX (newtxtext/mathptmx + T5) trên máy không có XeLaTeX.
+% Thuần pdfLaTeX: chạy đồng nhất trên cả Overleaf và VS Code (MiKTeX / TeX Live).
 \documentclass[12pt,a4paper]{article}
 
-\usepackage{iftex}
-\ifPDFTeX
-  \usepackage[utf8]{inputenc}
-  \usepackage[T5]{fontenc}
-  \usepackage[vietnamese]{babel}
-  \IfFileExists{newtxtext.sty}{\usepackage{newtxtext}\usepackage{newtxmath}}{\usepackage{mathptmx}}
-\else
-  \usepackage{fontspec}
-  \setmainfont{Times New Roman}
-  \usepackage{polyglossia}
-  \setdefaultlanguage{vietnamese}
-\fi
+\usepackage[utf8]{inputenc}
+\usepackage[T5]{fontenc}
+\usepackage[vietnamese]{babel}
+
+% Toán kiểu Times + chữ kiểu Times có đầy đủ dấu tiếng Việt T5
+\usepackage{amsmath,amssymb}
+\usepackage{mathptmx}
+\IfFileExists{tgtermes.sty}{\IfFileExists{t5qtm.fd}{\usepackage{tgtermes}}{}}{}
+\IfFileExists{tgcursor.sty}{\IfFileExists{t5qcr.fd}{\usepackage{tgcursor}}{}}{}
 
 \usepackage[a4paper,top=2.5cm,bottom=2.5cm,left=2.5cm,right=2.0cm]{geometry}
 \usepackage{setspace}
 \setstretch{1.2}
 \usepackage{graphicx}
+\graphicspath{{./}{figures/}{../results/figures/}{results/figures/}}
+\makeatletter\def\input@path{{./}{report/}}\makeatother
 \usepackage{booktabs}
 \usepackage{tabularx}
-\usepackage{amsmath,amssymb}
 \usepackage{float}
 \usepackage{caption}
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta,positioning,fit,backgrounds}
-\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=black]{hyperref}
+\usepackage[unicode,colorlinks=true,linkcolor=black,citecolor=black,urlcolor=black]{hyperref}
 
 \captionsetup{font=small,labelfont=bf}
 \setlength{\parskip}{4pt}
@@ -95,7 +93,7 @@ Hình~\ref{fig:e1-training-curves} trình bày hàm mất mát huấn luyện (8
 
 \begin{figure}[htbp]
 \centering
-\includegraphics[width=0.98\linewidth]{../results/figures/fig_e1_training_curves.pdf}
+\includegraphics[width=0.98\linewidth]{fig_e1_training_curves.pdf}
 \caption{Đường cong loss huấn luyện (800 điểm) và mIoU trên \texttt{cs\_val\_tune} (4 mốc) của ba kiến trúc chính trong giai đoạn nền tảng (nguồn: \texttt{results/logs\_e1/runs/*/log.csv} và \texttt{monitor.csv}).}
 \label{fig:e1-training-curves}
 \end{figure}
@@ -124,7 +122,7 @@ Hình~\ref{fig:e1-training-curves} trình bày hàm mất mát huấn luyện (8
 \textit{[BỔ SUNG (B8.3): trả lời trực tiếp từng câu hỏi RQ1--RQ6 khớp bảng truy vết ở Mục 5.]}
 
 \subsection{Hướng phát triển}
-\textit{[BỔ SUNG (B8.16): liên kết trực tiếp với các hạn chế — vòng self-training thứ hai và spatial prior cho CBST; bổ sung miền thời tiết xấu ACDC~\cite{sakaridis2021acdc}; huấn luyện ở độ phân giải và số vòng lặp cao hơn; tối ưu triển khai TensorRT FP16.]}
+\textit{[BỔ SUNG (B8.16): liên kết trực tiếp với các hạn chế --- vòng self-training thứ hai và spatial prior cho CBST; bổ sung miền thời tiết xấu ACDC~\cite{sakaridis2021acdc}; huấn luyện ở độ phân giải và số vòng lặp cao hơn; tối ưu triển khai TensorRT FP16.]}
 
 \bibliographystyle{plain}
 \bibliography{refs}
@@ -136,21 +134,21 @@ Hình~\ref{fig:e1-training-curves} trình bày hàm mất mát huấn luyện (8
 
 \begin{figure}[htbp]
 \centering
-\includegraphics[width=0.98\linewidth]{../results/figures/fig_h3_failure_cases.pdf}
+\includegraphics[width=0.98\linewidth]{fig_h3_failure_cases.pdf}
 \caption{Bốn ca lỗi nặng nhất của mô hình cơ sở trên BDD100K đối chiếu với mô hình Oracle.}
 \label{fig:h3}
 \end{figure}
 
 \begin{figure}[htbp]
 \centering
-\includegraphics[width=0.98\linewidth]{../results/figures/fig_h5_oracle_gain.pdf}
+\includegraphics[width=0.98\linewidth]{fig_h5_oracle_gain.pdf}
 \caption{Bốn ca mô hình Oracle cải thiện mạnh nhất đối chiếu với mô hình thích ứng miền.}
 \label{fig:h5}
 \end{figure}
 
 \begin{figure}[htbp]
 \centering
-\includegraphics[width=0.98\linewidth]{../results/figures/fig_h8_adaptation_compare.pdf}
+\includegraphics[width=0.98\linewidth]{fig_h8_adaptation_compare.pdf}
 \caption{So sánh định tính kết quả thích ứng miền giữa DeepLabV3+ (ResNet-50) và SegFormer-B1.}
 \label{fig:h8}
 \end{figure}
