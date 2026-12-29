@@ -2,7 +2,7 @@
 
 Đánh giá dịch chuyển miền (*domain shift*), độ bền vững trước nhiễu nhân tạo, thích nghi miền không giám sát (UDA) và hiệu năng suy luận cho bài toán phân đoạn ngữ nghĩa cảnh đường phố trên **Cityscapes** (`cs_val`) và **BDD100K** (`bdd_val`).
 
-- **Trạng thái:** Đã hoàn tất thực nghiệm E1 / E2 / E3 / E4 / E6 / E7 (mốc `freeze-v2`, đồng bộ `E2-unet_r34` vào `results/master.csv` với 159 lượt đánh giá / 468 dòng, `55 passed`).
+- **Trạng thái:** Đã hoàn tất thực nghiệm E1 / E2 / E3 / E4 / E6 / E7 (mốc `freeze-v2`, đồng bộ `E2-unet_r34` vào `results/master.csv` với 43 run / 159 lượt đánh giá / 468 dòng; `61 passed`).
 - **Tài liệu quyết định:** `docs/decisions.md` (giao thức đánh giá, các quyết định thực nghiệm và nhật ký thay đổi).
 
 ## Tóm tắt kết quả chính (`subset_key=all`)
@@ -42,7 +42,7 @@
 | `segformer_b1` | 43.89 / 22.78 | 25.60 / 39.06 | 50.74 / 19.71 | 52.35 |
 | `unet_r34` | 80.30 / 12.45 | 22.81 / 43.85 | 80.97 / 12.35 | 93.22 |
 
-> Ghi chú: Cả 5 đồ thị ONNX xuất FP32 với `opset 17`; `e6_benchmark.log` chạy với `CUDAExecutionProvider;CPUExecutionProvider` (không lưu số phiên bản `onnxruntime`).
+> Ghi chú: Cả 5 đồ thị ONNX xuất FP32 với `opset 17`; `e6_benchmark.log` chạy với `CUDAExecutionProvider;CPUExecutionProvider` (phiên bản ghi nhận tại `results/e6/env_info_e6_e7.json`: `onnx 1.23.2`, `onnxruntime 1.32.0`).
 
 ### E7 — Độ phân giải & hàm mất mát trên `segformer_b1` (`bdd_val`)
 

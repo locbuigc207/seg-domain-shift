@@ -1,0 +1,173 @@
+% Khung báo cáo chuẩn 6 mục (B8.13, B8.1, B8.14, B8.20, B8.15, B8.6)
+% Khuyến nghị biên dịch bằng XeLaTeX để dùng đúng font Times New Roman của hệ thống.
+% Hỗ trợ fallback pdfLaTeX (newtxtext/mathptmx + T5) trên máy không có XeLaTeX.
+\documentclass[12pt,a4paper]{article}
+
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[utf8]{inputenc}
+  \usepackage[T5]{fontenc}
+  \usepackage[vietnamese]{babel}
+  \IfFileExists{newtxtext.sty}{\usepackage{newtxtext}\usepackage{newtxmath}}{\usepackage{mathptmx}}
+\else
+  \usepackage{fontspec}
+  \setmainfont{Times New Roman}
+  \usepackage{polyglossia}
+  \setdefaultlanguage{vietnamese}
+\fi
+
+\usepackage[a4paper,top=2.5cm,bottom=2.5cm,left=2.5cm,right=2.0cm]{geometry}
+\usepackage{setspace}
+\setstretch{1.2}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{amsmath,amssymb}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit,backgrounds}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=black]{hyperref}
+
+\captionsetup{font=small,labelfont=bf}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{0pt}
+
+\begin{document}
+
+% ===== KHỐI TIÊU ĐỀ VÀ TÁC GIẢ (B8.14) =====
+\begin{center}
+  {\LARGE\bfseries Phân tích và giảm thiểu dịch chuyển miền trong phân đoạn ngữ nghĩa cảnh giao thông:\\Cityscapes $\rightarrow$ BDD100K\par}
+  \vspace{0.8em}
+  {\normalsize
+  \textbf{Thành viên thực hiện:}\\
+  Bùi Gia Lộc (MSSV: 20251085E) \quad--\quad Nguyễn Tuấn Kiệt (MSSV: 20225203)\\[0.4em]
+  \textbf{Giảng viên hướng dẫn:} Nguyễn Thành Hùng\\[0.3em]
+  \textbf{Ngày nộp:} 08/01/2027
+  \par}
+\end{center}
+\vspace{0.6em}
+
+% ===== TÓM TẮT (150-200 TỪ) & TỪ KHÓA (B8.1) =====
+\begin{abstract}
+Báo cáo nghiên cứu định lượng độ lớn, cơ chế lỗi và các giải pháp giảm thiểu dịch chuyển miền cho bài toán phân đoạn ngữ nghĩa cảnh giao thông đô thị 19 lớp từ Cityscapes sang BDD100K. Hệ thống so sánh có kiểm soát năm mô hình thuộc họ tích chập (DeepLabV3+ ResNet-50/MobileNetV2, U-Net ResNet-34) và Transformer phân cấp (SegFormer-B0/B1) trên dữ liệu đã chuẩn hóa độ phân giải và quy trình kiểm thử tự động (43 cấu hình, 159 lượt đánh giá, 468 dòng số liệu tổng hợp). Kết quả cho thấy dịch chuyển miền bất đối xứng mạnh: chuyển từ Cityscapes sang BDD100K suy giảm gấp 5,07--7,57 lần so với chiều ngược lại. Trước nhiễu mô phỏng sáu họ ở ba mức độ, SegFormer-B1 đạt mPC 0,4419 (rPC 62,71\%), vượt DeepLabV3+ ResNet-50 (0,3886; 54,92\%) và U-Net ResNet-34 (0,3806; 55,36\%). Thích ứng miền không giám sát giúp thu hẹp 73,81\% khoảng cách tới Oracle trên DeepLabV3+ ResNet-50 và 58,31\% trên SegFormer-B1. Ngoài ra, giữ mật độ điểm ảnh khi cắt ảnh kết hợp OHEM và Dice nâng mIoU miền đích không giám sát của SegFormer-B1 từ 0,4503 lên $0{,}4720 \pm 0{,}0042$ ($p < 0{,}001$).
+\end{abstract}
+
+\noindent\textbf{Từ khóa:} phân đoạn ngữ nghĩa, dịch chuyển miền, thích ứng miền không giám sát, Cityscapes, BDD100K, SegFormer, độ bền vững.
+
+% Mẫu đề không yêu cầu mục lục (B8.20). Chỉ bỏ comment dòng dưới nếu GVHD đồng ý:
+% \tableofcontents \clearpage
+
+\section{Giới thiệu}
+% [TODO B8.2, B8.13]: Bối cảnh xe tự hành; mục tiêu đề tài; mã đề 1.1 & 3.5;
+% giấy phép phi thương mại của Cityscapes và BDD100K; mIoU đo ở độ phân giải giảm nên không so trực tiếp với bài gốc;
+% điểm mới nằm ở thiết kế thí nghiệm có kiểm soát và phân tích; UDA không dùng nhãn đích; đóng góp chính.
+
+Các mô hình phân đoạn ngữ nghĩa huấn luyện trên Cityscapes~\cite{cordts2016cityscapes} suy giảm đáng kể khi đánh giá \emph{zero-shot} trên BDD100K~\cite{yu2020bdd100k}. Đề tài kết hợp hai hướng nội dung của môn học: mã đề \textbf{1.1} (so sánh DeepLabv3+~\cite{chen2018deeplabv3p}, U-Net~\cite{ronneberger2015unet}, SegFormer~\cite{xie2021segformer} về độ chính xác và tốc độ) và mã đề \textbf{3.5} (thích ứng miền không giám sát Cityscapes $\rightarrow$ BDD100K).
+
+\textit{[BỔ SUNG: viết đầy đủ 1,5--2 trang gồm Bối cảnh, Mục tiêu và RQ1--RQ6 (ánh xạ rõ RQ5 độ bền, RQ6 Pareto/ONNX), Đóng góp chính, Phạm vi và lưu ý giấy phép dữ liệu phi thương mại.]}
+
+\section{Các nghiên cứu liên quan}
+% [TODO B4.6, B4.7]: 1,5--2 trang. Trích dẫn đầy đủ từ refs.bib, gồm cả 4 mục trước đây chưa trích:
+% loshchilov2019adamw, kamann2020benchmarking, sakaridis2021acdc, hoyer2022daformer.
+% Kèm bảng so sánh ưu--nhược điểm giữa các họ FCN/DeepLabv3+/U-Net/SegFormer, FDA, CBST và DAFormer.
+
+\textit{[BỔ SUNG (B4.6, B4.7): hoàn thiện ghi chú 5 bài báo gốc (DeepLabv3+, U-Net, SegFormer, FDA, CBST) rồi tổng hợp Mục 2 dài 1,5--2 trang kèm bảng ưu--nhược điểm.]}
+
+\section{Phương pháp}
+% [TODO B6.3, B6.4, B4.2]: Pipeline 8 bước (sơ đồ H1), lý thuyết 3 kiến trúc, FDA (beta=0.05, thay biên độ tần số thấp),
+% CBST (ngưỡng theo lớp, bỏ spatial prior, chỉ chạy 1 vòng self-training), EMA (0.999), augmentation mạnh, ablation 2x2 mở rộng.
+% Ghi trung thực thời điểm đặt tham số UDA (commit 62cd3ee, 17/12/2026) sau khi đã thấy kết quả E1 trên bdd_val (d0cad4f).
+% Công thức mIoU viết đúng theo giao thức lớp có GT > 0 (D12).
+
+\textit{[BỔ SUNG (B6.3, B6.4, B4.2): mô tả khớp mã nguồn \texttt{fda.py}, \texttt{pseudo\_label.py}, \texttt{configs/uda.yaml}, \texttt{robustness/corruptions.py}.]}
+
+\section{Thực nghiệm}
+% [TODO B7.7, B2.4, B5.2, B7.1, B8.15]:
+% - Bảng B1 (so sánh kiến trúc), Bảng B2 (thiết lập huấn luyện), Bảng B3 (dữ liệu: cs_train_core 2.414, cs_val_tune 561, cs_val 500;
+%   bdd_train_core 6.499, bdd_val_tune 500, bdd_val 998; tỉ lệ khớp thuộc tính train 3.426/6.999 và val 0/998).
+% - Phần cứng, phiên bản thư viện (gồm onnx 1.23.2, onnxruntime 1.32.0 theo results/e6/env_info_e6_e7.json).
+% - Trình tự chọn hình học cho thí nghiệm mở rộng (B7.1): full 1024x512 đăng ký trước ngày 19/12, xác nhận bằng cs_val_tune ngày 20/12 (0,7036 so với 0,6828), không dùng bdd_val.
+% - Ghi chú nhiễu nhân tạo (B5.2): 6 họ x mức 1/3/5, gọi là "sụt giảm tương đối", không gọi mCE.
+
+\subsection{Đường cong huấn luyện giai đoạn nền tảng (B8.15)}
+Hình~\ref{fig:e1-training-curves} trình bày hàm mất mát huấn luyện (800 điểm đo mỗi mô hình) và mIoU trên tập theo dõi \texttt{cs\_val\_tune} tại bốn mốc (4.000, 8.000, 12.000 và 16.000 vòng lặp) cho ba kiến trúc chính. Trên \texttt{cs\_val\_tune}, DeepLabV3+ (ResNet-50) tăng đều qua cả bốn mốc ($0{,}591 \rightarrow 0{,}675 \rightarrow 0{,}681 \rightarrow 0{,}692$) và U-Net (ResNet-34) tăng đơn điệu ($0{,}570 \rightarrow 0{,}642 \rightarrow 0{,}653 \rightarrow 0{,}665$), trong khi SegFormer-B1 giảm từ $0{,}681$ xuống $0{,}662$ tại vòng lặp 12.000 rồi tăng lên $0{,}698$ tại vòng lặp 16.000.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.98\linewidth]{../results/figures/fig_e1_training_curves.pdf}
+\caption{Đường cong loss huấn luyện (800 điểm) và mIoU trên \texttt{cs\_val\_tune} (4 mốc) của ba kiến trúc chính trong giai đoạn nền tảng (nguồn: \texttt{results/logs\_e1/runs/*/log.csv} và \texttt{monitor.csv}).}
+\label{fig:e1-training-curves}
+\end{figure}
+
+\section{Kết quả và thảo luận}
+% [TODO B7.4, B7.5, B7.6, B8.6, B4.5]:
+% Nhúng các bảng đã sinh từ results/master.csv. Giảm mã nội bộ trong văn xuôi (B8.18).
+% Lập Bảng truy vết RQ1--RQ6 kèm mức bằng chứng & CI (B7.4); viết giải thích cơ chế thành giả thuyết nếu thiếu phép đo (B7.5).
+% Mục Hạn chế >= 8 ý có con số cụ thể (B7.6).
+
+\input{generated_tables/body_T1.tex}
+\input{generated_tables/body_T4.tex}
+\input{generated_tables/body_T5_key.tex}
+\input{generated_tables/body_T6_proxy.tex}
+\input{generated_tables/body_T8_e2_3models.tex}
+\input{generated_tables/body_T9_lat.tex}
+\input{generated_tables/body_T9_parity.tex}
+\input{generated_tables/body_T10_key.tex}
+\input{generated_tables/body_T12_clean.tex}
+\input{generated_tables/body_T11.tex}
+
+\textit{[BỔ SUNG (B7.4, B7.5, B7.6, B8.18): viết phân tích bằng tên dễ hiểu, cập nhật Gap closed của SegFormer-B1 với phương án kết hợp CBST và FDA thành \textbf{58,31\%} (theo \texttt{T4\_gap\_closed\_d16.csv}), bổ sung mục Hạn chế tối thiểu 8 ý có số.]}
+
+\section{Kết luận và Hướng phát triển}
+\subsection{Kết luận}
+\textit{[BỔ SUNG (B8.3): trả lời trực tiếp từng câu hỏi RQ1--RQ6 khớp bảng truy vết ở Mục 5.]}
+
+\subsection{Hướng phát triển}
+\textit{[BỔ SUNG (B8.16): liên kết trực tiếp với các hạn chế — vòng self-training thứ hai và spatial prior cho CBST; bổ sung miền thời tiết xấu ACDC~\cite{sakaridis2021acdc}; huấn luyện ở độ phân giải và số vòng lặp cao hơn; tối ưu triển khai TensorRT FP16.]}
+
+\bibliographystyle{plain}
+\bibliography{refs}
+
+\clearpage
+\appendix
+\section{Bảng ánh xạ mã thí nghiệm và phân tích định tính}
+\textit{[BỔ SUNG (B8.18): bảng ánh xạ mã nội bộ (E1--E7, R18--R19, T01--T09, D1--D28) sang tên mô tả trong báo cáo.]}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.98\linewidth]{../results/figures/fig_h3_failure_cases.pdf}
+\caption{Bốn ca lỗi nặng nhất của mô hình cơ sở trên BDD100K đối chiếu với mô hình Oracle.}
+\label{fig:h3}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.98\linewidth]{../results/figures/fig_h5_oracle_gain.pdf}
+\caption{Bốn ca mô hình Oracle cải thiện mạnh nhất đối chiếu với mô hình thích ứng miền.}
+\label{fig:h5}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.98\linewidth]{../results/figures/fig_h8_adaptation_compare.pdf}
+\caption{So sánh định tính kết quả thích ứng miền giữa DeepLabV3+ (ResNet-50) và SegFormer-B1.}
+\label{fig:h8}
+\end{figure}
+
+\section{Đóng góp của từng thành viên và tự đánh giá (B8.5, B8.17)}
+\begin{table}[htbp]
+\centering
+\small
+\caption{Bảng tổng hợp đóng góp cá nhân (khớp \texttt{CONTRIBUTIONS.md} và lịch sử git).}
+\begin{tabularx}{\linewidth}{@{}l l >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X c@{}}
+\toprule
+\textbf{Họ tên} & \textbf{MSSV} & \textbf{Vai trò \& phần việc chính} & \textbf{Bằng chứng (commit / file / mục)} & \textbf{Tỉ lệ (\%)} \\
+\midrule
+Bùi Gia Lộc & 20251085E & \textit{[Điền vai trò \& phần việc]} & \texttt{eb60994}..\texttt{9cb0d1e} & \textit{[--]} \\
+Nguyễn Tuấn Kiệt & 20225203 & \textit{[Điền vai trò \& phần việc]} & \textit{[Điền commit / mục báo cáo]} & \textit{[--]} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\end{document}

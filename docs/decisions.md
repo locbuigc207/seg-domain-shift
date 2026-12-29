@@ -64,11 +64,11 @@
 | 8 | API smp, transformers theo phiên bản | pytest + `python -m models.factory` | W1-07 | đạt trên CPU, trọng số ngẫu nhiên (torch 2.15.0, smp 0.6.0, transformers 5.27.1); chưa thử trên GPU |
 | 9 | Checkpoint nvidia/mit-b0, mit-b1; trọng số ImageNet | Smoke test có pretrained | W1-07 | chưa |
 | 10 | Lịch nghỉ Tết 2027 | Thông báo của trường | khi có | chưa |
-| 11 | Hạn nộp, số thành viên | Trả lời email giảng viên | W1-09 | chờ trả lời |
+| 11 | Hạn nộp, số thành viên | Thông tin nhóm chốt ngày 29/12/2026 | W1-09 | Đã chốt: hạn nộp **08/01/2027**; 2 thành viên: Bùi Gia Lộc (`20251085E`), Nguyễn Tuấn Kiệt (`20225203`); GVHD: Nguyễn Thành Hùng; tên nhóm lấy theo đề tài |
 | 12 | Trích dẫn Phụ lục A | Đối chiếu trang bài báo | W1-08 | dời sang Session 4 |
 | 13 | λ_ent của ADVENT | P2, không làm | — | không làm |
 | 14 | ONNX opset; onnxruntime-gpu khớp CUDA/cuDNN | Xuất và chạy thử khi đo E6 | E6 | chưa |
-| 15 | Quy cách in | Trả lời email | W1-09 | chờ trả lời |
+| 15 | Quy cách in | Xác nhận trực tiếp/email GVHD Nguyễn Thành Hùng | Trước 08/01/2027 | **chưa có văn bản xác nhận** (xem mục I / D.1) |
 
 ## C. Khác biệt giữa kế hoạch và thực tế (không sửa D1–D23)
 
@@ -81,9 +81,9 @@
 | Hạng mục | Giá trị |
 | --- | --- |
 | Ngày, tuần | 12/12/2026, trước W1 (W1 từ 14/12) |
-| Hạn nộp; lịch thuyết trình; chế độ lịch | chờ trả lời email |
+| Hạn nộp; lịch thuyết trình; chế độ lịch | Hạn nộp **08/01/2027**; lịch thuyết trình cần xác nhận với GVHD (xem mục I) |
 | Số thành viên, vai; cách chấm | chưa biết |
-| Kết hợp mã đề; quy cách in; GPU khoa | chờ trả lời email |
+| Kết hợp mã đề; quy cách in; GPU khoa | Xem cập nhật mới nhất ở mục I (D.1 ngày 29/12/2026) |
 | Cityscapes: đã duyệt / đã tải / thư mục | đã hoàn thành (ghi thêm ngày, thư mục) |
 | BDD100K | chưa có |
 | ACDC | không làm (P2) |
@@ -313,8 +313,42 @@
 - **Ảnh định tính (`H3/H5/H8/fig8`):** Xuất `fig_h3_failure_cases.{pdf,png}`, `fig_h5_oracle_gain.{pdf,png}`, `fig_h8_adaptation_compare.{pdf,png}` và `fig8_qualitative_overlays.{pdf,png}`; `results/tables/qualitative_verification.json` khớp `7/7` điểm mIoU (`L1 = 0.0000`) theo quy ước `gt_present`.
 - **Báo cáo & sửa mã hóa UTF-8:** Vá `analysis/make_h7_h9_extra.py` (xuất lại `fig7`, `fig9`), khôi phục UTF-8 `D26/D27`, tách sạch baseline `B0`/`B1` trong `T12_e7_r18_r19_summary.md`, biên dịch `report/main.pdf` (`14` trang, `latexmk` exit `0`).
 
-### freeze-v2 (2026-12-24) ? ??ng b? E2-unet_r34
-- Ch?y l?i `results/aggregate.py` ?? n?p ?? 18 l??t ??nh gi? th? `E2-unet_r34` (`6` lo?i nhi?u ? `s1/s3/s5`, ch?y tr?n Colab) v?o `results/master.csv` (`159` l??t ??nh gi? -> `468` d?ng; t?ng `108` d?ng E2, kh?p `36` d?ng/m? h?nh v?i `deeplabv3p_r50` v? `segformer_b1`).
-- C?p nh?t `configs/corruptions.yaml` th?m `unet_r34` k?m ch? th?ch m? r?ng sau ti?n ??ng k? D23.
-- Gi? nguy?n to?n b? s? li?u `E1/E3/E4/E6/E7` t? m?c `freeze-v1` (`34f4565`); `E2-unet_r34` kh?p `T8_e2_3models_summary.csv` (`mPC = 0.3806`, `rPC = 55.36%`, clean `0.6875`). B? ki?m th? ??t `55 passed`.
+### freeze-v2 (2026-12-24) — Đồng bộ E2-unet_r34
+- Chạy lại `results/aggregate.py` để nạp đủ 18 lượt đánh giá thô `E2-unet_r34` (`6` loại nhiễu × `s1/s3/s5`, chạy trên Colab) vào `results/master.csv` (`159` lượt đánh giá -> `468` dòng; tổng `108` dòng E2, khớp `36` dòng/mô hình với `deeplabv3p_r50` và `segformer_b1`).
+- Cập nhật `configs/corruptions.yaml` thêm `unet_r34` kèm chú thích mở rộng sau tiền đăng ký D23.
+- Giữ nguyên toàn bộ số liệu `E1/E3/E4/E6/E7` từ mốc `freeze-v1` (`34f4565`); `E2-unet_r34` khớp `T8_e2_3models_summary.csv` (`mPC = 0.3806`, `rPC = 55.36%`, clean `0.6875`). Bộ kiểm thử đạt `55 passed`.
 
+## I. Chốt thông tin nhóm, trạng thái nộp và tổng hợp lệch giao thức (29/12/2026)
+
+### D.1 Thông tin nhóm và trạng thái xác nhận với giảng viên
+
+| Hạng mục | Giá trị |
+| --- | --- |
+| Ngày cập nhật | 29/12/2026 |
+| Tên nhóm | Lấy theo tên đề tài (*không đặt tên nhóm riêng*): **Phân tích và giảm thiểu dịch chuyển miền trong phân đoạn ngữ nghĩa cảnh giao thông: Cityscapes → BDD100K** (`seg-domain-shift`) |
+| Mã đề tài dự kiến | Gộp mã đề **1.1** (so sánh DeepLabv3+, U-Net, SegFormer về độ chính xác và tốc độ) và **3.5** (thích ứng miền Cityscapes → BDD100K) — **cần xác nhận bằng văn bản của GVHD (B8.19)** |
+| Thành viên 1 | **Bùi Gia Lộc** — MSSV: **`20251085E`** |
+| Thành viên 2 | **Nguyễn Tuấn Kiệt** — MSSV: **`20225203`** |
+| Giảng viên hướng dẫn | **Nguyễn Thành Hùng** |
+| Hạn nộp | **08/01/2027** |
+| Dùng mirror BDD100K | Theo ghi nhận ngày 13/12/2026 (mục E/D.1), giảng viên đã đồng ý qua email ngày 12/12/2026; cần lưu bản chụp email minh chứng cùng hồ sơ nộp |
+| Quy cách in bản cứng | **Cần xác nhận với GVHD** (chưa có văn bản trong repo) |
+| Cách nộp video / slide / link repo | **Cần xác nhận với GVHD** (chưa có văn bản trong repo) |
+| Lịch thuyết trình | **Cần xác nhận với GVHD** |
+| Mốc số liệu hiện hành | `freeze-v2` (`9cb0d1e`), `results/master.csv`: `43` run duy nhất, `159` lượt đánh giá, `468` dòng |
+
+> **Ghi chú:** Mục này thay thế các dòng thông tin chung còn trống ở mục D và E. Các quyết định lịch sử `D1–D23` (mục A) và lịch sử git được giữ nguyên tuyệt đối để bảo toàn dấu vết nghiên cứu.
+
+### D.5 Tổng hợp các điểm lệch so với kế hoạch gốc (B4.1)
+
+| Mục | Ngày / Commit | Nội dung lệch so với kế hoạch gốc | Lý do | Bảng / hình / mục báo cáo bị ảnh hưởng |
+| --- | --- | --- | --- | --- |
+| **(a)** | 17/12/2026 (`62cd3ee`) | Tham số UDA trong `configs/uda.yaml` được commit **sau** khi đã có kết quả E1 trên `bdd_val` (`d0cad4f`), và khác giá trị `[KHỞI ĐIỂM]` mục 6.6: FDA `beta = 0.05` (kế hoạch `0.01`); CBST `keep_ratio = 0.5` (kế hoạch `p_1 = 0.2`), `min_conf = 0.60` (kế hoạch `0.5`); `lambda_tgt = 0.5` (kế hoạch `1.0`); `lr_scale_from_e1 = 0.2×` (kế hoạch `0.5×`); `warmup = 400` (kế hoạch `100`); bổ sung **EMA (`decay = 0.999`)**. Không chỉnh theo kết quả E4 sau khi commit `62cd3ee`. | Thiết lập lại cho fine-tune ổn định hơn trên 8.000 iter trước khi chạy E4 | `T4`, `T5`, `fig_h8`, `fig8`, Mục 3, Mục 5, Hạn chế (B4.2) |
+| **(b)** | 24/12/2026 (`9cb0d1e`) | `configs/corruptions.yaml` bổ sung `unet_r34` vào danh sách `models` sau khi đóng băng tiền đăng ký D23 (`freeze-v2`). | Hoàn thiện so sánh độ bền nhiễu đủ 3 kiến trúc chính (`segformer_b1`, `deeplabv3p_r50`, `unet_r34`) trên Colab | `T8_e2_3models`, `fig6_e2_corruptions_3models`, Mục 5 |
+| **(c)** | 17–18/12/2026 (`62cd3ee`, `32a46e3`) | Thí nghiệm nhiễu nhân tạo đánh mã **E2** thay vì **E5**, chạy **6 họ × mức `[1, 3, 5]`** (`gaussian_noise`, `defocus_blur`, `motion_blur`, `fog`, `rain`, `low_light`) thay vì 5 họ × 5 mức ở bảng 6.7 (`Gaussian blur` tách thành `defocus_blur` + `motion_blur`; công thức/tham số `gaussian_noise`, `fog`, `rain`, `low_light` khác bảng 6.7). | Giảm chi phí suy luận trên `cs_val` đồng thời bao quát thêm mờ chuyển động và quang học | `T8`, `fig6`, bảng ánh xạ RQ3/RQ5, Mục 3, 4, 5 |
+| **(d)** | 19/12/2026 (`9dba6b7`, `118f39d`) | E4 bổ sung hai cấu hình ablation `cbst_saug` và `cbst_fda` (ma trận `2×2`), ngoài kế hoạch gốc mục 6.6 (`ctrl`, `cbst`, `p1`). | Tách riêng đóng góp của augmentation mạnh và FDA khi kết hợp CBST | `T4`, `T5`, Mục 3, Mục 5 |
+| **(e)** | 17–19/12/2026 | Tên run E4 dùng hậu tố `ctrl` / `cbst` / `cbst_saug` / `cbst_fda` / `p1` thay cho mã kế hoạch `R08–R13`. | Quy ước đặt tên tự mô tả trong `configs/exp/` | `master.csv`, `T4`, `T5`, bảng ánh xạ mã ở Phụ lục |
+| **(f)** | 13/12/2026 (`c1fc8c2`, `9bbd2ba`) | `bdd_val` còn **998 ảnh** hợp lệ (thay vì 1.000) và `bdd_train` còn **6.999 ảnh** (thay vì 7.000) sau khi loại 3 ảnh dọc không xác nhận được chiều xoay; `bdd_attr_val.csv` khớp `0/998`, `bdd_attr_train.csv` khớp `3.426/6.999 (48,95%)` → dùng proxy độ sáng `L*` (`tau_L = 26,0`). | Đảm bảo ảnh khớp mask pixel và giữ thống kê trung thực trên metadata thật | Toàn bộ bảng `bdd_val`, `T6`, `fig4`, Mục 4, Hạn chế |
+| **(g)** | 12–13/12/2026 (`eb60994`) | Dữ liệu BDD100K tải qua mirror Hugging Face (`dronefreak/BDD100K-Semantic-Segmentation`, rev `233ec2560094bc5fa8f3b52c05becee98a1cbbd0`) và JSON thuộc tính từ Kaggle. | Trang chính thức BDD100K trả HTTP 403 | Toàn bộ run BDD100K, `README.md`, D.4, Mục 4 |
+| **(h)** | 19/12/2026 (`9c2ebad`) | E6 đo với **`warmup=30`, `iters=200`, `1` lượt**, **chưa có FLOPs**, chưa ghi `run_idx`/driver/CUDA/ORT FP16 vào `latency.csv` so với D18/mục 6.8. Phiên bản thật **`onnx 1.23.2`, `onnxruntime 1.32.0`** nằm tại `results/e6/env_info_e6_e7.json`. *(Ghi ngoại lệ nếu không chạy lại B5.3.)* | Tận dụng gói benchmark E6 đã chạy cùng phiên E7 trên Kaggle `Tesla T4` | `T9_e6_latency`, `fig7` Pareto, `README.md`, Hạn chế |
+| **(i)** | 16–20/12/2026 (`33c25fc`, `cf2aaa3`, `8ee1257`) | Mở rộng thực nghiệm **E7** (`R18a/b/c`, `R19-base`, `R19a/b` đa seed trên `segformer_b1`) để khảo sát ma trận hình học `2×2` và `ce_dice`/`ohem_ce_dice`. Ghi chú F.5 về `aug` lệch D5 (dòng 178) đã được xử lý trong `train.py` commit `33c25fc` (`aug đúng D5`). | Phân tích tác động của giữ mật độ điểm ảnh khi crop và hàm mất mát biên/mẫu khó | `T10`, `T12`, Mục 5, Kết luận |
