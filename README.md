@@ -2,6 +2,9 @@
 
 Đánh giá dịch chuyển miền (*domain shift*), độ bền vững trước nhiễu nhân tạo, thích nghi miền không giám sát (UDA) và hiệu năng suy luận cho bài toán phân đoạn ngữ nghĩa cảnh đường phố trên **Cityscapes** (`cs_val`) và **BDD100K** (`bdd_val`).
 
+- **Đề tài:** Phân tích và giảm thiểu dịch chuyển miền trong phân đoạn ngữ nghĩa cảnh giao thông: Cityscapes → BDD100K (học phần ME5533, dự kiến gộp mã đề 1.1 và 3.5, chờ GVHD xác nhận bằng văn bản).
+- **Nhóm:** Bùi Gia Lộc (`20251085E`), Nguyễn Tuấn Kiệt (`20225203`). **GVHD:** Nguyễn Thành Hùng. **Hạn nộp:** 08/01/2027.
+- **Báo cáo:** `report/main.pdf` (18 trang kể cả bìa).
 - **Trạng thái:** Đã hoàn tất thực nghiệm E1 / E2 / E3 / E4 / E6 / E7 (mốc `freeze-v2`, đồng bộ `E2-unet_r34` vào `results/master.csv` với 43 run / 159 lượt đánh giá / 468 dòng; `61 passed`).
 - **Tài liệu quyết định:** `docs/decisions.md` (giao thức đánh giá, các quyết định thực nghiệm và nhật ký thay đổi).
 
@@ -19,10 +22,12 @@
 
 ### E4 — Thích nghi miền `CS -> BDD` (`mIoU`, `bdd_val`)
 
-| Mô hình | `ctrl` | `cbst` | `cbst_saug` | `cbst_fda` | `p1` | Gap closed `p1` (%) |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| `deeplabv3p_r50` | 0.4096 | 0.4256 | 0.4965 | 0.5025 | 0.5158 | 73.81% |
-| `segformer_b1` | 0.4468 | 0.4995 | 0.5150 | 0.5202 | 0.5174 | 55.97% |
+| Mô hình | `ctrl` | `cbst` | `cbst_saug` | `cbst_fda` | `p1` | Gap closed `cbst_fda` (%) | Gap closed `p1` (%) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| `deeplabv3p_r50` | 0.4096 | 0.4256 | 0.4965 | 0.5025 | 0.5158 | 64.59% | 73.81% |
+| `segformer_b1` | 0.4468 | 0.4995 | 0.5150 | 0.5202 | 0.5174 | 58.31% | 55.97% |
+
+> Với `segformer_b1`, `cbst_fda` cao hơn nhẹ so với `p1`; với `deeplabv3p_r50`, `p1` cao nhất.
 
 ### E2 — Độ bền vững nhiễu nhân tạo (`cs_val`, 6 nhiễu × s1/s3/s5)
 
@@ -31,6 +36,8 @@
 | `segformer_b1` | 0.7047 | 0.4419 | 62.71% |
 | `deeplabv3p_r50` | 0.7076 | 0.3886 | 54.92% |
 | `unet_r34` | 0.6875 | 0.3806 | 55.36% |
+
+> `rPC` của `unet_r34` tính từ số làm tròn là 55.36%; tính từ giá trị gốc là 55.37%.
 
 ### E6 — Độ trễ suy luận (`512×1024`, Tesla T4, PyTorch `2.11.0+cu130`, `warmup=30`, `iters=200`)
 
@@ -42,27 +49,27 @@
 | `segformer_b1` | 43.89 / 22.78 | 25.60 / 39.06 | 50.74 / 19.71 | 52.35 |
 | `unet_r34` | 80.30 / 12.45 | 22.81 / 43.85 | 80.97 / 12.35 | 93.22 |
 
-> Ghi chú: Cả 5 đồ thị ONNX xuất FP32 với `opset 17`; `e6_benchmark.log` chạy với `CUDAExecutionProvider;CPUExecutionProvider` (phiên bản ghi nhận tại `results/e6/env_info_e6_e7.json`: `onnx 1.23.2`, `onnxruntime 1.32.0`).
+> Ghi chú: Cả 5 đồ thị ONNX xuất FP32 với `opset 17`; `e6_benchmark.log` chạy với `CUDAExecutionProvider;CPUExecutionProvider` (phiên bản ghi nhận tại `results/e6/env_info_e6_e7.json`: `onnx 1.23.2`, `onnxruntime 1.32.0`). Chưa đo FLOPs.
 
 ### E7 — Độ phân giải & hàm mất mát trên `segformer_b1` (`bdd_val`)
 
 - `R18a` (`768×384` crop): `0.4610` (`+0.0107` vs `E1`, `p = 0.0060`)
 - `R18b` (`resize768×384`): `0.4322` (`-0.0182` vs `E1`, `p = 0.0000`)
 - `R18c` (`full1024×512`): `0.4633` (`+0.0130` vs `E1`, `p = 0.0000`)
-- `R19a` (`full1024×512`, `ce_dice`, `n=3`): `0.4698 ± 0.0091` (`+0.0195` vs `E1`, `16.2%` gap)
+- `R19a` (`full1024×512`, `ce_dice`, `n=3`): `0.4698 ± 0.0091` (`+0.0195` vs `E1`, `16.2%` gap, `p = 0.0000` vs `E1`)
 - `R19b` (`full1024×512`, `ohem_ce_dice`, `n=3`): `0.4720 ± 0.0042` (`+0.0216` vs `E1`, `18.0%` gap; `p = 0.0160` vs `R18c`, `p = 0.2840` vs `R19a`)
 
 ## Cài đặt & Kiểm thử (Windows PowerShell)
 
 ```powershell
 python -m venv .venv
-.\.venv\Scripts\python.exe -m pip install torch torchvision segmentation-models-pytorch transformers numpy pyyaml pytest
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
 .\.venv\Scripts\python.exe -m pytest -q
 ```
 
 ## Chạy thực nghiệm & Báo cáo
 
 - Huấn luyện / suy luận GPU: `notebooks/colab_run.ipynb` (Colab T4 và Kaggle T4; lưu ý chênh lệch phiên bản PyTorch giữa Colab `2.14.1+cu130` và benchmark `latency.csv` dùng `2.11.0+cu130`).
-- Tổng hợp dữ liệu: `.\.venv\Scripts\python.exe results/aggregate.py` -> `results/master.csv`.
+- Tổng hợp số liệu: `results/aggregate.py` và các script trong `analysis/` cần đầy đủ kết quả thô trong `results/raw/` (gồm `per_image_confusion.npz`), phần này không nằm trọn trong repo. **Không chạy trên bản clone mới**: `aggregate.py` sẽ ghi đè `results/master.csv` bằng bản thiếu dữ liệu.
 - Dữ liệu: Không đưa dữ liệu vào repo. Các script trong `data/*.py` dùng mặc định Windows `D:\datasets\...` và có thể ghi đè qua cờ CLI (`--proc-dir`, `--cs-root`, `--bdd-root`, ...); `evaluate.py` tự dò `/content/data_proc`, `D:\datasets\data_proc` và `data_proc`.
-- Báo cáo LaTeX: mã nguồn tại `report/` (`main.tex`, `refs.bib`, `generated_tables/`). Các bảng chính gồm `body_T1.tex`, `body_T4.tex`, `body_T5_key.tex`, `body_T6_proxy.tex`, `body_T8_e2_3models.tex`, `body_T9_lat.tex`, `body_T10_key.tex`, `body_T12_clean.tex`.
+- Báo cáo LaTeX: bản chính thức `report/main_v2_khung.tex` → `report/main.pdf` (pdfLaTeX); `report/main.tex` là bản v1 cũ, giữ để đối chiếu. Bảng sinh tự động nằm ở `report/generated_tables/`.

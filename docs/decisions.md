@@ -117,7 +117,7 @@
 | smp / transformers / albumentations | 0.6.0 / 5.24.1 / 2.0.8 |
 | opencv / numpy / fvcore | 5.1.0.95 / 2.4.6 / 0.1.5.post20221221 |
 | onnx / onnxruntime-gpu | 1.23.2 / 1.32.0 |
-| Python trên Colab | chưa ghi |
+| Python trên Colab | `3.13.18` (xem mục G, D.3) |
 
 ### D.4 Dữ liệu thực tế
 
@@ -197,6 +197,8 @@
 
 ### D.3 Ghi chú môi trường bổ sung
 * Colab runtime: `Python 3.13.18`, `torch 2.14.1+cu130`, `torchvision 0.29.1+cu130`, `segmentation-models-pytorch 0.6.0`, `transformers 5.24.1`, `numpy 2.4.6`, GPU `Tesla T4` (`39fcd05`).
+* Kaggle runtime chạy `E6/E7` (`results/e6/env_info_e6_e7.json`, `repo_head 9c2ebad`): `Python 3.13.16`, `torch 2.11.0+cu130`, `transformers 5.20.2`, `segmentation-models-pytorch 0.6.0`, `opencv 4.14.0`, `onnx 1.23.2`, `onnxruntime 1.32.0`, `2× Tesla T4`.
+* `albumentations==2.0.8` có trong `requirements-env-lock.txt`; trong mã nguồn chỉ xuất hiện ở danh sách ghi phiên bản của `evaluate.py`, không dùng khi huấn luyện.
 
 ## H. Session 4 - chốt Sweep LR W3-01, E1 chính thức và cấu hình E2/E3/E4 (16–17/12/2026)
 
@@ -309,14 +311,14 @@
 
 ### D28 — Bổ sung Colab `E2-unet_r34` & ảnh định tính `H3/H5/H8/fig8` + biên dịch báo cáo (2026-12-21)
 - **Nguồn:** Phiên Colab (`1×T4`, `torch 2.14.1+cu130`, `segmentation_models_pytorch 0.6.0`), bundle `colab_fig8_e2_unet_bundle.zip` (`65` tệp, `16.43 MB`); giữ nguyên `git tag freeze-v1` ở `34f4565`.
-- **E2 đủ 3 mô hình (`54/54` `summary.json`, `cs_val`, `500` ảnh):** Kiểm chứng sạch `E1-unet_r34-cs-src-s42` đạt `0.6875` (`diff = -0.0000` so với Kaggle). Tổng hợp `results/tables/T8_e2_3models_summary.{csv,md}` và `results/figures/fig6_e2_corruptions_3models.{pdf,png}`: `segformer_b1` đạt `mPC = 0.4419` (`rPC = 62.71%`), `deeplabv3p_r50` đạt `0.3886` (`54.92%`), `unet_r34` đạt `0.3806` (`55.36%`; dẫn đầu `defocus_blur` TB `0.4440`, `motion_blur` TB `0.4926`, `gaussian_noise s1 = 0.3377`, yếu nhất ở `fog` TB `0.4294`).
+- **E2 đủ 3 mô hình (`54/54` `summary.json`, `cs_val`, `500` ảnh):** Kiểm chứng sạch `E1-unet_r34-cs-src-s42` đạt `0.6875` (`diff = -0.0000` so với Kaggle). Tổng hợp `results/tables/T8_e2_3models_summary.{csv,md}` và `results/figures/fig6_e2_corruptions_3models.{pdf,png}`: `segformer_b1` đạt `mPC = 0.4419` (`rPC = 62.71%`), `deeplabv3p_r50` đạt `0.3886` (`54.92%`), `unet_r34` đạt `0.3806` (`55.36%` theo số làm tròn, `55.37%` theo giá trị gốc; dẫn đầu `defocus_blur` TB `0.4440`, `motion_blur` TB `0.4926`, `gaussian_noise s1 = 0.3377`, yếu nhất ở `fog` TB `0.4294`).
 - **Ảnh định tính (`H3/H5/H8/fig8`):** Xuất `fig_h3_failure_cases.{pdf,png}`, `fig_h5_oracle_gain.{pdf,png}`, `fig_h8_adaptation_compare.{pdf,png}` và `fig8_qualitative_overlays.{pdf,png}`; `results/tables/qualitative_verification.json` khớp `7/7` điểm mIoU (`L1 = 0.0000`) theo quy ước `gt_present`.
 - **Báo cáo & sửa mã hóa UTF-8:** Vá `analysis/make_h7_h9_extra.py` (xuất lại `fig7`, `fig9`), khôi phục UTF-8 `D26/D27`, tách sạch baseline `B0`/`B1` trong `T12_e7_r18_r19_summary.md`, biên dịch `report/main.pdf` (`14` trang, `latexmk` exit `0`).
 
 ### freeze-v2 (2026-12-24) — Đồng bộ E2-unet_r34
 - Chạy lại `results/aggregate.py` để nạp đủ 18 lượt đánh giá thô `E2-unet_r34` (`6` loại nhiễu × `s1/s3/s5`, chạy trên Colab) vào `results/master.csv` (`159` lượt đánh giá -> `468` dòng; tổng `108` dòng E2, khớp `36` dòng/mô hình với `deeplabv3p_r50` và `segformer_b1`).
 - Cập nhật `configs/corruptions.yaml` thêm `unet_r34` kèm chú thích mở rộng sau tiền đăng ký D23.
-- Giữ nguyên toàn bộ số liệu `E1/E3/E4/E6/E7` từ mốc `freeze-v1` (`34f4565`); `E2-unet_r34` khớp `T8_e2_3models_summary.csv` (`mPC = 0.3806`, `rPC = 55.36%`, clean `0.6875`). Bộ kiểm thử đạt `55 passed`.
+- Giữ nguyên toàn bộ số liệu `E1/E3/E4/E6/E7` từ mốc `freeze-v1` (`34f4565`); `E2-unet_r34` khớp `T8_e2_3models_summary.csv` (`mPC = 0.3806`, `rPC = 55.36%` (giá trị gốc `55.37%`), clean `0.6875`). Bộ kiểm thử đạt `55 passed`.
 
 ## I. Chốt thông tin nhóm, trạng thái nộp và tổng hợp lệch giao thức (29/12/2026)
 
@@ -324,7 +326,8 @@
 
 | Hạng mục | Giá trị |
 | --- | --- |
-| Ngày cập nhật | 29/12/2026 |
+| Ngày cập nhật | 31/12/2026 |
+| Học phần | **ME5533** |
 | Tên nhóm | Lấy theo tên đề tài (*không đặt tên nhóm riêng*): **Phân tích và giảm thiểu dịch chuyển miền trong phân đoạn ngữ nghĩa cảnh giao thông: Cityscapes → BDD100K** (`seg-domain-shift`) |
 | Mã đề tài dự kiến | Gộp mã đề **1.1** (so sánh DeepLabv3+, U-Net, SegFormer về độ chính xác và tốc độ) và **3.5** (thích ứng miền Cityscapes → BDD100K) — **cần xác nhận bằng văn bản của GVHD (B8.19)** |
 | Thành viên 1 | **Bùi Gia Lộc** — MSSV: **`20251085E`** |
@@ -336,6 +339,7 @@
 | Cách nộp video / slide / link repo | **Cần xác nhận với GVHD** (chưa có văn bản trong repo) |
 | Lịch thuyết trình | **Cần xác nhận với GVHD** |
 | Mốc số liệu hiện hành | `freeze-v2` (`9cb0d1e`), `results/master.csv`: `43` run duy nhất, `159` lượt đánh giá, `468` dòng |
+| Báo cáo hiện hành | `report/main.pdf` (`18` trang kể cả bìa, từ `report/main_v2_khung.tex`, `report-v3` = `adf2842`) |
 
 > **Ghi chú:** Mục này thay thế các dòng thông tin chung còn trống ở mục D và E. Các quyết định lịch sử `D1–D23` (mục A) và lịch sử git được giữ nguyên tuyệt đối để bảo toàn dấu vết nghiên cứu.
 
@@ -350,5 +354,6 @@
 | **(e)** | 17–19/12/2026 | Tên run E4 dùng hậu tố `ctrl` / `cbst` / `cbst_saug` / `cbst_fda` / `p1` thay cho mã kế hoạch `R08–R13`. | Quy ước đặt tên tự mô tả trong `configs/exp/` | `master.csv`, `T4`, `T5`, bảng ánh xạ mã ở Phụ lục |
 | **(f)** | 13/12/2026 (`c1fc8c2`, `9bbd2ba`), chốt B2.3 29/12/2026 | `bdd_val` còn **998 ảnh** hợp lệ (thay vì 1.000) và `bdd_train` còn **6.999 ảnh** (thay vì 7.000) sau khi loại 3 ảnh dọc không xác nhận được chiều xoay. `D:\datasets\bdd100k\attributes.csv` có đủ `79.863` dòng (`train=69.863`, `val=10.000`): sau khi bỏ đuôi `.jpg`, `bdd_attr_train.csv` khớp `3.426/6.999 (48,95%)`, xác nhận `data/attributes.py` đúng; riêng `bdd_attr_val.csv` khớp **`0/998`** mã ảnh đầy đủ (chỉ trùng tiền tố 8 ký tự khác frame ở `298/708` tiền tố = `42,09%`, tương ứng `342/998` ảnh = `34,27%`; `656/998` ảnh = `65,73%` không trùng tiền tố nào) → không suy diễn nhãn thời tiết từ tiền tố, chỉ dùng proxy độ sáng `L*` (`tau_L = 26,0`: `day_proxy=950`, `night_proxy=48`). | Đảm bảo ảnh khớp mask pixel và không gán nhãn sai từ frame khác | Toàn bộ bảng `bdd_val`, `T6`, `fig4`, Mục 4, Mục 5, Hạn chế (B2.3, B2.4, B4.5) |
 | **(g)** | 12–13/12/2026 (`eb60994`) | Dữ liệu BDD100K tải qua mirror Hugging Face (`dronefreak/BDD100K-Semantic-Segmentation`, rev `233ec2560094bc5fa8f3b52c05becee98a1cbbd0`) và JSON thuộc tính từ Kaggle. | Trang chính thức BDD100K trả HTTP 403 | Toàn bộ run BDD100K, `README.md`, D.4, Mục 4 |
-| **(h)** | 19/12/2026 (`9c2ebad`) | E6 đo với **`warmup=30`, `iters=200`, `1` lượt**, **chưa có FLOPs**, chưa ghi `run_idx`/driver/CUDA/ORT FP16 vào `latency.csv` so với D18/mục 6.8. Phiên bản thật **`onnx 1.23.2`, `onnxruntime 1.32.0`** nằm tại `results/e6/env_info_e6_e7.json`. *(Ghi ngoại lệ nếu không chạy lại B5.3.)* | Tận dụng gói benchmark E6 đã chạy cùng phiên E7 trên Kaggle `Tesla T4` | `T9_e6_latency`, `fig7` Pareto, `README.md`, Hạn chế |
+| **(h)** | 19/12/2026 (`9c2ebad`) | E6 đo với **`warmup=30`, `iters=200`, `1` lượt**, **chưa có FLOPs**, chưa ghi `run_idx`/driver/CUDA/ORT FP16 vào `latency.csv` so với D18/mục 6.8. Phiên bản thật **`Python 3.13.16`, `torch 2.11.0+cu130`, `onnx 1.23.2`, `onnxruntime 1.32.0`** nằm tại `results/e6/env_info_e6_e7.json`. *(Ghi ngoại lệ nếu không chạy lại B5.3.)* | Tận dụng gói benchmark E6 đã chạy cùng phiên E7 trên Kaggle `Tesla T4` | `T9_e6_latency`, `fig7` Pareto, `README.md`, Hạn chế |
 | **(i)** | 16–20/12/2026 (`33c25fc`, `cf2aaa3`, `8ee1257`) | Mở rộng thực nghiệm **E7** (`R18a/b/c`, `R19-base`, `R19a/b` đa seed trên `segformer_b1`) để khảo sát ma trận hình học `2×2` và `ce_dice`/`ohem_ce_dice`. Ghi chú F.5 về `aug` lệch D5 (dòng 178) đã được xử lý trong `train.py` commit `33c25fc` (`aug đúng D5`). | Phân tích tác động của giữ mật độ điểm ảnh khi crop và hàm mất mát biên/mẫu khó | `T10`, `T12`, Mục 5, Kết luận |
+| **(j)** | 29–31/12/2026 (`4822cb8`, `adf2842`) | Báo cáo chính thức chuyển từ `report/main.tex` sang `report/main_v2_khung.tex` → `report/main.pdf` (`18` trang kể cả bìa). | Hoàn thiện cấu trúc báo cáo, biên dịch thuần pdfLaTeX | `report/`, `README.md` |
